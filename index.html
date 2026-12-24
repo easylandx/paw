@@ -64,7 +64,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 nav button{flex:1 1 auto;min-width:0;border:0;padding:9px 1px;font-size:12px;background:transparent;color:var(--mute)}
 nav button.done{background:var(--soft);color:var(--fg)}
 nav button.on{background:var(--on);color:var(--on-text)}
-@media (max-width:359px){nav{flex-wrap:wrap;border-radius:18px}nav button{flex-basis:23%}}
+@media (max-width:359px){nav{flex-wrap:wrap;border-radius:18px}nav button{flex-basis:30%}}
 .bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:10px 0 18px}.bar i{display:block;height:100%;background:var(--gold);width:0}
 #clicker{width:150px;height:150px;border-radius:50%;font-size:22px;box-shadow:0 8px 0 var(--line)}
 #clicker:active{transform:translateY(6px);box-shadow:0 2px 0 var(--line)}
@@ -372,6 +372,8 @@ const SCRATCH_TIP=()=>tip("Offer a vertical post tall enough for a full stretch,
 const trickCard=t=>{const k=cat().id+":"+t.id,n=S.tricks[k]||0,o=openTrick===t.id;return `<div class="card"><div class="row between"><h3>${trickName(t)}</h3><button data-a="trick" data-v="${t.id}" aria-expanded="${o}">${o?L("Close","Cerrar"):n>=4?L("Learned","Aprendido"):L(`Step ${n+1} of 4`,`Paso ${n+1} de 4`)}</button></div>${t.id==="scratch"?SCRATCH_TIP():""}${o?`<ol class="steps">${trickSteps(t).map((s,i)=>`<li class="${i<n?"mute":""}">${i===n?`<b>${s}</b>`:s}</li>`).join("")}</ol><div class="row"><button class="pri" data-a="step" data-v="${k}" data-d="1">${L(`${esc(cat().name)} got this step`,`${esc(cat().name)} lo ha logrado`)}</button><button data-a="step" data-v="${k}" data-d="-1">${L("Back a step","Volver un paso")}</button></div>`:""}</div>`};
 const clickCount=()=>L(`Clicks so far: ${S.clicks}`,`Clics hasta ahora: ${S.clicks}`);
 let tab="play",openTrick=null;
+const openTiers=new Set();
+document.addEventListener("toggle",e=>{const k=e.target.dataset&&e.target.dataset.tier;if(k)e.target.open?openTiers.add(k):openTiers.delete(k)},true);
 const catChips=()=>S.cats.length<2?"":`<div class="chips">${S.cats.map(c=>`<button data-a="sel" data-v="${c.id}" class="${c.id===cat().id?"on":""}">${esc(c.name)}</button>`).join("")}</div>`;
 /* ---------- extra tricks, challenges and guides ---------- */
 const T4=(id,n,es,en4,es4)=>TRICKS.push({id,g:"trick",n,es,steps:en4.split("|"),esSteps:es4.split("|")});
@@ -409,13 +411,22 @@ const PROJECTS=[
 ["Towel burrito","Rollo de toalla","Sprinkle dry treats on a flat towel, roll it up and let your cat unroll it.","Esparce premios secos en una toalla, enróllala y deja que tu gato la desenrolle."],
 ["Bathtub ping-pong","Ping-pong en la bañera","Drop one or two ping-pong balls into a dry, empty bathtub.","Echa una o dos pelotas de ping-pong en la bañera seca y vacía."],
 ["Doorway toy","Juguete en la puerta","Hang a light feather toy on elastic from a door frame. Only while you watch, then put it away.","Cuelga un juguete ligero con elástico del marco. Solo con vigilancia; guárdalo después."]];
-function more(){const c=cat(),m=STAGE[stage(c)],w=S.week||{},has=k=>(S.tricks[c.id+":"+k]||0)>=4;
+function ageCard(){const m=STAGE[stage(cat())];return `<div class="card"><h3>${L(m[0],m[1])}</h3><p>${L(m[2],m[3])}</p></div>`}
+function more(){const c=cat(),w=S.week||{},has=k=>(S.tricks[c.id+":"+k]||0)>=4;
  const badges=[["Click-Starter","Primer clic",S.clicks>=10],["Trick Master","Maestro de trucos",TRICKS.some(t=>has(t.id))],["Agility Pro","As de la agilidad",has("agility")],["Zen Vet Traveller","Viajero zen",has("carrier")],["7-Day Bond","Vínculo de 7 días",WEEK.every((x,i)=>w[i])]];
- return `<div class="card"><h3>${L(m[0],m[1])}</h3><p>${L(m[2],m[3])}</p></div>
+ return `
  <h2>${L("7-day bonding challenge","Reto de vínculo de 7 días")}</h2><div class="card">${WEEK.map((x,i)=>`<div class="row" style="margin:6px 0"><button data-a="wk" data-v="${i}" class="${w[i]?"pri":""}" aria-pressed="${!!w[i]}">${w[i]?"✓":i+1}</button><span style="flex:1">${L(x[0],x[1])}</span></div>`).join("")}</div>
- <h2>${L("Badges","Insignias")}</h2><div class="card"><div class="chips">${badges.map(b=>`<span style="padding:6px 10px;border:1px solid var(--line);border-radius:99px;opacity:${b[2]?1:.45}">${b[2]?"🏅":"🔒"} ${L(b[0],b[1])}</span>`).join("")}</div></div>
+ <h2>${L("Badges","Insignias")}</h2><div class="card"><div class="chips">${badges.map(b=>`<span style="padding:6px 10px;border:1px solid var(--line);border-radius:99px;opacity:${b[2]?1:.45}">${b[2]?"🏅":"🔒"} ${L(b[0],b[1])}</span>`).join("")}</div></div>`}
+function playExtra(){return `
+ <h2 id="games">${L("Games","Juegos")}</h2>${TRICKS.filter(t=>t.g==="game").map(trickCard).join("")}
+ <h2>${L("Soundboard","Sonidos")}</h2><div class="card"><div class="row">${Object.keys(SOUNDS).map(n=>`<button data-a="sound" data-v="${n}">${L(...SOUND_NAMES[n])}</button>`).join("")}</div><p class="small mute">${L("Keep the volume low. Stop if your cat looks tense, flattens their ears or hides.","Con el volumen bajo. Para si tu gato se tensa, echa las orejas hacia atrás o se esconde.")}</p></div>`}
+function guidePage(){return `
  <h2>${L("Problem solvers","Solución de problemas")}</h2>${GUIDES.map(g=>`<details class="card"><summary><b>${L(g[0],g[1])}</b></summary><ol class="steps">${L(g[2],g[3]).split("|").map(x=>`<li>${x}</li>`).join("")}</ol></details>`).join("")}
- <h2>${L("Home projects","Proyectos en casa")}</h2>${PROJECTS.map(g=>`<details class="card"><summary><b>${L(g[0],g[1])}</b></summary><p>${L(g[2],g[3])}</p></details>`).join("")}`}
+ <h2>${L("Home projects","Proyectos en casa")}</h2>${PROJECTS.map(g=>`<details class="card"><summary><b>${L(g[0],g[1])}</b></summary><p>${L(g[2],g[3])}</p></details>`).join("")}
+ <h2>${L("Activities","Actividades")}</h2>
+ <div class="card"><h3>${L("60-second DIY enrichment","Enriquecimiento casero en 60 segundos")}</h3><p>${L(DIY,DIY_ES)[diyI]}</p><button data-a="diy">${L("Another one","Otra idea")}</button>${tip("Cardboard boxes, paper bags with the handles cut off and stuffed toilet rolls all work. Supervise, and remove anything small enough to swallow.","Sirven cajas de cartón, bolsas de papel sin asas y rollos de papel higiénico rellenos. Vigila y retira lo que pueda tragarse.")}</div>
+ <div class="card"><h3>${L("Climb and watch","Trepar y observar")}</h3><p>${L("Give your cats a high spot: a cat tree, a window hammock or a wall shelf.","Dales un sitio en alto: un árbol para gatos, una hamaca de ventana o un estante.")}</p>${tip("High places feel safe, and a window with birds outside is “cat TV”.","La altura les da seguridad, y una ventana con pájaros es su «tele».")}</div>
+ ${S.cats.length>1?`<h2>${L("Multi-cat harmony","Armonía entre gatos")}</h2><div class="card"><ol class="steps">${L(["Play one wand per cat if two people are home. Otherwise take turns behind a closed door.","Let the shy cat hunt first, with the bold one busy on a puzzle feeder.","Keep food, water and beds in separate places.","Aim for one litter box per cat plus one, in different spots.","Give each cat a high perch and a way out, with no dead ends."],["Si hay dos personas en casa, una caña por gato. Si no, turnaos con la puerta cerrada.","Deja que el gato tímido cace primero, con el atrevido entretenido en un comedero interactivo.","Pon comida, agua y camas en sitios separados.","Lo ideal es un arenero por gato más uno, en lugares distintos.","Da a cada gato un sitio en alto y una vía de escape, sin callejones sin salida."]).map(x=>`<li>${x}</li>`).join("")}</ol></div>`:""}`}
 /* ---------- care library and reminders ---------- */
 const KIT=[["Styptic powder, for claws only","Polvo hemostático, solo para uñas"],["Digital pet thermometer (ask your vet how to use it)","Termómetro digital para mascotas (pregunta a tu veterinario cómo usarlo)"],["Gauze","Gasas"],["Sterile saline","Suero fisiológico"],["Vet and emergency clinic numbers","Teléfonos del veterinario y de urgencias"]];
 const LIB=[
@@ -477,10 +488,7 @@ play(){const c=cat(),r=todays(c);
  <p>${L(`Repeat these steps at an easy pace for about ${minutes(c)} minutes, and finish with a catch.`,`Repite estos pasos con calma durante unos ${minutes(c)} minutos y termina con una captura.`)}</p>${tip("Move the toy like a real bird or mouse, beside or away from your cat's face. Several catches along the way keep the game rewarding.","Mueve el juguete como un pájaro o un ratón de verdad, al lado o alejándose de la cara del gato. Varias capturas por el camino hacen el juego más gratificante.")}
  <div class="row" style="margin-top:12px"><button data-a="skip">${L("Another idea","Otra idea")}</button><button class="pri" data-a="played" ${playMin(dkey(),c.id)?"disabled":""}>${playMin(dkey(),c.id)?L("Played today ✓","Jugado hoy ✓"):L("We played","Hemos jugado")}</button></div>
  <h3 style="margin-top:18px">${L("More ideas to mix in","Más ideas para variar")}</h3><ul class="steps">${mix.map(i=>`<li><b>${L(i[0],i[1])}.</b> ${L(i[2],i[3])}</li>`).join("")}</ul></div>
- <div class="card"><h3>${L("Daily rhythm","Rutina diaria")}</h3><p>${L("Play, train, eat, care, sleep.","Jugar, entrenar, comer, cuidar, dormir.")}</p><p>${L("One short hunt a day is a great goal, ideally before a meal so your cat can hunt, catch and then eat. Playing at about the same time each day helps it become routine.","Una caza corta al día es una gran meta, mejor antes de comer para que tu gato cace, atrape y después coma. Jugar más o menos a la misma hora ayuda a convertirlo en rutina.")}</p></div>
- <h2>${L("Activities","Actividades")}</h2>
- <div class="card"><h3>${L("60-second DIY enrichment","Enriquecimiento casero en 60 segundos")}</h3><p>${L(DIY,DIY_ES)[diyI]}</p><button data-a="diy">${L("Another one","Otra idea")}</button>${tip("Cardboard boxes, paper bags with the handles cut off and stuffed toilet rolls all work. Supervise, and remove anything small enough to swallow.","Sirven cajas de cartón, bolsas de papel sin asas y rollos de papel higiénico rellenos. Vigila y retira lo que pueda tragarse.")}</div>
- <div class="card"><h3>${L("Climb and watch","Trepar y observar")}</h3><p>${L("Give your cats a high spot: a cat tree, a window hammock or a wall shelf.","Dales un sitio en alto: un árbol para gatos, una hamaca de ventana o un estante.")}</p>${tip("High places feel safe, and a window with birds outside is “cat TV”.","La altura les da seguridad, y una ventana con pájaros es su «tele».")}</div>`},
+ <div class="card"><h3>${L("Daily rhythm","Rutina diaria")}</h3><p>${L("Play, train, eat, care, sleep.","Jugar, entrenar, comer, cuidar, dormir.")}</p><p>${L("One short hunt a day is a great goal, ideally before a meal so your cat can hunt, catch and then eat. Playing at about the same time each day helps it become routine.","Una caza corta al día es una gran meta, mejor antes de comer para que tu gato cace, atrape y después coma. Jugar más o menos a la misma hora ayuda a convertirlo en rutina.")}</p></div>`},
 care(){const c=cat(),d=day();
  const tile=(f,v,l,s,on)=>`<button class="tile ${on?"on":""}" data-a="care" data-f="${f}" data-v="${v}" aria-pressed="${!!on}"><b>${l}</b><span>${s}</span></button>`;
  const pick=(f,l,o)=>`<p class="small mute" style="margin-top:12px">${l}</p><div class="chips">${o.map(([v,t])=>`<button data-a="pick" data-f="${f}" data-v="${v}" class="${d[f]===v?"on":""}">${t}</button>`).join("")}</div>`;
@@ -510,21 +518,19 @@ care(){const c=cat(),d=day();
  <h3 style="margin-top:18px">${L("Getting ready for the vet","Preparar la visita al veterinario")}</h3>${PANELS.coop()}</div>`},
 train(){return `<div class="card" style="text-align:center"><h3>Clicker</h3><p class="small mute">${L("Click at the exact moment of the behaviour, then treat.","Haz clic en el momento exacto de la conducta y después premia.")}</p><button class="gold" id="clicker" data-a="click">Clic</button><p>${clickCount()}</p></div>
  <div class="card"><h3>${L("Clicker basics","Lo básico del clicker")}</h3><p>${L("Use a clicker, or one marker word such as “yes”. Follow it straight away with a tiny, tasty treat, so it marks the exact moment your cat does the right thing.","Usa un clicker o una palabra fija como «sí». Dale enseguida un premio pequeño y muy apetitoso, para marcar el momento exacto en que tu gato lo hace bien.")}</p></div>
- <h2>${L("Tricks, 3 minutes a day","Trucos, 3 minutos al día")}</h2>${TIERS.map(([en,es,ids])=>`<h3 style="margin:14px 0 6px">${L(en,es)} · ${ids.filter(i=>(S.tricks[cat().id+":"+i]||0)>=4).length}/${ids.length}</h3>${ids.map(i=>TRICKS.find(t=>t.id===i)).filter(Boolean).map(trickCard).join("")}`).join("")}
- <h2 id="games">${L("Games","Juegos")}</h2>${TRICKS.filter(t=>t.g==="game").map(trickCard).join("")}
- <h2>${L("Helpful everyday behaviours","Conductas útiles del día a día")}</h2>${TRICKS.filter(t=>t.g==="habit").map(trickCard).join("")}
- <h2>${L("Soundboard","Sonidos")}</h2><div class="card"><div class="row">${Object.keys(SOUNDS).map(n=>`<button data-a="sound" data-v="${n}">${L(...SOUND_NAMES[n])}</button>`).join("")}</div><p class="small mute">${L("Keep the volume low. Stop if your cat looks tense, flattens their ears or hides.","Con el volumen bajo. Para si tu gato se tensa, echa las orejas hacia atrás o se esconde.")}</p></div>
- ${S.cats.length>1?`<h2>${L("Multi-cat harmony","Armonía entre gatos")}</h2><div class="card"><ol class="steps">${L(["Play one wand per cat if two people are home. Otherwise take turns behind a closed door.","Let the shy cat hunt first, with the bold one busy on a puzzle feeder.","Keep food, water and beds in separate places.","Aim for one litter box per cat plus one, in different spots.","Give each cat a high perch and a way out, with no dead ends."],["Si hay dos personas en casa, una caña por gato. Si no, turnaos con la puerta cerrada.","Deja que el gato tímido cace primero, con el atrevido entretenido en un comedero interactivo.","Pon comida, agua y camas en sitios separados.","Lo ideal es un arenero por gato más uno, en lugares distintos.","Da a cada gato un sitio en alto y una vía de escape, sin callejones sin salida."]).map(x=>`<li>${x}</li>`).join("")}</ol></div>`:""}`}
+ <h2>${L("Tricks, 3 minutes a day","Trucos, 3 minutos al día")}</h2>${TIERS.map(([en,es,ids])=>`<details data-tier="${en}" ${openTiers.has(en)?"open":""}><summary class="card" style="font-weight:700">${L(en,es)} · ${ids.filter(i=>(S.tricks[cat().id+":"+i]||0)>=4).length}/${ids.length}</summary>${ids.map(i=>TRICKS.find(t=>t.id===i)).filter(Boolean).map(trickCard).join("")}</details>`).join("")}
+ <h2>${L("Helpful everyday behaviours","Conductas útiles del día a día")}</h2>${TRICKS.filter(t=>t.g==="habit").map(trickCard).join("")}`}
 };
 function render(){
  S.coop=S.coop||{};S.nails=S.nails||{};
  $("#today").textContent=new Date().toLocaleDateString(loc(),{weekday:"long",day:"numeric",month:"long"});
  document.documentElement.lang=S.lang;
  document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===S.lang));
- $("#view").innerHTML=tab==="play"?V.play()+sensory()+V.train()+more()+myCats():tab==="care"?careRead():V[tab]();
+ $("#view").innerHTML=tab==="play"?V.play()+sensory()+playExtra()+ageCard()+myCats():tab==="train"?V.train()+more():tab==="care"?careRead():tab==="resources"?guidePage()+V.resources():V[tab]();
  const d=day(),go=k=>`data-a="tab" data-v="${k}"`;
  $("#nav").innerHTML=[
-  [go("play"),L("Play & Train","Jugar y entrenar"),"play",playMin(dkey(),cat().id)||d.train],
+  [go("play"),L("Play","Jugar"),"play",playMin(dkey(),cat().id)],
+  [go("train"),L("Train","Entrenar"),"train",d.train],
   [go("eat"),L("Eat","Comer"),"eat"],
   [go("care"),L("Care","Cuidados"),"care",d.brush],
   [go("sleep"),L("Sleep","Dormir"),"sleep"],
