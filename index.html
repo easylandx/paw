@@ -263,7 +263,19 @@ const BOND=[
 ["sit",3,"",hand(62,74),treat(20,80),"Touch one paw for a second, then give a treat. Stop if your cat pulls away.","Toca una pata un segundo y dale un premio. Para si tu gato la retira."]];
 function bondCard(x,i){const[pose,coat,back,front,extra,en,es]=BOND[i],w=(S.week||{})[i];
  return `<div class="card"><p class="small mute" style="margin:0">${L("Bonding","Vínculo")} ${i+1}/7</p><h3>${L(x[0],x[1])}</h3><svg viewBox="0 0 120 90" aria-hidden="true" style="display:block;width:100%;max-width:360px;height:auto;margin:10px auto;border-radius:14px;background:${TRICK_BG[i%5]}">${back}${POSE[pose](COATS[coat])}${front}${extra}</svg><p>${L(en,es)}</p><button data-a="wk" data-v="${i}" class="${w?"pri":""}" aria-pressed="${!!w}">${w?L("Done ✓","Hecho ✓"):L("Mark as done","Marcar como hecho")}</button></div>`}
+let trickI=0;
+function trickOne(){const ids=[...TIERS.flatMap(x=>x[2]),...TRICKS.filter(t=>t.g==="habit").map(t=>t.id)],total=WEEK.length+ids.length,i=trickI%total;
+ const html=i<WEEK.length?bondCard(WEEK[i],i):trickFull(ids[i-WEEK.length],i);
+ return html.replace('<div class="card">',`<div class="card"><div style="display:flex;justify-content:flex-end;margin-bottom:8px"><button data-a="nexttrick">${L("Another trick","Otro truco")}</button></div>`)}
 function trickAll(){return TIERS.map(([en,es,ids])=>`<details data-tier="${en}" ${openTiers.has(en)?"open":""}><summary class="card" style="font-weight:700">${L(en,es)} · ${ids.filter(i=>(S.tricks[cat().id+":"+i]||0)>=4).length}/${ids.length}</summary>${en==="Beginner"?WEEK.map(bondCard).join(""):""}${ids.map(trickFull).join("")}</details>`).join("")+`<h2>${L("Helpful everyday behaviours","Conductas útiles del día a día")}</h2>${TRICKS.filter(t=>t.g==="habit").map((t,i)=>trickFull(t.id,i)).join("")}`}
+const bowl=(x,y,f)=>P(`M${x-18} ${y}h36l-6 14h-24z`,f)+O(x,y,18,5,"#8d5a34");
+const EAT_ART=[
+[()=>POSE.sit(COATS[0])+bowl(92,70,"#7b61c9")+bowl(20,70,"#3fb8af"),"Small, regular meals suit a natural hunter.","Las comidas pequeñas y regulares encajan con un cazador nato."],
+[()=>POSE.crouch(COATS[2])+bowl(98,72,"#7b61c9")+O(98,72,14,3,"#9fd8ee")+P("M98 40q14 18 0 22q-14-4 0-22z","#6fb6d9"),"Cats often drink little, so make water easy and inviting.","Los gatos suelen beber poco: pónselo fácil y apetecible."],
+[()=>bowl(34,44,"#c9c6d3")+bowl(84,56,"#e2702f")+[[20,22],[96,26],[60,20]].map(([x,y])=>line(`M${x-5} ${y}h10M${x} ${y-5}v10`,"#7b61c9")).join(""),"A clean, comfortable dish makes eating more pleasant.","Un plato limpio y cómodo hace la comida más agradable."],
+[()=>O(32,46,17,21,"#e9c9e0")+line("M32 26v-10","#4f9a4a",4)+P("M62 30h42v34H62z","#6b3f2a")+line("M76 30v34M90 30v34M62 47h42","#4a2a1b",2)+line("M12 12l96 66M108 12L12 78","#d9534f",6),"These can make a cat seriously ill. If one is eaten, call a vet straight away.","Pueden enfermar gravemente a un gato. Si come alguno, llama al veterinario enseguida."],
+[()=>POSE.sit(COATS[1])+P("M84 14h24v24H84z","#fff")+line("M96 19v14M89 26h14","#d9534f",5),"Changes in appetite are worth taking seriously.","Los cambios de apetito hay que tomarlos en serio."]];
+const eatPage=()=>INFO.eat.map((i,n)=>{const[art,en,es]=EAT_ART[n];return `<div class="card"><h3>${L(i[0],i[1])}</h3><svg viewBox="0 0 120 90" aria-hidden="true" style="display:block;width:100%;max-width:360px;height:auto;margin:10px auto;border-radius:14px;background:${TRICK_BG[n]}">${art()}</svg><p>${L(en,es)}</p><ul class="steps">${L(i[2],i[3]).split("|").map(x=>`<li>${x}</li>`).join("")}</ul></div>`}).join("");
 /* new random order on every start or refresh; never opens on the same hunt twice in a row */
 const HUNTS=[...ROUTINES];
 for(let i=HUNTS.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[HUNTS[i],HUNTS[j]]=[HUNTS[j],HUNTS[i]]}
@@ -594,7 +606,7 @@ sleep:[
 ["Call the vet","Llama al veterinario","A sudden change in sleep, hiding, or new night crying needs a check.","Un cambio brusco de sueño, esconderse o maullidos nocturnos nuevos requieren revisión."]]};
 const infoPage=k=>INFO[k].map(i=>`<h2>${L(i[0],i[1])}</h2><div class="card"><ul class="steps">${L(i[2],i[3]).split("|").map(x=>`<li>${x}</li>`).join("")}</ul></div>`).join("");
 const V={
-eat(){return infoPage("eat")},
+eat(){return eatPage()},
 sleep(){return infoPage("sleep")},
 resources(){return RES.map(([en,es,list])=>`<h2>${L(en,es)}</h2>${list.map(([u,t,a,b,lang])=>`<a class="card link" href="${u}" target="_blank" rel="noopener noreferrer"><h3>${t} <span aria-hidden="true">↗</span></h3><p>${L(a,b)}</p><span class="small mute">${L("Language","Idioma")}: ${lang}</span></a>`).join("")}`).join("")},
 play(){if(skip%2)return catChips()+ideaCard();const c=cat(),r=todays(c);
@@ -633,7 +645,7 @@ care(){const c=cat(),d=day();
  <h3 style="margin-top:18px">${L("Getting ready for the vet","Preparar la visita al veterinario")}</h3>${PANELS.coop()}</div>`},
 train(){return `<div class="card" style="text-align:center"><h3>Clicker</h3><p class="small mute">${L("Click at the exact moment of the behaviour, then treat.","Haz clic en el momento exacto de la conducta y después premia.")}</p><button class="gold" id="clicker" data-a="click">Clic</button><p>${clickCount()}</p></div>
  <div class="card"><h3>${L("Clicker basics","Lo básico del clicker")}</h3><p>${L("Use a clicker, or one marker word such as “yes”. Follow it straight away with a tiny, tasty treat, so it marks the exact moment your cat does the right thing.","Usa un clicker o una palabra fija como «sí». Dale enseguida un premio pequeño y muy apetitoso, para marcar el momento exacto en que tu gato lo hace bien.")}</p></div>
- <h2>${L("Tricks, 3 minutes a day","Trucos, 3 minutos al día")}</h2>${trickAll()}
+ <h2>${L("Tricks, 3 minutes a day","Trucos, 3 minutos al día")}</h2>${trickOne()}
   `}
 };
 function render(){
@@ -676,7 +688,8 @@ document.addEventListener("click",ev=>{
  else if(a==="litter"){S.prep.litterDate=dkey();toast(L("Litter tracking started","Control de arena iniciado"))}
  else if(a==="claws"){S.prep.claws=dkey();S.nails[cat().id]=Object.fromEntries(PAWS.map(([k])=>[k,dkey()]));toast(L("Claw trim logged","Corte de uñas anotado"))}
  else if(a==="click"){click();S.clicks++;markTrained();save();b.nextElementSibling.textContent=clickCount();return}
- else if(a==="trick")openTrick=openTrick===v?null:v;
+ else if(a==="nexttrick")trickI++;
+  else if(a==="trick")openTrick=openTrick===v?null:v;
  else if(a==="step"){S.tricks[v]=Math.max(0,Math.min(4,(S.tricks[v]||0)+ +b.dataset.d));if(+b.dataset.d>0)markTrained()}
  else if(a==="sound")return SOUNDS[v]();
  else if(a==="diy")diyI=(diyI+1)%DIY.length;
