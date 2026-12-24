@@ -200,6 +200,9 @@ const IDEA_ART={
 "Towel burrito":["#f9d3dc",P("M24 34h66q20 20 0 40H24z","#3fb8af")+O(26,54,13,20,"#8fd8d1")+line("M26 46q10 8 0 16q-7-7 0-10","#2b8b84",2)+line("M48 35v38M58 35v38","#fff",4)+[[100,70],[108,62],[111,76]].map(([x,y])=>O(x,y,4,4,"#c98a4b")).join("")],
 "Pom-pom chase":["#d6ecd9",O(78,50,20,20,"#ff6f7d")+line("M78 26v-6M100 34l6-5M104 54h8M96 72l5 6","#ff6f7d")+line("M8 66q14-30 28-6t24-8",INK,2)],
 "New smell day":["#fbe0a8",g(60,52,.38,box("#d9a05b","#b97f3e"))+line("M42 38q-10-10 0-18t0-14M60 40q-10-10 0-18t0-14M78 38q-10-10 0-18t0-14","#7b61c9")]};
+const EXTRA=()=>[...IDEAS,...SENSE.filter(x=>x[0]!=="Ice cube hockey")];
+function ideaCard(){const l=EXTRA(),i=l[(skip>>1)%l.length],[bg,d]=IDEA_ART[i[0]];
+ return `<div class="card" id="hunt"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px"><p class="mute small" style="margin:0">${L("Today's idea","La idea de hoy")}</p><button style="flex:none" data-a="skip">${L("Another idea","Otra idea")}</button></div><h2 style="margin:4px 0">${L(i[0],i[1])}</h2><svg viewBox="0 0 120 90" role="img" aria-label="${esc(L(i[0],i[1]))}" style="display:block;width:100%;height:auto;margin:10px 0;border-radius:14px;background:${bg}">${d}</svg><p>${L(i[2],i[3])}</p></div>`}
 const ideaRow=i=>{const[bg,d]=IDEA_ART[i[0]];
  return `<li style="display:flex;gap:12px;align-items:center;margin:10px 0"><svg viewBox="0 0 120 90" aria-hidden="true" style="flex:none;width:96px;height:72px;border-radius:10px;background:${bg}">${d}</svg><span><b>${L(i[0],i[1])}.</b> ${L(i[2],i[3])}</span></li>`};
 /* new random order on every start or refresh; never opens on the same hunt twice in a row */
@@ -209,7 +212,7 @@ try{if(HUNTS[0].n===localStorage.getItem("paw.hunt"))HUNTS.push(HUNTS.shift());l
 /* two sets of three toys that alternate each week */
 function weekToys(){const all=Object.keys(TOY_ES),w=Math.floor(diff("2026-01-04",dkey())/7);return Math.abs(w)%2?all.slice(3):all.slice(0,3)}
 /* senior cats get no jumping hunts */
-function todays(c){const l=c.age>=11?HUNTS.filter(r=>r.s!=="air"):HUNTS;return l[skip%l.length]}
+function todays(c){const l=c.age>=11?HUNTS.filter(r=>r.s!=="air"):HUNTS;return l[(skip>>1)%l.length]}
 /* ---------- care and insights ---------- */
 const day=(k=dkey(),id=cat()?.id)=>(S.care[k]&&S.care[k][id])||{};
 function setCare(f,v){const k=dkey(),id=cat().id;S.care[k]=S.care[k]||{};const d=S.care[k][id]=S.care[k][id]||{};d[f]=v;save();render()}
@@ -535,12 +538,12 @@ const V={
 eat(){return infoPage("eat")},
 sleep(){return infoPage("sleep")},
 resources(){return RES.map(([en,es,list])=>`<h2>${L(en,es)}</h2>${list.map(([u,t,a,b,lang])=>`<a class="card link" href="${u}" target="_blank" rel="noopener noreferrer"><h3>${t} <span aria-hidden="true">↗</span></h3><p>${L(a,b)}</p><span class="small mute">${L("Language","Idioma")}: ${lang}</span></a>`).join("")}`).join("")},
-play(){const c=cat(),r=todays(c);
+play(){if(skip%2)return catChips()+ideaCard();const c=cat(),r=todays(c);
  return catChips()+`<div class="card" id="hunt"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px"><p class="mute small" style="margin:0">${L("Today's hunt","La caza de hoy")} · ${minutes(c)} min · ${styleName(r.s)}</p><button style="flex:none" data-a="skip">${L("Another idea","Otra idea")}</button></div><h2 style="margin:4px 0">${rName(r)}</h2>${huntPhoto(r.n)}<p>${rSet(r)}</p>
  <p><b>${L("Toys out this week:","Juguetes de esta semana:")}</b> ${weekToys().map(toyName).join(", ")}.</p><p class="small mute">${L("They change by themselves every Sunday. Put the others away, and tidy string, ribbon and wand toys after play: swallowed string is dangerous.","Cambian solos cada domingo. Guarda los demás y recoge cuerdas, cintas y cañas después de jugar: tragarse un hilo es peligroso.")}</p>
  <p><b>${L("How to play it","Cómo se juega")}</b></p><ol class="steps">${[...r.p,"catch"].map(k=>`<li><b>${cue(k)[0]}${cue(k)[0].endsWith("!")?"":"."}</b> ${cue(k)[1]}</li>`).join("")}</ol>
  <p>${L(`Repeat these steps at an easy pace for about ${minutes(c)} minutes, and finish with a catch.`,`Repite estos pasos con calma durante unos ${minutes(c)} minutos y termina con una captura.`)}</p>${tip("Move the toy like a real bird or mouse, beside or away from your cat's face. Several catches along the way keep the game rewarding.","Mueve el juguete como un pájaro o un ratón de verdad, al lado o alejándose de la cara del gato. Varias capturas por el camino hacen el juego más gratificante.")}
- <h3 style="margin-top:18px">${L("More ideas to mix in","Más ideas para variar")}</h3><ul style="list-style:none;padding:0;margin:0">${mix.map(ideaRow).join("")}</ul><h3 style="margin-top:18px">${L("Sensory enrichment","Estímulo sensorial")}</h3><ul style="list-style:none;padding:0;margin:0">${SENSE.filter(x=>x[0]!=="Ice cube hockey").map(ideaRow).join("")}</ul><p class="small mute">${L("The soundboard below has chirps, leaves, squeaks and purring. Cat music is linked in Resources.","Más abajo, en Sonidos, tienes trinos, hojas, chillidos y ronroneo. La música para gatos está en Recursos.")}</p></div>
+ </div>
  <div class="card"><h3>${L("Daily rhythm","Rutina diaria")}</h3><p>${L("Play, train, eat, care, sleep.","Jugar, entrenar, comer, cuidar, dormir.")}</p><p>${L("One short hunt a day is a great goal, ideally before a meal so your cat can hunt, catch and then eat. Playing at about the same time each day helps it become routine.","Una caza corta al día es una gran meta, mejor antes de comer para que tu gato cace, atrape y después coma. Jugar más o menos a la misma hora ayuda a convertirlo en rutina.")}</p></div>`},
 care(){const c=cat(),d=day();
  const tile=(f,v,l,s,on)=>`<button class="tile ${on?"on":""}" data-a="care" data-f="${f}" data-v="${v}" aria-pressed="${!!on}"><b>${l}</b><span>${s}</span></button>`;
@@ -579,7 +582,7 @@ function render(){
  $("#today").textContent=new Date().toLocaleDateString(loc(),{weekday:"long",day:"numeric",month:"long"});
  document.documentElement.lang=S.lang;
  document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===S.lang));
- $("#view").innerHTML=tab==="play"?V.play()+playExtra()+ageCard()+myCats():tab==="train"?V.train()+more():tab==="care"?careRead():tab==="resources"?guidePage()+V.resources():V[tab]();
+ $("#view").innerHTML=tab==="play"?V.play()+playExtra()+ageCard():tab==="train"?V.train()+more():tab==="care"?careRead():tab==="resources"?guidePage()+V.resources():V[tab]();
  const d=day(),go=k=>`data-a="tab" data-v="${k}"`;
  $("#nav").innerHTML=[
   [go("play"),L("Play","Jugar"),"play",playMin(dkey(),cat().id)],
