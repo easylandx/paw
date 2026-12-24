@@ -275,7 +275,8 @@ const EAT_ART=[
 [()=>bowl(34,44,"#c9c6d3")+bowl(84,56,"#e2702f")+[[20,22],[96,26],[60,20]].map(([x,y])=>line(`M${x-5} ${y}h10M${x} ${y-5}v10`,"#7b61c9")).join(""),"A clean, comfortable dish makes eating more pleasant.","Un plato limpio y cómodo hace la comida más agradable."],
 [()=>O(32,46,17,21,"#e9c9e0")+line("M32 26v-10","#4f9a4a",4)+P("M62 30h42v34H62z","#6b3f2a")+line("M76 30v34M90 30v34M62 47h42","#4a2a1b",2)+line("M12 12l96 66M108 12L12 78","#d9534f",6),"These can make a cat seriously ill. If one is eaten, call a vet straight away.","Pueden enfermar gravemente a un gato. Si come alguno, llama al veterinario enseguida."],
 [()=>POSE.sit(COATS[1])+P("M84 14h24v24H84z","#fff")+line("M96 19v14M89 26h14","#d9534f",5),"Changes in appetite are worth taking seriously.","Los cambios de apetito hay que tomarlos en serio."]];
-const eatPage=()=>INFO.eat.map((i,n)=>{const[art,en,es]=EAT_ART[n];return `<div class="card"><h3>${L(i[0],i[1])}</h3><svg viewBox="0 0 120 90" aria-hidden="true" style="display:block;width:100%;max-width:360px;height:auto;margin:10px auto;border-radius:14px;background:${TRICK_BG[n]}">${art()}</svg><p>${L(en,es)}</p><ul class="steps">${L(i[2],i[3]).split("|").map(x=>`<li>${x}</li>`).join("")}</ul></div>`}).join("");
+let eatI=0;
+const eatPage=()=>{const n=eatI%INFO.eat.length,i=INFO.eat[n],[art,en,es]=EAT_ART[n];return `<div class="card"><div style="display:flex;justify-content:flex-end;margin-bottom:8px"><button data-a="nexteat">${L("Another tip","Otro consejo")}</button></div><h3>${L(i[0],i[1])}</h3><svg viewBox="0 0 120 90" aria-hidden="true" style="display:block;width:100%;max-width:360px;height:auto;margin:10px auto;border-radius:14px;background:${TRICK_BG[n]}">${art()}</svg><p>${L(en,es)}</p><ul class="steps">${L(i[2],i[3]).split("|").map(x=>`<li>${x}</li>`).join("")}</ul></div>`};
 /* new random order on every start or refresh; never opens on the same hunt twice in a row */
 const HUNTS=[...ROUTINES];
 for(let i=HUNTS.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[HUNTS[i],HUNTS[j]]=[HUNTS[j],HUNTS[i]]}
@@ -688,7 +689,8 @@ document.addEventListener("click",ev=>{
  else if(a==="litter"){S.prep.litterDate=dkey();toast(L("Litter tracking started","Control de arena iniciado"))}
  else if(a==="claws"){S.prep.claws=dkey();S.nails[cat().id]=Object.fromEntries(PAWS.map(([k])=>[k,dkey()]));toast(L("Claw trim logged","Corte de uñas anotado"))}
  else if(a==="click"){click();S.clicks++;markTrained();save();b.nextElementSibling.textContent=clickCount();return}
- else if(a==="nexttrick")trickI++;
+ else if(a==="nexteat")eatI++;
+  else if(a==="nexttrick")trickI++;
   else if(a==="trick")openTrick=openTrick===v?null:v;
  else if(a==="step"){S.tricks[v]=Math.max(0,Math.min(4,(S.tricks[v]||0)+ +b.dataset.d));if(+b.dataset.d>0)markTrained()}
  else if(a==="sound")return SOUNDS[v]();
