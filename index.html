@@ -4,8 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Paw cat coach</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Crect%20width%3D%2248%22%20height%3D%2248%22%20rx%3D%2213%22%20fill%3D%22%237b61c9%22/%3E%3Cpath%20d%3D%22M13%209l6%206h10l6-6v17H13z%22%20fill%3D%22%2324184a%22/%3E%3Ccircle%20cx%3D%2219.5%22%20cy%3D%2220%22%20r%3D%222.5%22%20fill%3D%22%23c8f169%22/%3E%3Ccircle%20cx%3D%2228.5%22%20cy%3D%2220%22%20r%3D%222.5%22%20fill%3D%22%23c8f169%22/%3E%3Cpath%20d%3D%22M8%2025h32v16H8z%22%20fill%3D%22%23f2a81d%22/%3E%3Cpath%20d%3D%22M8%2025l-4%206h13zM40%2025l4%206H31z%22%20fill%3D%22%23d98e0b%22/%3E%3C/svg%3E">
-<meta name="claude:search" content="A cat play coach and care app. Get a daily play idea explained step by step, log meals, water and litter in one tap, and train tricks with a clicker. English and Spanish toggle with flags. Violet, marigold and lime mobile app layout.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
 <style>
 /* Layout: one phone-width column, one top bar */
@@ -71,13 +69,27 @@ nav button.on{background:var(--on);color:var(--on-text)}
 .alert{border-color:var(--warn)}.alert b{color:var(--warn)}
 #toast{border:1px solid var(--violet);position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--fg);color:var(--bg);padding:9px 16px;border-radius:999px;z-index:30;font-weight:600;white-space:nowrap}
 </style>
+<meta name="description" content="Daily cat hunts, tricks, training and care tips. In English and Spanish.">
+<meta name="theme-color" content="#f4f1fc">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Paw">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://easylandx.github.io/paw/">
+<meta property="og:title" content="Paw cat coach">
+<meta property="og:description" content="Daily cat hunts, tricks, training and care tips. In English and Spanish.">
+<meta property="og:image" content="https://easylandx.github.io/paw/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
 <div class="wrap">
 <div class="top">
-<header><div><div class="title"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#7b61c9"/><path d="M13 9l6 6h10l6-6v17H13z" fill="#24184a"/><circle cx="19.5" cy="20" r="2.5" fill="#c8f169"/><circle cx="28.5" cy="20" r="2.5" fill="#c8f169"/><path d="M8 25h32v16H8z" fill="#f2a81d"/><path d="M8 25l-4 6h13zM40 25l4 6H31z" fill="#d98e0b"/></svg><h1>Paw</h1><div class="lang" role="group" aria-label="Language / Idioma">
+<header><div><div class="title"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#7b61c9"/><path d="M13 9l6 6h10l6-6v17H13z" fill="#24184a"/><circle cx="19.5" cy="20" r="2.5" fill="#c8f169"/><circle cx="28.5" cy="20" r="2.5" fill="#c8f169"/><path d="M8 25h32v16H8z" fill="#f2a81d"/><path d="M8 25l-4 6h13zM40 25l4 6H31z" fill="#d98e0b"/></svg><h1>Paw</h1><div style="display:flex;align-items:center;gap:10px;flex:none"><div class="lang" role="group" aria-label="Language / Idioma">
 <button data-lang="en" lang="en" title="English"><svg viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="40" fill="#012169"/><path d="M0 0L60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0L60 40M60 0L0 40" stroke="#C8102E" stroke-width="3"/><path d="M30 0V40M0 20H60" stroke="#fff" stroke-width="13"/><path d="M30 0V40M0 20H60" stroke="#C8102E" stroke-width="8"/></svg>EN</button>
-<button data-lang="es" lang="es" title="Español"><svg viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="40" fill="#AA151B"/><rect y="10" width="60" height="20" fill="#F1BF00"/></svg>ES</button></div></div><div class="mute small" id="today"></div></div></header>
+<button data-lang="es" lang="es" title="Español"><svg viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="40" fill="#AA151B"/><rect y="10" width="60" height="20" fill="#F1BF00"/></svg>ES</button></div><a id="wa" href="#" aria-label="Share on WhatsApp" style="display:grid;place-items:center;padding:2px 4px"><svg viewBox="0 0 32 32" style="width:24px;height:24px" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#25D366"/><path d="M16 6.5a9.4 9.4 0 0 0-8 14.3L6.6 25.4l4.8-1.3A9.4 9.4 0 1 0 16 6.5z" fill="none" stroke="#fff" stroke-width="2"/><path d="M12.5 11.3c.5-.3 1.1-.2 1.3.3l1 2.3c.1.4-.6 1-.8 1.4.9 1.900 2.300 3.200 4.200 4 .4-.3.9-1.200 1.3-1.200l2.300 1.100c.4.3 0 1.800-1 2.400-1.200.8-2.900.5-5-.5-2.600-1.400-4.800-4.300-4.900-5.900 0-1.500.8-3.3 1.6-3.9z" fill="#fff"/></svg></a></div></div><div class="mute small" id="today"></div></div></header>
 <nav id="nav"></nav>
 </div>
 <div id="view"></div>
@@ -379,7 +391,6 @@ const catChips=()=>S.cats.length<2?"":`<div class="chips">${S.cats.map(c=>`<butt
 const T4=(id,n,es,en4,es4)=>TRICKS.push({id,g:"trick",n,es,steps:en4.split("|"),esSteps:es4.split("|")});
 T4("wave","Wave goodbye","Decir adiós","Warm up with a few high-fives.|Hold your hand just out of reach so the paw swipes the air. Click and treat.|Say “bye-bye” just before each swipe.|Offer less hand until the cue alone gets a wave.","Calienta con unos cuantos «choca esos cinco».|Pon la mano un poco fuera de su alcance para que la pata toque el aire. Clic y premio.|Di «adiós» justo antes de cada gesto.|Ofrece cada vez menos la mano hasta que salude solo con la orden.");
 T4("weave","Leg weave","Ocho entre las piernas","Stand with feet apart, a treat in each hand.|Lure your cat through your legs to one side, then reward.|Lure back with the other hand to make a figure eight.|Take slow steps and weave as you walk. Watch your feet.","Ponte con las piernas separadas y un premio en cada mano.|Guíalo entre tus piernas hacia un lado y premia.|Vuelve con la otra mano dibujando un ocho.|Camina despacio mientras pasa entre tus pies. Cuidado al pisar.");
-T4("bed","Go to bed","A la cama","Point at a bed or mat and toss a treat onto it.|Add the cue “bed” as your cat goes.|Point first, and treat only after all paws are on it.|Drop the point bit by bit until the word is enough.","Señala una cama o alfombrilla y lanza allí un premio.|Añade la orden «a la cama» mientras va.|Señala primero y premia solo cuando tenga las cuatro patas encima.|Quita el gesto poco a poco hasta que baste la palabra.");
 T4("peek","Peek-a-boo","Cucú","Put an open box on its side with a treat inside.|Click when the head goes in.|Add the cue “hide” just before.|Wait a second longer before you click. Never cover or trap your cat.","Tumba una caja abierta y pon un premio dentro.|Haz clic cuando meta la cabeza.|Añade la orden «escóndete» justo antes.|Espera un segundo más antes del clic. Nunca lo tapes ni lo encierres.");
 T4("back","Back up","Marcha atrás","Stand facing your cat with a treat at chest height to them.|Take one slow, small step closer.|Click the first backward step and treat.|Add “back” and build up to a few steps.","Ponte frente a tu gato con un premio a la altura de su pecho.|Acércate un paso pequeño y despacio.|Haz clic en el primer paso atrás y premia.|Añade «atrás» y ve sumando pasos.");
 T4("chin","Chin rest","Apoyar la barbilla","Hold your flat palm just under the chin, a treat between your fingers.|Click when the chin touches your hand.|Add the word “chin”.|Wait a second longer each time. Let your cat leave whenever it likes.","Pon la palma bajo su barbilla, con un premio entre los dedos.|Haz clic cuando la barbilla toque tu mano.|Añade la palabra «barbilla».|Espera un segundo más cada vez. Deja que se vaya cuando quiera.");
@@ -397,17 +408,16 @@ T4("drawer","Open a box","Abrir una caja","Tie a short, wide fabric strap to a l
 T4("dead","Play dead","Hacerse el muerto","Start from lying down.|Lure the nose back toward the shoulder.|Click when your cat rolls onto its side.|Add a finger gesture and “bang”. Never push.","Empieza con el gato tumbado.|Lleva su nariz hacia el hombro con un premio.|Haz clic cuando se tumbe de lado.|Añade un gesto con el dedo y «pum». Nunca lo empujes.");
 T4("skate","Skateboard paws","Patas al monopatín","Put a low board on a rug so it barely moves.|Reward one paw on the board.|Reward two front paws.|Reward a gentle push.","Pon un monopatín bajo sobre una alfombra para que apenas se mueva.|Premia una pata encima.|Premia las dos patas delanteras.|Premia un empujón suave.");
 T4("tidy","Put toys away","Recoger juguetes","Teach your cat to pick up a soft toy first.|Hold a treat over a low, open bin.|Click when the toy drops in.|Add “tidy” and move your hand away.","Primero enséñale a coger un juguete blando.|Sujeta un premio sobre una caja baja y abierta.|Haz clic cuando el juguete caiga dentro.|Añade «recoge» y aparta la mano.");
-const TIERS=[["Beginner","Principiante",["sit","five","target","recall","kiss","bed","chin","stand","shake","look","jump"]],["Intermediate","Intermedio",["spin","lap","hoop","harness","weave","back","tunnel","eight","crawl","twist","step"]],["Show-Off","Para lucirse",["roll","buttons","wave","peek","soccer","drawer","dead","skate","tidy"]]];
+const TIERS=[["Beginner","Principiante",["sit","five","target","recall","kiss","chin","stand","shake","look","jump"]],["Intermediate","Intermedio",["spin","lap","hoop","harness","weave","back","tunnel","eight","crawl","twist","step"]],["Show-Off","Para lucirse",["roll","buttons","wave","peek","soccer","drawer","dead","skate","tidy"]]];
 const stage=c=>c.age<1?"kitten":c.age>=11?"senior":"adult";
 const STAGE={kitten:["Kitten mode","Modo gatito","Short, frequent bursts of play. Keep jumps low and offer kitten food as your vet advises.","Juegos cortos y frecuentes. Saltos bajos y comida para gatitos según tu veterinario."],adult:["Adult mode","Modo adulto","A daily hunt with chasing, pouncing and puzzles.","Una caza diaria con persecución, saltos y puzles."],senior:["Senior mode","Modo sénior","Gentle floor games and puzzles, ramps to favourite spots, and no high jumps. Ask your vet about stiffness.","Juegos suaves en el suelo y puzles, rampas a sus sitios favoritos y sin saltos altos. Consulta al veterinario si le notas rigidez."]};
-const WEEK=[["Slow blink at your cat","Parpadea despacio a tu gato"],["Offer a new safe scent, like a cardboard box from outside","Ofrece un olor nuevo y seguro, como una caja de cartón"],["Practise the first High-five step","Practica el primer paso de «choca esos cinco»"],["Make a towel roll","Haz un rollo de toalla"],["Try Wave goodbye","Prueba a decir adiós"],["Build a box maze","Monta un laberinto de cajas"],["Touch a paw gently, then treat","Toca una pata con suavidad y premia"]];
+const WEEK=[["Slow blink at your cat","Parpadea despacio a tu gato"],["Offer a new safe scent, like a cardboard box from outside","Ofrece un olor nuevo y seguro, como una caja de cartón"],["Practise the first High-five step","Practica el primer paso de «choca esos cinco»"],["Make a towel roll","Haz un rollo de toalla"],["Try Wave goodbye","Prueba a decir adiós"],["Build a cardboard box fort","Monta un fuerte de cajas"],["Touch a paw gently, then treat","Toca una pata con suavidad y premia"]];
 const GUIDES=[
 ["Counter-surfing","Subirse a la encimera","Clear away food and crumbs.|Cover the edge with foil or double-sided tape for a while.|Put a tall cat tree nearby.|Reward every visit to the tree. No shouting or spraying.","Retira comida y migas.|Cubre el borde un tiempo con papel de aluminio o cinta de doble cara.|Pon cerca un árbol alto para gatos.|Premia cada vez que use el árbol. Sin gritos ni agua."],
 ["Midnight zoomies and night meowing","Carreras y maullidos nocturnos","Play a hard 15-minute hunt before bed, with rests if needed.|Then serve the biggest meal of the daily ration.|Keep the same routine every night and do not reward wake-up calls.|New or loud night meowing, especially in an older cat, needs a vet.","Antes de dormir, 15 minutos de caza intensa, con pausas si hace falta.|Después sirve la comida más grande de la ración diaria.|Repite la rutina cada noche y no premies las llamadas.|Si los maullidos son nuevos o muy fuertes, sobre todo en un gato mayor, ve al veterinario."],
-["Multi-cat peacekeeper","Paz entre gatos","Start a new cat in a separate room.|Swap bedding so they learn each other’s scent.|Let them meet gradually, with a barrier first.|Spread out bowls, beds and litter boxes so none can be guarded.","Empieza con el gato nuevo en otra habitación.|Intercambia mantas para que conozcan sus olores.|Preséntalos poco a poco, primero con una barrera.|Reparte comederos, camas y areneros para que no los acaparen."],
+["Multi-cat peacekeeper","Paz entre gatos","Start a new cat in a separate room.|Swap bedding so they learn each other’s scent.|Let them meet gradually, with a barrier first.|Spread out food, water and beds so none can be guarded. Aim for one litter box per cat plus one.|Give each cat a high perch and a way out, with no dead ends.|At playtime, use one wand per cat with two people, or take turns behind a closed door. Let the shy cat hunt first.","Empieza con el gato nuevo en otra habitación.|Intercambia mantas para que conozcan sus olores.|Preséntalos poco a poco, primero con una barrera.|Separa comida, agua y camas para que no los acaparen. Un arenero por gato más uno.|Da a cada gato un sitio en alto y una salida, sin rincones sin escape.|Al jugar, una caña por gato si sois dos; si no, por turnos con la puerta cerrada. Que cace primero el tímido."],
 ["Giving medicine","Dar la medicación","Ask your vet if it can go in a pill pocket or liquid treat, or be crushed.|Offer a plain treat, the one with medicine, then another plain one.|If needed, wrap your cat gently in a towel, head out.|Never give human medicine. If it is not going down, call your vet.","Pregunta al veterinario si puede ir en un premio relleno o líquido, o triturarse.|Da un premio solo, luego el de la medicina y después otro solo.|Si hace falta, envuélvelo con suavidad en una toalla, con la cabeza fuera.|Nunca des medicinas humanas. Si no la toma, llama al veterinario."]];
 const PROJECTS=[
-["Cardboard castle","Castillo de cartón","Tape boxes together, cut doors and peek-holes, and hide treats inside.","Une cajas con cinta, recorta puertas y mirillas y esconde premios. Retira la cinta suelta."],
 ["Towel burrito","Rollo de toalla","Sprinkle dry treats on a flat towel, roll it up and let your cat unroll it.","Esparce premios secos en una toalla, enróllala y deja que tu gato la desenrolle."],
 ["Bathtub ping-pong","Ping-pong en la bañera","Drop one or two ping-pong balls into a dry, empty bathtub.","Echa una o dos pelotas de ping-pong en la bañera seca y vacía."],
 ["Doorway toy","Juguete en la puerta","Hang a light feather toy on elastic from a door frame. Only while you watch, then put it away.","Cuelga un juguete ligero con elástico del marco. Solo con vigilancia; guárdalo después."]];
@@ -425,8 +435,7 @@ function guidePage(){return `
  <h2>${L("Home projects","Proyectos en casa")}</h2>${PROJECTS.map(g=>`<details class="card"><summary><b>${L(g[0],g[1])}</b></summary><p>${L(g[2],g[3])}</p></details>`).join("")}
  <h2>${L("Activities","Actividades")}</h2>
  <div class="card"><h3>${L("60-second DIY enrichment","Enriquecimiento casero en 60 segundos")}</h3><p>${L(DIY,DIY_ES)[diyI]}</p><button data-a="diy">${L("Another one","Otra idea")}</button>${tip("Cardboard boxes, paper bags with the handles cut off and stuffed toilet rolls all work. Supervise, and remove anything small enough to swallow.","Sirven cajas de cartón, bolsas de papel sin asas y rollos de papel higiénico rellenos. Vigila y retira lo que pueda tragarse.")}</div>
- <div class="card"><h3>${L("Climb and watch","Trepar y observar")}</h3><p>${L("Give your cats a high spot: a cat tree, a window hammock or a wall shelf.","Dales un sitio en alto: un árbol para gatos, una hamaca de ventana o un estante.")}</p>${tip("High places feel safe, and a window with birds outside is “cat TV”.","La altura les da seguridad, y una ventana con pájaros es su «tele».")}</div>
- ${S.cats.length>1?`<h2>${L("Multi-cat harmony","Armonía entre gatos")}</h2><div class="card"><ol class="steps">${L(["Play one wand per cat if two people are home. Otherwise take turns behind a closed door.","Let the shy cat hunt first, with the bold one busy on a puzzle feeder.","Keep food, water and beds in separate places.","Aim for one litter box per cat plus one, in different spots.","Give each cat a high perch and a way out, with no dead ends."],["Si hay dos personas en casa, una caña por gato. Si no, turnaos con la puerta cerrada.","Deja que el gato tímido cace primero, con el atrevido entretenido en un comedero interactivo.","Pon comida, agua y camas en sitios separados.","Lo ideal es un arenero por gato más uno, en lugares distintos.","Da a cada gato un sitio en alto y una vía de escape, sin callejones sin salida."]).map(x=>`<li>${x}</li>`).join("")}</ol></div>`:""}`}
+ <div class="card"><h3>${L("Climb and watch","Trepar y observar")}</h3><p>${L("Give your cats a high spot: a cat tree, a window hammock or a wall shelf.","Dales un sitio en alto: un árbol para gatos, una hamaca de ventana o un estante.")}</p>${tip("High places feel safe, and a window with birds outside is “cat TV”.","La altura les da seguridad, y una ventana con pájaros es su «tele».")}</div>`}
 /* ---------- care library and reminders ---------- */
 const KIT=[["Styptic powder, for claws only","Polvo hemostático, solo para uñas"],["Digital pet thermometer (ask your vet how to use it)","Termómetro digital para mascotas (pregunta a tu veterinario cómo usarlo)"],["Gauze","Gasas"],["Sterile saline","Suero fisiológico"],["Vet and emergency clinic numbers","Teléfonos del veterinario y de urgencias"]];
 const LIB=[
@@ -577,6 +586,24 @@ document.addEventListener("submit",e=>{
  save();render();
 });
 render();
+</script>
+<button id="install" type="button" hidden style="display:none;margin:12px auto;background:#f2a81d;color:#24184a;border:0;font-weight:700"></button>
+<script>
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+(()=>{const b=document.getElementById("install"),es=()=>document.documentElement.lang==="es";let ev;
+const ios=/iphone|ipad|ipod/i.test(navigator.userAgent),app=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
+const label=()=>b.textContent=es()?"Instalar app":"Install app",show=v=>{label();b.hidden=!v;b.style.display=v?"block":"none"};
+new MutationObserver(label).observe(document.documentElement,{attributeFilter:["lang"]});
+if(ios&&!app)show(true);
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();ev=e;show(true)});
+addEventListener("appinstalled",()=>show(false));
+b.onclick=()=>{if(ev){ev.prompt();ev=null;show(false)}else b.textContent=es()?"Toca Compartir y «Añadir a pantalla de inicio»":"Tap Share, then “Add to Home Screen”"}})();
+</script>
+<script>
+(()=>{const a=document.getElementById("wa"),phone=/android|iphone|ipad|ipod/i.test(navigator.userAgent);
+function set(){const es=document.documentElement.lang==="es",t=encodeURIComponent((es?"Mira Paw: cazas diarias, trucos y cuidados para tu gato 🐾 ":"Check out Paw: daily hunts, tricks and care tips for your cat 🐾 ")+"https://easylandx.github.io/paw/");
+ a.href=(phone?"whatsapp://send?text=":"https://web.whatsapp.com/send?text=")+t;if(!phone){a.target="_blank";a.rel="noopener"}a.setAttribute("aria-label",es?"Compartir por WhatsApp":"Share on WhatsApp")}
+new MutationObserver(set).observe(document.documentElement,{attributeFilter:["lang"]});set()})();
 </script>
 </body>
 </html>
