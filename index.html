@@ -636,7 +636,9 @@ const CARE_ART=[
 ()=>g(46,54,.27,sit(COATS[0]))+g(84,64,.2,sit(COATS[3]))+star(100,20),
 ()=>sitC(2,O(100,76,9,9,"#ff6f7d")+star(20,20)+star(102,30)),
 ()=>sitC(3,P("M70 90l44-22v22z","#a8744d")+line("M78 86l-4-6M90 80l-4-6M102 74l-4-6","#ffd27a"),O(50,82,44,9,"#7b61c9")),
-()=>POSE.stand(COATS[1])+line("M14 26q8 8 0 18M106 26q-8 8 0 18","#7b61c9")];
+()=>POSE.stand(COATS[1])+line("M14 26q8 8 0 18M106 26q-8 8 0 18","#7b61c9"),
+/* climb and watch: cat on a shelf beside a window with a bird */
+()=>P("M62 6h50v52H62z","#bfe4f2",`stroke="${INK}" stroke-width="3"`)+line("M87 6v52M62 32h50",INK,2)+O(100,22,7,5,"#8a5a44")+P("M93 21l-6 2 6 3z","#f2a81d")+g(36,32,.3,sit(COATS[0]))+P("M6 63h62v6H6z","#a8744d")+line("M16 69v10l10-10M58 69v10l-10-10","#8d5a34",3)];
 function careDeck(){const d=L("Daily care","Cuidado diario");
  const txt=t=>`<p>${t}</p>`,ul=a=>`<ul class="steps">${a.map(x=>`<li>${x}</li>`).join("")}</ul>`;
  return [
@@ -644,7 +646,8 @@ function careDeck(){const d=L("Daily care","Cuidado diario");
  [d,L("Watch for changes","Vigila los cambios"),txt(L("Watch for changes in drinking, appetite or litter habits and call your vet. Straining with no urine, or a day without eating, is urgent.","Si cambia cómo bebe, come o usa el arenero, llama al veterinario. Hacer fuerza sin orinar o un día sin comer es urgente."))],
  [d,L("How often","Cada cuánto"),ul([L("Teeth: daily.","Dientes: a diario."),L("Brushing: daily for long hair, weekly for short.","Cepillado: a diario el pelo largo, semanal el corto."),L("Paws and claws: weekly.","Patas y uñas: cada semana."),L("Ears, eyes and parasite protection: monthly, or as your vet advises.","Orejas, ojos y antiparasitario: cada mes o según tu veterinario."),L("Microchip details and safety collar: once a year.","Microchip y collar de seguridad: una vez al año."),L("Vet check: yearly, twice a year from age 7.","Veterinario: una vez al año, dos desde los 7.")])],
  ...LIB.flatMap(([en,es,items])=>items.filter(i=>!["Water and food","Bowls"].includes(i[0])).map(i=>[L(en,es),L(i[0],i[1]),txt(L(i[2],i[3]))])),
- [L("Body language","Cómo habla su cuerpo"),L("Body language","Cómo habla su cuerpo"),BODY.map(x=>`<div class="task"><div><b>${L(x[1],x[2])}</b><span class="mute">${L(x[3],x[4])}</span></div></div>`).join("")]]}
+ [L("Body language","Cómo habla su cuerpo"),L("Body language","Cómo habla su cuerpo"),BODY.map(x=>`<div class="task"><div><b>${L(x[1],x[2])}</b><span class="mute">${L(x[3],x[4])}</span></div></div>`).join("")],
+ [d,L("Climb and watch","Trepar y observar"),txt(L("Give your cats a high spot: a cat tree, a window hammock or a wall shelf.","Dales un sitio en alto: un árbol para gatos, una hamaca de ventana o un estante."))+tip("High places feel safe, and a window with birds outside is “cat TV”.","La altura les da seguridad, y una ventana con pájaros es su «tele».")]]}
 function careRead(){const list=a=>`<div class="card"><ul class="steps">${a.map(x=>`<li>${x}</li>`).join("")}</ul></div>`;
  const deck=careDeck(),n=careI%deck.length,[group,title,body]=deck[n];
  return `<div class="card">${flipNav("nextcare",careI)}<div class="chead"><span>${group}</span>${counter(n+1,deck.length)}</div><h3>${title}</h3><svg viewBox="0 0 120 90" aria-hidden="true" style="display:block;width:100%;max-width:360px;height:auto;margin:10px auto;border-radius:14px;background:${TRICK_BG[n%5]}">${CARE_ART[n]()}</svg>${body}</div>
@@ -667,10 +670,22 @@ sleep:[
 ["A good bed","Una buena cama","Offer a quiet spot, one high up and one hidden.|Cool in summer, warm and draught-free in winter.|Give older cats a ramp or step.|Let a sleeping cat be.","Un sitio tranquilo, uno en alto y otro escondido.|Fresco en verano; cálido y sin corrientes en invierno.|Rampa o escalón para los mayores.|No lo despiertes."],
 ["Calm nights","Noches tranquilas","Play a hunt before bed, then serve a meal from the daily ration.|Keep the same routine.|Do not reward wake-up calls.","Juega a cazar antes de dormir y sirve después una comida de la ración.|Mantén la misma rutina.|No premies las llamadas para despertarte."],
 ["Call the vet","Llama al veterinario","A sudden change in sleep, hiding, or new night crying needs a check.","Un cambio brusco de sueño, esconderse o maullidos nocturnos nuevos requieren revisión."]]};
-const infoPage=k=>INFO[k].map(i=>`<h2>${L(i[0],i[1])}</h2><div class="card"><ul class="steps">${L(i[2],i[3]).split("|").map(x=>`<li>${x}</li>`).join("")}</ul></div>`).join("");
+/* sleeping cat: the usual head with the eyes closed */
+const dozing=c=>head(c)+[-19,19].map(x=>O(x,-6,12,14,c[0])+line(`M${x-9}-7q9 9 18 0`,INK,3)).join("");
+const curled=c=>line("M52 34q10 34-50 34",c[0],18)+O(10,22,58,36,c[0])+line("M10-10l4 16M32-6l-2 16M50 6l-10 12",c[1],7)+g(-30,24,.82,dozing(c))+O(-44,54,13,8,c[2])+O(-14,54,13,8,c[2]);
+const zzz=(x,y)=>line(`M${x} ${y}h8l-8 8h8M${x+12} ${y-12}h10l-10 10h10`,"#7b61c9",2);
+const moon=(x,y)=>O(x,y,10,10,"#ffc94d")+O(x+5,y-3,8,8,"#d9d0f5");
+const SLEEP_ART=[
+["#d9d0f5",()=>g(56,52,.5,curled(COATS[0]))+zzz(88,30)+`<circle cx="18" cy="20" r="11" fill="#fff" stroke="${INK}" stroke-width="2"/>`+line("M18 13v7l5 4",INK,2)],
+["#ffe9b8",()=>O(60,70,52,17,"#7b61c9")+O(60,66,40,11,"#d9d0f5")+g(62,48,.46,curled(COATS[2]))+zzz(94,28)],
+["#d9d0f5",()=>moon(98,20)+[[16,18],[40,10],[70,22]].map(([x,y])=>line(`M${x-3} ${y}h6M${x} ${y-3}v6`,"#fff",2)).join("")+P("M8 72h104v12H8z","#3fb8af")+g(56,50,.46,curled(COATS[3]))+ball(102,62)],
+["#c9ecf5",()=>POSE.sit(COATS[1])+P("M88 10h24v24H88z","#fff")+line("M100 15v14M93 22h14","#d9534f",5)+`<text x="20" y="34" text-anchor="middle" font-size="24" font-weight="800" fill="#7b61c9">?</text>`]];
+let sleepI=0;
+function sleepPage(){const l=INFO.sleep,n=sleepI%l.length,i=l[n],[bg,art]=SLEEP_ART[n];
+ return `<div class="card">${flipNav("nextsleep",sleepI)}<div class="chead"><span>${L("Sleep","Dormir")}</span>${counter(n+1,l.length)}</div><h3 class="tname">${L(i[0],i[1])}</h3>${artBox(bg,art(),"tbig")}<ul class="steps">${L(i[2],i[3]).split("|").map(x=>`<li>${x}</li>`).join("")}</ul></div>`}
 const V={
 eat(){return eatPage()},
-sleep(){return infoPage("sleep")},
+sleep(){return sleepPage()},
 resources(){return RES.map(([en,es,list])=>`<h2>${L(en,es)}</h2>${list.map(([u,t,a,b,lang])=>`<a class="card link" href="${u}" target="_blank" rel="noopener noreferrer"><h3>${t} <span aria-hidden="true">↗</span></h3><p>${L(a,b)}</p><span class="small mute">${L("Language","Idioma")}: ${lang}</span></a>`).join("")}`).join("")},
 play(){const type=playPos().type;if(type===1)return catChips()+ideaCard();if(type===2)return catChips()+gameCard();const c=cat(),r=todays(c);
  return catChips()+`<div class="card" id="hunt">${playNav()}<div class="chead"><span>${L("Today's hunt","La caza de hoy")} · ${minutes(c)} min · ${styleName(r.s)}</span>${playCount()}</div><h2 style="margin:4px 0">${rName(r)}</h2>${huntPhoto(r.n)}<p>${rSet(r)}</p>
@@ -752,6 +767,7 @@ document.addEventListener("click",ev=>{
  else if(a==="claws"){S.prep.claws=dkey();S.nails[cat().id]=Object.fromEntries(PAWS.map(([k])=>[k,dkey()]));toast(L("Claw trim logged","Corte de uñas anotado"))}
  else if(a==="click"){click();S.clicks++;markTrained();save();b.nextElementSibling.textContent=clickCount();return}
  else if(a==="nextcare")careI=Math.max(0,careI+ +v);
+  else if(a==="nextsleep")sleepI=Math.max(0,sleepI+ +v);
   else if(a==="nexteat")eatI=Math.max(0,eatI+ +v);
   else if(a==="trickgo"){trickI=Math.max(0,trickI+ +v);render();const c=document.getElementById("tricks");c.querySelector(`[data-a="trickgo"]:not(:disabled)[data-v="${v}"],[data-a="trickgo"][data-v="1"]`).focus({preventScroll:true});c.scrollIntoView({block:"start"});return}
  else if(a==="step"){S.tricks[v]=Math.max(0,Math.min(4,(S.tricks[v]||0)+ +b.dataset.d));if(+b.dataset.d>0)markTrained()}
