@@ -149,6 +149,8 @@ let skip=0;
 const HUNTS=[...ROUTINES];
 for(let i=HUNTS.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[HUNTS[i],HUNTS[j]]=[HUNTS[j],HUNTS[i]]}
 try{if(HUNTS[0].n===localStorage.getItem("paw.hunt"))HUNTS.push(HUNTS.shift());localStorage.setItem("paw.hunt",HUNTS[0].n)}catch(e){}
+/* two sets of three toys that alternate each week */
+function weekToys(){const all=Object.keys(TOY_ES),w=Math.floor(diff("2026-01-04",dkey())/7);return Math.abs(w)%2?all.slice(3):all.slice(0,3)}
 function todays(){return HUNTS[skip%HUNTS.length]}
 /* ---------- care and insights ---------- */
 const day=(k=dkey(),id=cat()?.id)=>(S.care[k]&&S.care[k][id])||{};
@@ -373,23 +375,16 @@ const catChips=()=>S.cats.length<2?"":`<div class="chips">${S.cats.map(c=>`<butt
 const V={
 resources(){return RES.map(([en,es,list])=>`<h2>${L(en,es)}</h2>${list.map(([u,t,a,b,lang])=>`<a class="card link" href="${u}" target="_blank" rel="noopener noreferrer"><h3>${t} <span aria-hidden="true">↗</span></h3><p>${L(a,b)}</p><span class="small mute">${L("Language","Idioma")}: ${lang}</span></a>`).join("")}`).join("")},
 play(){const c=cat(),r=todays(c);
- const inp=S.toys.filter(t=>t.in),closet=S.toys.filter(t=>!t.in);
  return catChips()+`<div class="card" id="hunt"><p class="mute small">${L("Today's hunt","La caza de hoy")} · ${minutes(c)} min · ${styleName(r.s)}</p><h2 style="margin:4px 0">${rName(r)}</h2><p>${rSet(r)}</p>
+ <p><b>${L("Toys out this week:","Juguetes de esta semana:")}</b> ${weekToys().map(toyName).join(", ")}.</p><p class="small mute">${L("They change by themselves every Sunday. Put the others away, and tidy string, ribbon and wand toys after play: swallowed string is dangerous.","Cambian solos cada domingo. Guarda los demás y recoge cuerdas, cintas y cañas después de jugar: tragarse un hilo es peligroso.")}</p>
  <p><b>${L("How to play it","Cómo se juega")}</b></p><ol class="steps">${[...r.p,"catch"].map(k=>`<li><b>${cue(k)[0]}${cue(k)[0].endsWith("!")?"":"."}</b> ${cue(k)[1]}</li>`).join("")}</ol>
  <p>${L(`Repeat these steps at an easy pace for about ${minutes(c)} minutes, and finish with a catch.`,`Repite estos pasos con calma durante unos ${minutes(c)} minutos y termina con una captura.`)}</p>${tip("Move the toy like a real bird or mouse, beside or away from your cat's face. Several catches along the way keep the game rewarding.","Mueve el juguete como un pájaro o un ratón de verdad, al lado o alejándose de la cara del gato. Varias capturas por el camino hacen el juego más gratificante.")}
- <div class="row" style="margin-top:12px"><button data-a="skip">${L("Another idea","Otra idea")}</button></div>
- <h3 style="margin-top:18px">${L("Time it","Cronométralo")}</h3>${PANELS.timer()}
+ <div class="row" style="margin-top:12px"><button data-a="skip">${L("Another idea","Otra idea")}</button><button class="pri" data-a="played" ${playMin(dkey(),c.id)?"disabled":""}>${playMin(dkey(),c.id)?L("Played today ✓","Jugado hoy ✓"):L("We played","Hemos jugado")}</button></div>
  <h3 style="margin-top:18px">${L("More ideas to mix in","Más ideas para variar")}</h3><ul class="steps">${mix.map(i=>`<li><b>${L(i[0],i[1])}.</b> ${L(i[2],i[3])}</li>`).join("")}</ul></div>
  <div class="card"><h3>${L("Daily rhythm","Rutina diaria")}</h3><p>${L("Play, train, eat, care, sleep. Tap Eat or Sleep in the top bar to log them.","Jugar, entrenar, comer, cuidar, dormir. Toca Comer o Dormir en la barra superior para anotarlos.")}</p><p>${L("One short hunt a day is a great goal, ideally before a meal so your cat can hunt, catch and then eat. Playing at about the same time each day helps it become routine.","Una caza corta al día es una gran meta, mejor antes de comer para que tu gato cace, atrape y después coma. Jugar más o menos a la misma hora ayuda a convertirlo en rutina.")}</p></div>
  <h2>${L("Activities","Actividades")}</h2>
  <div class="card"><h3>${L("60-second DIY enrichment","Enriquecimiento casero en 60 segundos")}</h3><p>${L(DIY,DIY_ES)[diyI]}</p><button data-a="diy">${L("Another one","Otra idea")}</button>${tip("Cardboard boxes, paper bags with the handles cut off and stuffed toilet rolls all work. Supervise, and remove anything small enough to swallow.","Sirven cajas de cartón, bolsas de papel sin asas y rollos de papel higiénico rellenos. Vigila y retira lo que pueda tragarse.")}</div>
- <div class="card"><h3>${L("Climb and watch","Trepar y observar")}</h3><p>${L("Give your cats a high spot: a cat tree, a window hammock or a wall shelf.","Dales un sitio en alto: un árbol para gatos, una hamaca de ventana o un estante.")}</p>${tip("High places feel safe, and a window with birds outside is “cat TV”.","La altura les da seguridad, y una ventana con pájaros es su «tele».")}</div>
- <h2>${L("Toy rotation","Rotación de juguetes")}</h2><div class="card ${swapDue()?"alert":""}"><p><b>${swapDue()?L("Time to swap the toys.","Toca cambiar los juguetes."):L(`Next swap in ${nextSunday()} day${nextSunday()>1?"s":""}, on Sunday.`,`Próximo cambio en ${nextSunday()} ${nextSunday()>1?"días":"día"}, el domingo.`)}</b></p>
- <p class="small mute">${L("Keep only a few toys out and swap them weekly. Tap a toy to move it.","Deja pocos juguetes fuera y cámbialos cada semana. Toca uno para moverlo.")}</p><div class="chips">${inp.map(t=>`<button data-a="toy" data-v="${S.toys.indexOf(t)}">${esc(toyName(t.n))}</button>`).join("")||`<span class='mute'>${L("none","ninguno")}</span>`}</div>
- <p class="small mute">${L("In the closet","En el armario")}</p><div class="chips">${closet.map(t=>`<button data-a="toy" data-v="${S.toys.indexOf(t)}" style="opacity:.65">${esc(toyName(t.n))}</button>`).join("")||`<span class='mute'>${L("none","ninguno")}</span>`}</div>
- <div class="row"><button class="pri" data-a="swap">${L("I swapped them","Ya los he cambiado")}</button></div>
- <form class="row" data-f="toy" style="margin-top:8px;flex-wrap:nowrap"><input id="toyName" placeholder="${L("Add a toy","Añadir juguete")}" maxlength="30" aria-label="${L("New toy name","Nombre del juguete nuevo")}"><button>${L("Add","Añadir")}</button></form>
- <p class="small mute">${L("Put string, ribbon and wand toys away after play. Swallowed string is dangerous.","Guarda cuerdas, cintas y cañas después de jugar. Tragarse un hilo es peligroso.")}</p></div>`},
+ <div class="card"><h3>${L("Climb and watch","Trepar y observar")}</h3><p>${L("Give your cats a high spot: a cat tree, a window hammock or a wall shelf.","Dales un sitio en alto: un árbol para gatos, una hamaca de ventana o un estante.")}</p>${tip("High places feel safe, and a window with birds outside is “cat TV”.","La altura les da seguridad, y una ventana con pájaros es su «tele».")}</div>`},
 care(){const c=cat(),d=day();
  const tile=(f,v,l,s,on)=>`<button class="tile ${on?"on":""}" data-a="care" data-f="${f}" data-v="${v}" aria-pressed="${!!on}"><b>${l}</b><span>${s}</span></button>`;
  const pick=(f,l,o)=>`<p class="small mute" style="margin-top:12px">${l}</p><div class="chips">${o.map(([v,t])=>`<button data-a="pick" data-f="${f}" data-v="${v}" class="${d[f]===v?"on":""}">${t}</button>`).join("")}</div>`;
@@ -448,6 +443,7 @@ document.addEventListener("click",ev=>{
  if(["done","paw","mile","tag","tstart","treset"].includes(a)){return hubAction(a,v)}
  if(a==="tab"){tab=v;render();return scrollTo(0,0)}
  if(a==="sel"){S.sel=v;skip=0}
+ else if(a==="played"){if(!playMin(dkey(),cat().id))S.sessions.push({date:dkey(),cat:cat().id,name:"Quick play",min:minutes(cat())})}
  else if(a==="skip"){skip++;mix=shuffle(IDEAS)}
  else if(a==="howto"){const h=$("#hunt");h.style.scrollMarginTop="160px";return h.scrollIntoView({behavior:"smooth"})}
  else if(a==="toy")S.toys[v].in=!S.toys[v].in;
