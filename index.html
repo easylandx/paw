@@ -157,6 +157,35 @@ const ROUTINE_ES={"Sparrow Takeoff": ["El despegue del gorrión", "Caña con plu
 const rName=r=>L(r.n,ROUTINE_ES[r.n][0]), rSet=r=>L(r.set,ROUTINE_ES[r.n][1]);
 function minutes(c){if(c.age>=11||c.energy==="low")return 5;if(c.energy==="high"&&c.age<7)return 10;return 7}
 let skip=0;
+/* ---------- hand-drawn hunt scenes ---------- */
+const INK="#24184a";
+const P=(d,f,x="")=>`<path d="${d}" fill="${f}" ${x}/>`,O=(x,y,rx,ry,f)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${f}"/>`,line=(d,c=INK,w=3)=>P(d,"none",`stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"`);
+const COATS=[["#f4a03c","#c96f1c","#ffe7c2"],["#4a4063","#2f2748","#8d82a8"],["#a9adb8","#71778a","#f1f0f4"],["#fff3e2","#d99a5b","#fffdf8"]];
+const head=(c,look=0)=>P("M-44-8Q-48-52-40-62Q-24-54-16-40Q0-46 16-40Q24-54 40-62Q48-52 44-8Q50 34 0 36Q-50 34-44-8Z",c[0])+P("M-37-50l3 20 14-10zM37-50l-3 20-14-10z","#f3a5a0")+line("M0-40v12M-12-38l2 9M12-38l-2 9",c[1],5)+O(0,16,23,15,c[2])+[-19,19].map(x=>O(x,-6,11,13,"#d7ee6a")+O(x+look,-5,6,10,INK)+O(x+look+3,-10,3,3,"#fff")).join("")+P("M-6 8h12l-6 7z","#e0707a")+line("M0 15q-3 8-10 4M0 15q3 8 10 4",INK,2)+line("M-26 12l-32-5M-26 19l-30 6M26 12l32-5M26 19l30 6",INK,1.5);
+const g=(x,y,k,h,r=0)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${k})">${h}</g>`;
+const sit=c=>line("M36 92q48 4 46-36q-2-20 12-24",c[0],18)+P("M-30 22Q-58 98-32 104H36Q60 96 30 22Z",c[0])+O(0,70,20,30,c[2])+O(-18,102,16,9,c[2])+O(18,102,16,9,c[2])+head(c);
+const crouch=c=>line("M62 34q50-4 44-54q-4-26 14-32",c[0],17)+O(34,36,52,40,c[0])+O(-4,56,50,24,c[0])+line("M34 0l6 18M54 6l2 18M14 2l8 16",c[1],7)+O(-40,76,19,9,c[2])+O(12,76,19,9,c[2])+O(56,72,22,11,c[0])+g(-28,28,1,head(c,-3));
+const peek=c=>head(c)+O(-30,34,15,10,c[2])+O(30,34,15,10,c[2]);
+const mouse=()=>line("M20 6q26 8 30-12",INK,2.5)+P("M-24 10Q-14-16 10-12Q28-6 22 10Z","#9b93ad")+O(2,-12,8,8,"#f3a5a0")+O(-12,0,2.5,2.5,INK);
+const feather=(f="#ff6f7d")=>P("M0 0Q-30-12-44 8Q-22 24 0 0Z",f)+P("M0 0Q6-30 32-34Q32-8 0 0Z","#3fb8af")+line("M0 0L-32 8M0 0L24-24",INK,1.5);
+const box=(f,d)=>P("M-90 0H90V92H-90Z",f)+P("M-90 0l-28 30 46 4 16-34zM90 0l28 30-46 4-16-34z",d)+line("M0 40v30M-10 52l10-12 10 12",d,5);
+const cups=[0,1,2].map(i=>g(120+i*80,236,1,P("M-28 36L-18-30H18L28 36Z",["#ff6f7d","#3fb8af","#7b61c9"][i])+O(0,-30,18,5,"#fff3"),i==1?-9:0)).join("");
+/* [sky, floor, drawing] */
+const ART={
+"Sparrow Takeoff":["#bfe4f2","#e9bd7e",g(150,188,1,crouch(COATS[0]))+line("M300 180q30-50 70-70",INK,1.5)+g(372,104,1.1,O(0,0,24,17,"#8a5a44")+O(-16,-12,13,13,"#8a5a44")+P("M-28-14l-13 4 14 5z","#f2a81d")+O(-18,-15,2.5,2.5,INK)+P("M-2-4Q14-48 40-34Q28-8 6 6Z","#5f3b2e"))],
+"Moth at the Lamp":["#33285e","#7a5a86",O(345,100,95,95,"#ffe9a522")+line("M345 250V110",INK,6)+P("M310 110l15-48h40l15 48z","#ffc94d")+g(150,170,1.05,sit(COATS[2]))+g(275,78,1,O(-12,-4,14,10,"#e9dcc3")+O(12,-4,14,10,"#e9dcc3")+O(0,0,4,13,INK),-15)],
+"Sofa Flyover":["#ffe3cf","#d9a066",P("M60 130q0-28 30-28h300q30 0 30 28v150H60z","#7b61c9")+P("M40 200h400v70H40z","#6a50b5")+g(190,128,.95,crouch(COATS[1]),-14)+g(400,70,1,feather())],
+"The Doorway Ambush":["#f6d9b8","#c58a58",P("M250 30h150v230H250z","#3b2d63")+g(268,190,1.05,peek(COATS[1]))+P("M330 30h90v230h-90z","#f6d9b8")+line("M330 30v230",INK,5)+g(110,262,1.2,mouse())],
+"Under the Rug":["#d6ecd9","#c99560",g(150,190,1,crouch(COATS[2]))+P("M250 278Q290 190 340 212Q384 238 450 278Z","#d9534f")+line("M262 272q40-72 80-48t86 46","#ffd27a",5)+g(250,280,1,line("M0 0q-24 12-46-4",INK,3))],
+"Blanket Fort Hide-and-Seek":["#ffe9b8","#c58a58",P("M70 280L240 40l170 240z","#ff8a7a")+P("M165 280L240 96l75 184z","#3b2d63")+g(240,224,1,peek(COATS[0]))+line("M70 80q170 50 340 0",INK,1.5)+[120,200,280,360].map(x=>O(x,x==120||x==360?97:106,7,9,"#ffc94d")).join("")],
+"Box Burrow":["#d9d0f5","#c99560",g(230,152,1.15,peek(COATS[0]))+g(230,184,1,box("#d9a05b","#b97f3e"))+g(400,268,1,mouse())],
+"Skitter and Stop":["#c9ecf5","#8cc76a",g(330,180,1,crouch(COATS[3]))+g(92,262,1.25,mouse())+line("M130 270h26M138 252h30M134 286h20",INK,3)],
+"Pillow Mountain":["#f9d3dc","#c58a58",[[150,258,"#7b61c9"],[320,258,"#3fb8af"],[235,208,"#ffc94d"]].map(([x,y,f])=>g(x,y,1,P("M-95-28Q0-42 95-28Q80 0 95 28Q0 42-95 28Q-80 0-95-28Z",f))).join("")+g(235,82,.9,sit(COATS[3]))],
+"Three Cups":["#fbe0a8","#a8744d",g(200,112,1,peek(COATS[2]))+P("M40 180h400v30H40z","#c99560")+g(0,-22,1,cups)],
+"Paper Tunnel Mystery":["#cfeadf","#c99560",P("M90 160H390Q420 215 390 270H90Z","#d8b27a")+O(90,215,32,55,"#8d6a43")+O(92,215,24,45,"#3b2d63")+g(98,228,.65,peek(COATS[1]))+g(390,110,1,feather("#ffc94d"))+line("M160 165l25 100M250 162l-15 105M320 165l20 100","#b98f58",2)],
+"Muffin Tin Hunt":["#ffd9c7","#a8744d",g(240,105,1,peek(COATS[3]))+P("M100 168h280l34 108H66z","#8e95a8")+[0,1,2,3,4,5].map(i=>{const x=155+(i%3)*85,y=196+(i>2?50:0);return O(x,y,32,18,"#5d6377")+(i%2?O(x,y-5,19,17,["#ff6f7d","#3fb8af","#ffc94d"][i>>1]):O(x,y+3,8,6,"#c98a4b"))}).join("")]};
+function huntPhoto(n){const[sky,floor,d]=ART[n];
+ return `<svg viewBox="0 0 480 320" role="img" aria-label="${esc(n)}" style="display:block;width:100%;height:auto;margin:10px 0;border-radius:14px"><rect width="480" height="320" fill="${sky}"/>${O(70,60,120,90,"#ffffff1f")}<rect y="250" width="480" height="70" fill="${floor}"/>${O(240,290,190,16,"#24184a22")}${d}</svg>`}
 /* new random order on every start or refresh; never opens on the same hunt twice in a row */
 const HUNTS=[...ROUTINES];
 for(let i=HUNTS.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[HUNTS[i],HUNTS[j]]=[HUNTS[j],HUNTS[i]]}
@@ -491,7 +520,7 @@ eat(){return infoPage("eat")},
 sleep(){return infoPage("sleep")},
 resources(){return RES.map(([en,es,list])=>`<h2>${L(en,es)}</h2>${list.map(([u,t,a,b,lang])=>`<a class="card link" href="${u}" target="_blank" rel="noopener noreferrer"><h3>${t} <span aria-hidden="true">↗</span></h3><p>${L(a,b)}</p><span class="small mute">${L("Language","Idioma")}: ${lang}</span></a>`).join("")}`).join("")},
 play(){const c=cat(),r=todays(c);
- return catChips()+`<div class="card" id="hunt"><p class="mute small">${L("Today's hunt","La caza de hoy")} · ${minutes(c)} min · ${styleName(r.s)}</p><h2 style="margin:4px 0">${rName(r)}</h2><p>${rSet(r)}</p>
+ return catChips()+`<div class="card" id="hunt"><p class="mute small">${L("Today's hunt","La caza de hoy")} · ${minutes(c)} min · ${styleName(r.s)}</p><h2 style="margin:4px 0">${rName(r)}</h2>${huntPhoto(r.n)}<p>${rSet(r)}</p>
  <p><b>${L("Toys out this week:","Juguetes de esta semana:")}</b> ${weekToys().map(toyName).join(", ")}.</p><p class="small mute">${L("They change by themselves every Sunday. Put the others away, and tidy string, ribbon and wand toys after play: swallowed string is dangerous.","Cambian solos cada domingo. Guarda los demás y recoge cuerdas, cintas y cañas después de jugar: tragarse un hilo es peligroso.")}</p>
  <p><b>${L("How to play it","Cómo se juega")}</b></p><ol class="steps">${[...r.p,"catch"].map(k=>`<li><b>${cue(k)[0]}${cue(k)[0].endsWith("!")?"":"."}</b> ${cue(k)[1]}</li>`).join("")}</ol>
  <p>${L(`Repeat these steps at an easy pace for about ${minutes(c)} minutes, and finish with a catch.`,`Repite estos pasos con calma durante unos ${minutes(c)} minutos y termina con una captura.`)}</p>${tip("Move the toy like a real bird or mouse, beside or away from your cat's face. Several catches along the way keep the game rewarding.","Mueve el juguete como un pájaro o un ratón de verdad, al lado o alejándose de la cara del gato. Varias capturas por el camino hacen el juego más gratificante.")}
