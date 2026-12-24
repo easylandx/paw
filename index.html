@@ -97,9 +97,12 @@ const ENERGY={low:["Low","Baja"],medium:["Medium","Media"],high:["High","Alta"]}
 const TOY_ES={"Feather wand":"Caña con plumas","Crinkle ball":"Pelota crujiente","Felt mouse":"Ratón de fieltro","Spring coil":"Muelle","Ribbon teaser":"Juguete de cinta","Kicker fish":"Pez pateador"};
 const toyName=n=>L(n,TOY_ES[n]||n);
 
-function fresh(){return{example:true,voice:true,cats:[{id:"luna",name:"Luna",age:3,energy:"medium",style:"stalk"},{id:"milo",name:"Milo",age:1,energy:"high",style:"air"}],sel:"luna",sessions:[],care:{},toys:[{n:"Feather wand",in:true},{n:"Crinkle ball",in:true},{n:"Felt mouse",in:true},{n:"Spring coil",in:false},{n:"Ribbon teaser",in:false},{n:"Kicker fish",in:false}],swapped:null,prep:{litterDate:null,litterDays:30,claws:null,vet:""},tricks:{},clicks:0,journal:[]}}
+function blank(id){return{id,ph:true,name:(navigator.language||"").startsWith("es")?"Mi gato":"My cat",age:2,energy:"medium",style:"stalk"}}
+function fresh(){return{example:true,voice:true,cats:[blank("c1")],sel:"c1",sessions:[],care:{},toys:[{n:"Feather wand",in:true},{n:"Crinkle ball",in:true},{n:"Felt mouse",in:true},{n:"Spring coil",in:false},{n:"Ribbon teaser",in:false},{n:"Kicker fish",in:false}],swapped:null,prep:{litterDate:null,litterDays:30,claws:null,vet:""},tricks:{},clicks:0,journal:[]}}
 let S;try{S=JSON.parse(localStorage.getItem("pounce.v1"))}catch(e){}
 S=S&&Array.isArray(S.cats)?S:fresh();
+/* drop the old sample cats saved in this browser */
+{const old={luna:"Luna",milo:"Milo",c1:"Cat 1",c2:"Cat 2"},gone=S.cats.filter(c=>old[c.id]===c.name);if(gone.length){S.cats=S.cats.filter(c=>!gone.includes(c));if(!S.cats.length)S.cats=[blank(gone[0].id)];if(!S.cats.some(c=>c.id===S.sel))S.sel=S.cats[0].id}}
 S.lang=S.lang||((navigator.language||"").startsWith("es")?"es":"en");
 let saveFailed=false;
 function save(){try{localStorage.setItem("pounce.v1",JSON.stringify(S))}catch(e){if(!saveFailed){saveFailed=true;toast(L("This browser is not saving data","Este navegador no guarda los datos"))}}}
@@ -336,7 +339,7 @@ function extraAction(a,v){
 document.addEventListener("input",e=>{if(e.target.id==="safeQ"){query=e.target.value;$("#safeR").innerHTML=results()}});
 document.addEventListener("submit",e=>{const f=e.target.dataset.f;
  if(f==="cat"){const d={name:$("#cName").value.trim(),age:+$("#cAge").value,energy:$("#cEnergy").value,style:$("#cStyle").value};if(!d.name)return;
-  if(editCat){Object.assign(S.cats.find(x=>x.id===editCat),d);editCat=null}else{const id=uid();S.cats.push({id,...d});S.sel=id}toast(L("Cat saved","Gato guardado"))}
+  if(editCat){Object.assign(S.cats.find(x=>x.id===editCat),d,{ph:false});editCat=null}else if(S.cats.length===1&&S.cats[0].ph){Object.assign(S.cats[0],d,{ph:false})}else{const id=uid();S.cats.push({id,...d});S.sel=id}toast(L("Cat saved","Gato guardado"))}
  else if(f==="plan"){const c=cat(),k=dkey(),kg=+$("#pKg").value;c.portion=$("#pPortion").value.trim();c.med=$("#pMed").value.trim();if(kg){S.care[k]=S.care[k]||{};(S.care[k][c.id]=S.care[k][c.id]||{}).kg=kg}else if(S.care[k]&&S.care[k][c.id])delete S.care[k][c.id].kg;toast(L("Saved","Guardado"))}
  else return;
  save();render();
@@ -369,7 +372,7 @@ const SCRATCH_TIP=()=>tip("Offer a vertical post tall enough for a full stretch,
 const trickCard=t=>{const k=cat().id+":"+t.id,n=S.tricks[k]||0,o=openTrick===t.id;return `<div class="card"><div class="row between"><h3>${trickName(t)}</h3><button data-a="trick" data-v="${t.id}" aria-expanded="${o}">${o?L("Close","Cerrar"):n>=4?L("Learned","Aprendido"):L(`Step ${n+1} of 4`,`Paso ${n+1} de 4`)}</button></div>${t.id==="scratch"?SCRATCH_TIP():""}${o?`<ol class="steps">${trickSteps(t).map((s,i)=>`<li class="${i<n?"mute":""}">${i===n?`<b>${s}</b>`:s}</li>`).join("")}</ol><div class="row"><button class="pri" data-a="step" data-v="${k}" data-d="1">${L(`${esc(cat().name)} got this step`,`${esc(cat().name)} lo ha logrado`)}</button><button data-a="step" data-v="${k}" data-d="-1">${L("Back a step","Volver un paso")}</button></div>`:""}</div>`};
 const clickCount=()=>L(`Clicks so far: ${S.clicks}`,`Clics hasta ahora: ${S.clicks}`);
 let tab="play",openTrick=null;
-const catChips=()=>`<div class="chips">${S.cats.map(c=>`<button data-a="sel" data-v="${c.id}" class="${c.id===cat().id?"on":""}">${esc(c.name)}</button>`).join("")}</div>`;
+const catChips=()=>S.cats.length<2?"":`<div class="chips">${S.cats.map(c=>`<button data-a="sel" data-v="${c.id}" class="${c.id===cat().id?"on":""}">${esc(c.name)}</button>`).join("")}</div>`;
 const V={
 resources(){return RES.map(([en,es,list])=>`<h2>${L(en,es)}</h2>${list.map(([u,t,a,b,lang])=>`<a class="card link" href="${u}" target="_blank" rel="noopener noreferrer"><h3>${t} <span aria-hidden="true">↗</span></h3><p>${L(a,b)}</p><span class="small mute">${L("Language","Idioma")}: ${lang}</span></a>`).join("")}`).join("")},
 play(){const c=cat(),r=todays(c);
