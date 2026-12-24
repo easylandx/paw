@@ -537,11 +537,6 @@ const RES=[
   ["https://indoorpet.osu.edu/","Indoor Pet Initiative","Ohio State University ideas for indoor cats.","Ideas de la Universidad de Ohio para gatos de interior.","EN / ES"],
   ["https://catvets.com/environmental_needs_-_spanish-pdf","GEMFE","Guide to a cat's environmental needs (PDF).","Guía de necesidades ambientales del gato (PDF).","ES"],
   ["https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/common-cat-hazards-0","Common cat hazards","Plants, medicines and products to keep out of reach.","Plantas, medicamentos y productos que conviene guardar.","EN"]]],
- ["Videos","Vídeos",[
-  ["https://www.youtube.com/playlist?list=PLzf8tGKj10zx8kYZAiY7xCPBX9PjN6RXC","Trimming your cat's claws","Step-by-step videos from Cornell.","Vídeos de Cornell paso a paso para cortar las uñas.","EN"],
-  ["https://www.youtube.com/playlist?list=PLzf8tGKj10zyxwR8NnmZU4r2C2Q2R6zJK","Brushing your cat's teeth","A gentle training plan from Cornell.","Un plan suave de Cornell para cepillar los dientes.","EN"],
-  ["https://www.youtube.com/playlist?list=PLzf8tGKj10zzjVOJPlS2VKWvF5sw22mT3","Scratching the right place","Choosing and placing a scratching post.","Cómo elegir y colocar un rascador.","EN"],
-  ["https://www.youtube.com/@JacksonGalaxy","Jackson Galaxy","Cat behaviour and enrichment channel.","Canal sobre conducta y enriquecimiento felino.","EN"]]],
  ["Apps","Apps",[
   ["https://musicforcats.com/","Music for Cats","David Teie's music composed for feline ears.","Música de David Teie compuesta para el oído felino.","EN"],
   ["https://apps.apple.com/us/app/cat-fishing-2/id494384429","Cat Fishing 2 (iPhone, iPad)","A screen game for paws, from Friskies.","Un juego de pantalla para sus patas, de Friskies.","EN"],
@@ -599,14 +594,13 @@ function more(){const c=cat(),w=S.week||{},has=k=>(S.tricks[c.id+":"+k]||0)>=4;
  <h2>${L("Badges","Insignias")}</h2><div class="card"><div class="chips">${badges.map(b=>`<span style="padding:6px 10px;border:1px solid var(--line);border-radius:99px;opacity:${b[2]?1:.45}">${b[2]?"🏅":"🔒"} ${L(b[0],b[1])}</span>`).join("")}</div></div>`}
 function playExtra(){return `
  <h2>${L("Soundboard","Sonidos")}</h2><div class="card"><div class="row">${Object.keys(SOUNDS).map(n=>`<button data-a="sound" data-v="${n}">${L(...SOUND_NAMES[n])}</button>`).join("")}</div><p class="small mute">${L("Keep the volume low. Stop if your cat looks tense, flattens their ears or hides.","Con el volumen bajo. Para si tu gato se tensa, echa las orejas hacia atrás o se esconde.")}</p></div>`}
-function guidePage(){return `
- <h2>${L("Problem solvers","Solución de problemas")}</h2>${GUIDES.map(g=>`<details class="card"><summary><b>${L(g[0],g[1])}</b></summary><ol class="steps">${L(g[2],g[3]).split("|").map(x=>`<li>${x}</li>`).join("")}</ol></details>`).join("")}`}
 /* ---------- care library and reminders ---------- */
 const KIT=[["Styptic powder, for claws only","Polvo hemostático, solo para uñas"],["Digital pet thermometer (ask your vet how to use it)","Termómetro digital para mascotas (pregunta a tu veterinario cómo usarlo)"],["Gauze","Gasas"],["Sterile saline","Suero fisiológico"],["Vet and emergency clinic numbers","Teléfonos del veterinario y de urgencias"]];
 const LIB=[
 ["Preventative Health","Salud preventiva",[
 ["Teeth","Dientes","Let your cat lick cat toothpaste off your finger, then try a finger brush, then a soft pet brush. Never use human toothpaste.","Deja que lama pasta para gatos de tu dedo, prueba después un dedil y luego un cepillo suave. Nunca uses pasta humana."],
 ["Paws and claws","Patas y uñas","Look for cracked pads, litter between toes and claws curling into the pad, especially in older cats.","Busca almohadillas agrietadas, arena entre los dedos y uñas que se curvan hacia la almohadilla, sobre todo en gatos mayores."],
+["Trimming your cat's claws","Cortar las uñas a tu gato","Pick a calm moment. Press a toe gently to show the claw and snip only the clear tip, well away from the pink part. One paw at a time is fine, then give a treat. Ask your vet to show you if unsure.","Elige un momento tranquilo. Presiona el dedo con suavidad para sacar la uña y corta solo la punta transparente, lejos de la parte rosa. Vale una pata cada vez, y después un premio. Si dudas, pide a tu veterinario que te enseñe."],
 ["Ears and eyes","Orejas y ojos","Dark, crumbly wax or new tear staining needs a vet. Wipe only the outside, with vet-approved wipes.","La cera oscura y granulosa o un lagrimeo nuevo requieren veterinario. Limpia solo por fuera, con toallitas aprobadas."],
 ["Parasites and vaccines","Parásitos y vacunas","Indoor cats can catch parasites too. Follow your vet’s product and booster schedule. Never use dog flea products: some can kill cats.","Los gatos de interior también pueden tener parásitos. Sigue el producto y las vacunas que indique tu veterinario. Nunca uses antipulgas de perro: algunos pueden matar a un gato."],
 ["Water and food","Agua y comida","Offer wet food or add water to dry food. Any broth must be unsalted, with no onion or garlic. Weigh portions on a kitchen scale.","Ofrece comida húmeda o añade agua al pienso. El caldo, siempre sin sal, cebolla ni ajo. Pesa las raciones en una báscula."]]],
@@ -616,7 +610,8 @@ const LIB=[
 ["Cords and small objects","Cables y objetos pequeños","Cover cables and put away hair ties, yarn, rubber bands and tinsel. If string is hanging from mouth or bottom, do not pull it: call a vet.","Protege los cables y guarda gomas, lana y espumillón. Si asoma un hilo por la boca o el ano, no tires: llama al veterinario."],
 ["Calm safe zones","Zonas tranquilas","Before noise, guests or a move, set up a high hiding place. A feline pheromone diffuser may help.","Antes de ruidos, visitas o mudanzas, prepara un escondite en alto. Un difusor de feromonas felinas puede ayudar."],
 ["Temperature","Temperatura","A cool mat and shade in summer; a warm, draught-free bed in winter.","Alfombrilla fresca y sombra en verano; cama cálida y sin corrientes en invierno."],
-["Cat grass","Hierba para gatos","Grow oat or wheat grass for your cat to nibble, and keep brushing to limit hairballs. No lilies at home.","Cultiva avena o trigo para que mordisquee y sigue cepillando para reducir las bolas de pelo. Nada de lirios en casa."]]],
+["Cat grass","Hierba para gatos","Grow oat or wheat grass for your cat to nibble, and keep brushing to limit hairballs. No lilies at home.","Cultiva avena o trigo para que mordisquee y sigue cepillando para reducir las bolas de pelo. Nada de lirios en casa."],
+["Scratching the right place","Arañar donde toca","Put a sturdy post, tall enough for a full stretch, next to where your cat already scratches. Add a flat cardboard scratcher. Reward every use. No shouting or punishment.","Pon un rascador estable, lo bastante alto para estirarse del todo, junto a donde ya araña. Añade uno plano de cartón. Premia cada uso. Sin gritos ni castigos."]]],
 ["Life-Stage Care","Cuidados según la edad",[
 ["Kittens","Gatitos","Keep up the vet’s vaccine and parasite plan, and make handling, brushing and the carrier gentle and fun.","Sigue el plan de vacunas y parásitos del veterinario y acostúmbralo con suavidad a las manos, el cepillo y el transportín."],
 ["Adults","Adultos","A yearly vet check, a steady weight and daily play.","Revisión anual, peso estable y juego diario."],
@@ -635,6 +630,7 @@ const CARE_ART=[
 ()=>sitC(0,P("M74 16h36v34H74z","#fff")+line("M74 26h36M82 12v8M102 12v8M82 36l5 5 10-10","#7b61c9")),
 ()=>POSE.peek(COATS[3])+line("M70 72l40-14","#3fb8af",6)+line("M70 67l-3-7M76 65l-3-7",INK,2),
 ()=>sitC(2,O(96,54,14,13,"#f1c7b5")+[[78,36],[90,28],[104,30],[114,40]].map(([x,y])=>O(x,y,5,6,"#f1c7b5")).join("")),
+()=>g(46,44,1,O(0,14,27,24,"#f4a03c")+[[-24,-8],[-9,-18],[9,-18],[24,-8]].map(([x,y])=>line(`M${x} ${y-7}q3-7 8-7`,INK,2.5)+O(x,y,9,11,"#f4a03c")+O(x,y+2,4,5,"#f3a5a0")).join("")+O(0,17,14,11,"#f3a5a0"))+line("M76 18l30 26M106 18L76 44","#8e95a8",5)+`<circle cx="108" cy="50" r="7" fill="none" stroke="#7b61c9" stroke-width="4"/><circle cx="108" cy="12" r="7" fill="none" stroke="#7b61c9" stroke-width="4"/>`,
 ()=>POSE.peek(COATS[0])+line("M98 30l-18 4M98 30l8-6",INK,3)+O(108,22,8,8,"#fff"),
 ()=>sitC(1,P("M96 12l18 7v14q-4 14-18 20q-14-6-18-20V19z","#3fb8af")+line("M88 32l6 6 11-12","#fff",4)),
 ()=>sitC(3,"",P("M10 6h84v62H10z","#bfe4f2")+line("M10 6h84v62H10zM31 6v62M52 6v62M73 6v62M10 27h84M10 48h84",INK,2)),
@@ -642,6 +638,7 @@ const CARE_ART=[
 ()=>P("M14 30h92v56H14z","#d9a05b")+O(60,60,30,24,"#3b2d63")+POSE.peek(COATS[2])+star(18,16)+star(104,14),
 ()=>sitC(1,O(98,22,12,12,"#ffc94d")+line("M98 4v4M80 22h-4M84 8l3 3M112 8l-3 3","#f2a81d"),O(52,84,48,7,"#9fd8ee")),
 ()=>POSE.peek(COATS[0])+P("M70 66h44l-6 20H76z","#c96f4a")+[76,84,92,100,108].map(x=>line(`M${x} 66q-4-12 2-24`,"#4f9a4a")).join(""),
+()=>POSE.stand(COATS[2])+P("M78 8h16v72H78z","#c99560")+[20,32,44,56,68].map(y=>line(`M78 ${y}l16 6`,"#8d5a34",2)).join("")+P("M64 79h46v7H64z","#7b61c9")+star(108,22),
 ()=>g(46,54,.27,sit(COATS[0]))+g(84,64,.2,sit(COATS[3]))+star(100,20),
 ()=>sitC(2,O(100,76,9,9,"#ff6f7d")+star(20,20)+star(102,30)),
 ()=>sitC(3,P("M70 90l44-22v22z","#a8744d")+line("M78 86l-4-6M90 80l-4-6M102 74l-4-6","#ffd27a"),O(50,82,44,9,"#7b61c9")),
@@ -686,7 +683,11 @@ eat:[
 ["Call the vet","Llama al veterinario","A cat that goes about 24 hours without eating needs a vet promptly.|Ask before any diet: fast weight loss can harm the liver.","Un gato que pasa unas 24 horas sin comer necesita veterinario pronto.|Consulta antes de una dieta: adelgazar deprisa puede dañar el hígado."]],
 sleep:[
 ["How much","Cuánto","Many adult cats sleep 12 to 16 hours a day.|Kittens and older cats often sleep more.","Muchos gatos adultos duermen de 12 a 16 horas al día.|Los gatitos y los mayores suelen dormir más."],
+["Dawn and dusk","Amanecer y atardecer","Cats tend to be most active around sunrise and sunset.|Daytime naps save energy for the hunt.|A play session in the evening suits their clock.","Los gatos suelen estar más activos al amanecer y al atardecer.|Las siestas de día ahorran energía para cazar.|Jugar por la tarde va con su reloj."],
+["Do cats dream?","¿Sueñan los gatos?","Cats have REM sleep, the stage linked to dreaming.|Twitching whiskers, paws or tail are usually normal.|Do not wake them. A fit, with stiffness or hard paddling, needs a vet.","Los gatos tienen sueño REM, la fase asociada a soñar.|Mover bigotes, patas o cola suele ser normal.|No lo despiertes. Una convulsión, con rigidez o pataleo fuerte, requiere veterinario."],
+["Sleep positions","Posturas para dormir","A tight curl keeps warmth in.|Belly up often means they feel safe, but it is not always an invitation to touch.|A loaf with paws tucked is often a light rest.","Hecho un ovillo conserva el calor.|Panza arriba suele indicar que se siente seguro, pero no siempre invita a tocar.|En forma de pan, con las patas recogidas, suele descansar ligero."],
 ["A good bed","Una buena cama","Offer a quiet spot, one high up and one hidden.|Cool in summer, warm and draught-free in winter.|Give older cats a ramp or step.|Let a sleeping cat be.","Un sitio tranquilo, uno en alto y otro escondido.|Fresco en verano; cálido y sin corrientes en invierno.|Rampa o escalón para los mayores.|No lo despiertes."],
+["Check before you close","Mira antes de cerrar","Cats love warm, snug places to nap.|Look inside the washer and dryer before every use.|Check wardrobes and drawers before closing them.","A los gatos les encantan los rincones cálidos y recogidos.|Mira dentro de la lavadora y la secadora antes de usarlas.|Revisa armarios y cajones antes de cerrarlos."],
 ["Calm nights","Noches tranquilas","Play a hunt before bed, then serve a meal from the daily ration.|Keep the same routine.|Do not reward wake-up calls.","Juega a cazar antes de dormir y sirve después una comida de la ración.|Mantén la misma rutina.|No premies las llamadas para despertarte."],
 ["Call the vet","Llama al veterinario","A sudden change in sleep, hiding, or new night crying needs a check.","Un cambio brusco de sueño, esconderse o maullidos nocturnos nuevos requieren revisión."]]};
 /* sleeping cat: the usual head with the eyes closed */
@@ -696,7 +697,11 @@ const zzz=(x,y)=>line(`M${x} ${y}h8l-8 8h8M${x+12} ${y-12}h10l-10 10h10`,"#7b61c
 const moon=(x,y)=>O(x,y,10,10,"#ffc94d")+O(x+5,y-3,8,8,"#d9d0f5");
 const SLEEP_ART=[
 ["#d9d0f5",()=>g(56,52,.5,curled(COATS[0]))+zzz(88,30)+`<circle cx="18" cy="20" r="11" fill="#fff" stroke="${INK}" stroke-width="2"/>`+line("M18 13v7l5 4",INK,2)],
+["#f9d3dc",()=>O(60,72,22,22,"#ffc94d")+line("M60 40v-10M34 50l-8-7M86 50l8-7M24 70h-10M96 70h10","#ffc94d")+P("M0 72h120v18H0z","#7b61c9")+g(60,54,.34,sit(COATS[1]))],
+["#d9d0f5",()=>g(44,58,.46,curled(COATS[2]))+O(70,40,3,3,"#fff")+O(77,33,5,5,"#fff")+O(96,21,22,17,"#fff")+O(93,21,11,6,"#3fb8af")+P("M102 21l10-7v14z","#3fb8af")+O(88,19,1.5,1.5,INK)],
+["#d6ecd9",()=>g(32,52,.34,curled(COATS[0]))+g(88,52,.34,O(0,22,52,34,COATS[3][0])+O(0,28,30,20,COATS[3][2])+line("M-34 4l-8-30M34 4l8-30",COATS[3][0],14)+g(0,-18,.8,dozing(COATS[3])))+P("M6 74h108v8H6z","#7b61c9")],
 ["#ffe9b8",()=>O(60,70,52,17,"#7b61c9")+O(60,66,40,11,"#d9d0f5")+g(62,48,.46,curled(COATS[2]))+zzz(94,28)],
+["#c9ecf5",()=>P("M28 8h64v76H28z","#fff",`stroke="${INK}" stroke-width="2"`)+line("M28 24h64",INK,2)+O(40,16,3,3,"#ff6f7d")+O(50,16,3,3,"#3fb8af")+`<circle cx="60" cy="54" r="25" fill="#3b2d63" stroke="#a9adb8" stroke-width="5"/>`+g(60,58,.32,dozing(COATS[0]))+zzz(98,28)],
 ["#d9d0f5",()=>moon(98,20)+[[16,18],[40,10],[70,22]].map(([x,y])=>line(`M${x-3} ${y}h6M${x} ${y-3}v6`,"#fff",2)).join("")+P("M8 72h104v12H8z","#3fb8af")+g(56,50,.46,curled(COATS[3]))+ball(102,62)],
 ["#c9ecf5",()=>POSE.sit(COATS[1])+P("M88 10h24v24H88z","#fff")+line("M100 15v14M93 22h14","#d9534f",5)+`<text x="20" y="34" text-anchor="middle" font-size="24" font-weight="800" fill="#7b61c9">?</text>`]];
 let sleepI=0;
@@ -750,7 +755,7 @@ function render(){
  $("#today").textContent=new Date().toLocaleDateString(loc(),{weekday:"long",day:"numeric",month:"long"});
  document.documentElement.lang=S.lang;
  document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===S.lang));
- $("#view").innerHTML=tab==="play"?V.play()+playExtra()+ageCard():tab==="train"?V.train()+badgeList():tab==="care"?careRead():tab==="resources"?guidePage()+V.resources():V[tab]();
+ $("#view").innerHTML=tab==="play"?V.play()+playExtra()+ageCard():tab==="train"?V.train()+badgeList():tab==="care"?careRead():tab==="resources"?V.resources():V[tab]();
  const d=day(),go=k=>`data-a="tab" data-v="${k}"`;
  $("#nav").innerHTML=[
   [go("play"),L("Play","Jugar"),"play",playMin(dkey(),cat().id)],
