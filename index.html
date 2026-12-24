@@ -364,6 +364,19 @@ const PAWS=[["fl","Front left","Delantera izda."],["fr","Front right","Delantera
 const MILES=[["paw","Touched a paw, stayed relaxed","Le tocas una pata y sigue tranquilo"],["toe","Let you gently press a toe","Deja que le presiones un dedo"],["clip","Sniffed the nail clippers","Ha olido el cortaúñas"],["ear","Let you look in an ear","Deja que le mires una oreja"],["lip","Let you lift a lip","Deja que le levantes el labio"],["brush","Sniffed the toothbrush","Ha olido el cepillo de dientes"],["in","Walked into the carrier willingly","Entra en el transportín por su cuenta"],["door","Relaxed with the carrier door closed","Tranquilo con la puerta del transportín cerrada"]];
 const TAGS=[["zoom","Zoomies","Carreras locas"],["scratch","Scratched furniture","Arañó muebles"],["hair","Hairball","Bola de pelo"],["cuddle","Extra cuddly","Muy mimoso"]];
 const IDEAS=[["Cardboard box fort","Fuerte de cajas","Join two boxes, cut doorways and hide a toy inside.","Une dos cajas, recorta puertas y esconde un juguete dentro."],["Ice cube hockey","Hockey con hielo","Slide one ice cube across a hard floor and let your cat bat it about. You can freeze unsalted chicken broth or tuna water, made with no onion or garlic.","Desliza un cubito por un suelo duro y deja que lo empuje a zarpazos. Puedes congelar caldo de pollo sin sal o agua de atún, sin cebolla ni ajo."],["Window bird-watching","Mirar pájaros","Clear a spot by a closed window and add a cushion.","Prepara un hueco junto a una ventana cerrada y pon un cojín."],["Paper bag tunnel","Túnel de papel","Cut off the handles, lay the bag down and rustle it.","Quita las asas, tumba la bolsa y haz ruido con ella."],["Treat muffin tin","Molde con premios","Put treats in a muffin tin and cover each with a ball.","Pon premios en un molde de magdalenas y tapa cada uno con una pelota."],["Towel burrito","Toalla enrollada","Roll a few treats inside a towel for your cat to nose open.","Enrolla unos premios en una toalla para que la abra con el hocico."],["Pom-pom chase","Caza del pompón","Flick a pom-pom along the hallway.","Lanza un pompón por el pasillo."],["New smell day","Día de olores","Offer a clean cardboard box that came from outside to explore.","Deja que explore una caja de cartón limpia que venga de fuera."]];
+/* home projects and quick DIY ideas, also shown as play cards */
+IDEAS.push(
+ ["Bathtub ping-pong","Ping-pong en la bañera","Drop one or two ping-pong balls into a dry, empty bathtub.","Echa una o dos pelotas de ping-pong en la bañera seca y vacía."],
+ ["Doorway toy","Juguete en la puerta","Hang a light feather toy on elastic from a door frame. Only while you watch, then put it away.","Cuelga un juguete ligero con elástico del marco. Solo con vigilancia; guárdalo después."],
+ ["Shoebox ball","Pelota en caja de zapatos","Cut two paw-sized holes in a shoebox and drop a ball inside.","Recorta dos agujeros del tamaño de una pata en una caja de zapatos y mete una pelota."],
+ ["Toilet roll puzzle","Puzle de rollo de papel","Stuff a toilet roll with a few treats and fold the ends.","Mete unos premios en un rollo de papel higiénico y dobla los extremos."],
+ ["Paper ball flick","Bola de papel","Crumple a sheet of packing paper and flick it across the floor. Put it away if your cat starts eating it.","Arruga una hoja de papel de embalar y lánzala por el suelo. Guárdala si tu gato empieza a comérsela."]);
+Object.assign(IDEA_ART,{
+"Bathtub ping-pong":["#c9ecf5",g(44,34,.36,head(COATS[2]))+P("M8 46h104q-4 34-24 36H32Q12 80 8 46z","#fff",`stroke="${INK}" stroke-width="3"`)+O(54,60,6,6,"#f2a81d")+O(80,66,6,6,"#ff6f7d")+line("M26 82l-4 6M94 82l4 6")],
+"Doorway toy":["#ffe9b8",line("M14 88V8h92v80","#a8744d",7)+line("M76 12q-5 8 0 14t0 14",INK,2)+g(76,46,.45,feather())+g(44,60,.36,sit(COATS[0]))],
+"Shoebox ball":["#d6ecd9",g(40,30,.36,head(COATS[1]))+P("M14 46h92v36H14z","#d9a05b")+P("M10 40h100v10H10z","#b97f3e")+O(40,66,11,11,"#3b2d63")+O(80,66,11,11,"#3b2d63")+O(80,69,6,6,"#ff6f7d")+O(40,70,8,6,COATS[1][2])],
+"Toilet roll puzzle":["#f9d3dc",g(34,42,.42,head(COATS[3]))+P("M54 54h46v28H54z","#d8b27a")+O(54,68,7,14,"#8d6a43")+O(100,68,7,14,"#b98f58")+[[104,84],[46,82],[112,78]].map(([x,y])=>treat(x,y)).join("")],
+"Paper ball flick":["#d9d0f5",g(38,56,.42,crouch(COATS[2]))+P("M84 62l10-8 12 3 6 11-7 11-14 1-9-8z","#fff",`stroke="${INK}" stroke-width="2"`)+line("M92 56l4 12 12 2M96 68l-8 8","#9b93ad",2)+line("M80 58l-9-5M80 72H68M96 46l3-9","#7b61c9")]});
 let T=null;
 const shuffle=a=>{const o=a.slice();for(let i=o.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]]}return o};
 let mix=shuffle(IDEAS);
@@ -587,11 +600,7 @@ function more(){const c=cat(),w=S.week||{},has=k=>(S.tricks[c.id+":"+k]||0)>=4;
 function playExtra(){return `
  <h2>${L("Soundboard","Sonidos")}</h2><div class="card"><div class="row">${Object.keys(SOUNDS).map(n=>`<button data-a="sound" data-v="${n}">${L(...SOUND_NAMES[n])}</button>`).join("")}</div><p class="small mute">${L("Keep the volume low. Stop if your cat looks tense, flattens their ears or hides.","Con el volumen bajo. Para si tu gato se tensa, echa las orejas hacia atrás o se esconde.")}</p></div>`}
 function guidePage(){return `
- <h2>${L("Problem solvers","Solución de problemas")}</h2>${GUIDES.map(g=>`<details class="card"><summary><b>${L(g[0],g[1])}</b></summary><ol class="steps">${L(g[2],g[3]).split("|").map(x=>`<li>${x}</li>`).join("")}</ol></details>`).join("")}
- <h2>${L("Home projects","Proyectos en casa")}</h2>${PROJECTS.map(g=>`<details class="card"><summary><b>${L(g[0],g[1])}</b></summary><p>${L(g[2],g[3])}</p></details>`).join("")}
- <h2>${L("Activities","Actividades")}</h2>
- <div class="card"><h3>${L("60-second DIY enrichment","Enriquecimiento casero en 60 segundos")}</h3><div class="chead">${counter(diyI+1,DIY.length)}</div><p>${L(DIY,DIY_ES)[diyI]}</p><button data-a="diy">${L("Another one","Otra idea")}</button>${tip("Cardboard boxes, paper bags with the handles cut off and stuffed toilet rolls all work. Supervise, and remove anything small enough to swallow.","Sirven cajas de cartón, bolsas de papel sin asas y rollos de papel higiénico rellenos. Vigila y retira lo que pueda tragarse.")}</div>
- <div class="card"><h3>${L("Climb and watch","Trepar y observar")}</h3><p>${L("Give your cats a high spot: a cat tree, a window hammock or a wall shelf.","Dales un sitio en alto: un árbol para gatos, una hamaca de ventana o un estante.")}</p>${tip("High places feel safe, and a window with birds outside is “cat TV”.","La altura les da seguridad, y una ventana con pájaros es su «tele».")}</div>`}
+ <h2>${L("Problem solvers","Solución de problemas")}</h2>${GUIDES.map(g=>`<details class="card"><summary><b>${L(g[0],g[1])}</b></summary><ol class="steps">${L(g[2],g[3]).split("|").map(x=>`<li>${x}</li>`).join("")}</ol></details>`).join("")}`}
 /* ---------- care library and reminders ---------- */
 const KIT=[["Styptic powder, for claws only","Polvo hemostático, solo para uñas"],["Digital pet thermometer (ask your vet how to use it)","Termómetro digital para mascotas (pregunta a tu veterinario cómo usarlo)"],["Gauze","Gasas"],["Sterile saline","Suero fisiológico"],["Vet and emergency clinic numbers","Teléfonos del veterinario y de urgencias"]];
 const LIB=[
@@ -639,6 +648,15 @@ const CARE_ART=[
 ()=>POSE.stand(COATS[1])+line("M14 26q8 8 0 18M106 26q-8 8 0 18","#7b61c9"),
 /* climb and watch: cat on a shelf beside a window with a bird */
 ()=>P("M62 6h50v52H62z","#bfe4f2",`stroke="${INK}" stroke-width="3"`)+line("M87 6v52M62 32h50",INK,2)+O(100,22,7,5,"#8a5a44")+P("M93 21l-6 2 6 3z","#f2a81d")+g(36,32,.3,sit(COATS[0]))+P("M6 63h62v6H6z","#a8744d")+line("M16 69v10l10-10M58 69v10l-10-10","#8d5a34",3)];
+/* problem solvers: one drawing each, same order as GUIDES */
+const cross=(x,y)=>line(`M${x-7} ${y-7}l14 14M${x+7} ${y-7}l-14 14`,"#d9534f",4),heart=(x,y)=>P(`M${x} ${y}q-6-10-13-2q0 9 13 17q13-8 13-17q-7-8-13 2`,"#ff6f7d");
+const extraArt=(n)=>[
+()=>P("M6 58h108v8H6zM14 66h8v24h-8zM98 66h8v24h-8z","#a8744d")+g(48,34,.3,sit(COATS[0]))+cross(96,30),
+()=>O(98,18,10,10,"#ffc94d")+O(103,15,8,8,TRICK_BG[(CARE_ART.length+1)%5])+g(62,56,.42,crouch(COATS[1]))+line("M8 44h18M4 56h20M10 68h14","#7b61c9"),
+()=>g(34,48,.34,sit(COATS[2]))+g(88,48,.34,sit(COATS[0]))+heart(61,14),
+()=>POSE.sit(COATS[3])+hand(70,66)+P("M92 24h20q8 8 0 16H92q-8-8 0-16z","#fff",`stroke="${INK}" stroke-width="2"`)+P("M102 24h10q8 8 0 16h-10z","#ff6f7d")][n]();
+function careExtras(){const ol=s=>`<ol class="steps">${s.split("|").map(x=>`<li>${x}</li>`).join("")}</ol>`;
+ return GUIDES.map(x=>[L("Problem solvers","Solución de problemas"),L(x[0],x[1]),ol(L(x[2],x[3]))])}
 function careDeck(){const d=L("Daily care","Cuidado diario");
  const txt=t=>`<p>${t}</p>`,ul=a=>`<ul class="steps">${a.map(x=>`<li>${x}</li>`).join("")}</ul>`;
  return [
@@ -647,10 +665,11 @@ function careDeck(){const d=L("Daily care","Cuidado diario");
  [d,L("How often","Cada cuánto"),ul([L("Teeth: daily.","Dientes: a diario."),L("Brushing: daily for long hair, weekly for short.","Cepillado: a diario el pelo largo, semanal el corto."),L("Paws and claws: weekly.","Patas y uñas: cada semana."),L("Ears, eyes and parasite protection: monthly, or as your vet advises.","Orejas, ojos y antiparasitario: cada mes o según tu veterinario."),L("Microchip details and safety collar: once a year.","Microchip y collar de seguridad: una vez al año."),L("Vet check: yearly, twice a year from age 7.","Veterinario: una vez al año, dos desde los 7.")])],
  ...LIB.flatMap(([en,es,items])=>items.filter(i=>!["Water and food","Bowls"].includes(i[0])).map(i=>[L(en,es),L(i[0],i[1]),txt(L(i[2],i[3]))])),
  [L("Body language","Cómo habla su cuerpo"),L("Body language","Cómo habla su cuerpo"),BODY.map(x=>`<div class="task"><div><b>${L(x[1],x[2])}</b><span class="mute">${L(x[3],x[4])}</span></div></div>`).join("")],
- [d,L("Climb and watch","Trepar y observar"),txt(L("Give your cats a high spot: a cat tree, a window hammock or a wall shelf.","Dales un sitio en alto: un árbol para gatos, una hamaca de ventana o un estante."))+tip("High places feel safe, and a window with birds outside is “cat TV”.","La altura les da seguridad, y una ventana con pájaros es su «tele».")]]}
+ [d,L("Climb and watch","Trepar y observar"),txt(L("Give your cats a high spot: a cat tree, a window hammock or a wall shelf.","Dales un sitio en alto: un árbol para gatos, una hamaca de ventana o un estante."))+tip("High places feel safe, and a window with birds outside is “cat TV”.","La altura les da seguridad, y una ventana con pájaros es su «tele».")],
+ ...careExtras()]}
 function careRead(){const list=a=>`<div class="card"><ul class="steps">${a.map(x=>`<li>${x}</li>`).join("")}</ul></div>`;
  const deck=careDeck(),n=careI%deck.length,[group,title,body]=deck[n];
- return `<div class="card">${flipNav("nextcare",careI)}<div class="chead"><span>${group}</span>${counter(n+1,deck.length)}</div><h3>${title}</h3><svg viewBox="0 0 120 90" aria-hidden="true" style="display:block;width:100%;max-width:360px;height:auto;margin:10px auto;border-radius:14px;background:${TRICK_BG[n%5]}">${CARE_ART[n]()}</svg>${body}</div>
+ return `<div class="card">${flipNav("nextcare",careI)}<div class="chead"><span>${group}</span>${counter(n+1,deck.length)}</div><h3>${title}</h3><svg viewBox="0 0 120 90" aria-hidden="true" style="display:block;width:100%;max-width:360px;height:auto;margin:10px auto;border-radius:14px;background:${TRICK_BG[n%5]}">${n<CARE_ART.length?CARE_ART[n]():extraArt(n-CARE_ART.length)}</svg>${body}</div>
  <h2>${L("Is it safe for cats?","¿Es seguro para gatos?")}</h2><details class="card"><summary><b>${L("Show the list","Ver la lista")}</b></summary>${SAFE.map(x=>{const [en,es]=x[1].split("|");return `<div class="task"><div><b>${L(en,es)}</b><span class="mute">${L(x[2],x[3])}</span></div><em class="tag ${x[0]}">${L(...VERDICT[x[0]])}</em></div>`}).join("")}</details>
  <h2>${L("First-aid kit","Botiquín")}</h2>${list(KIT.map(x=>L(x[0],x[1])))}${tip("First aid does not replace a vet. In an emergency, call one straight away.","Los primeros auxilios no sustituyen al veterinario. En una urgencia, llámalo de inmediato.")}`}
 function myCats(){const e=S.cats.find(x=>x.id===editCat)||{name:"",age:2,energy:"medium",style:"stalk"};
