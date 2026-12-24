@@ -51,6 +51,9 @@ label{display:block;font-size:13px;color:var(--mute);min-width:0}
 .tile.slim{min-height:0;font-weight:500}
 #tmr{font:800 48px/1.2 "Bricolage Grotesque",system-ui,sans-serif;font-variant-numeric:tabular-nums}
 .link{display:block;color:var(--fg);text-decoration:none}.link p{margin:4px 0}
+.tag{font-style:normal;font-size:12px;font-weight:700;border-radius:999px;padding:3px 9px;flex:none;color:var(--on-gold)}
+.tag.ok{background:var(--lime)}.tag.care{background:var(--gold)}.tag.no{background:#b23a48;color:#fff}
+#sheet{font-size:13px}
 .week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;align-items:end;height:96px;margin-top:10px}
 .week div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:11px;color:var(--mute)}
 .week i{display:block;width:100%;background:var(--violet);border-radius:6px 6px 2px 2px;min-height:3px}
@@ -229,6 +232,116 @@ function hubAction(a,v){const id=cat().id;
  save();render();
 }
 
+/* ---------- body language, safety checker, profiles, vet sheet ---------- */
+TRICKS.push(
+ {id:"kiss",g:"trick",n:"Kiss / nose boop",es:"Besito / toque de nariz",steps:["Sit at your cat's level and hold a treat near your cheek.","Click when your cat leans towards your face.","Click only when the nose touches your cheek.","Add the word “kiss”. Practise with a relaxed cat who enjoys being close."],esSteps:["Ponte a su altura y sujeta un premio junto a tu mejilla.","Haz clic cuando se acerque a tu cara.","Haz clic solo cuando su nariz toque tu mejilla.","Añade la palabra «besito». Practica con un gato tranquilo al que le guste estar cerca."]},
+ {id:"lap",g:"trick",n:"Jump to lap, then shoulder",es:"Subir al regazo y al hombro",steps:["Sit on the floor, pat your lap and hold a treat above it.","Click and reward four paws on your lap. Add the cue “up”.","Kneel and lure your cat from a chair towards your shoulder.","For confident adult cats, try from a stable surface at shoulder height. Wear a thick top."],esSteps:["Siéntate en el suelo, da palmaditas en tu regazo y sujeta un premio encima.","Clic y premio con las cuatro patas en tu regazo. Añade la señal «arriba».","De rodillas, guíalo desde una silla hacia tu hombro.","Con gatos adultos y seguros, prueba desde una superficie estable a la altura del hombro. Lleva ropa gruesa."]},
+ {id:"roll",g:"trick",n:"Roll over",es:"La croqueta",steps:["Start with your cat lying down on a soft surface.","Move a treat from the nose towards the shoulder. Click when the head follows.","Keep going until your cat leans onto one side, and reward.","Complete the circle. Go at your cat's pace and keep it gentle."],esSteps:["Empieza con el gato tumbado sobre algo blando.","Lleva un premio de la nariz hacia el hombro. Clic cuando siga con la cabeza.","Continúa hasta que se apoye de lado y premia.","Completa la vuelta. A su ritmo y con suavidad."]},
+ {id:"buttons",g:"trick",n:"Talking buttons",es:"Botones parlantes",steps:["Record one word, such as “play”, on a sound button.","Press it yourself, then play straight away. Repeat for several days.","Reward any paw on the button and give what it says.","Add “treat” or “cuddle” once the first button is clear. Keep each one in the same place."],esSteps:["Graba una palabra, como «jugar», en un botón con sonido.","Púlsalo tú y juega al momento. Repite varios días.","Premia cualquier pata sobre el botón y dale lo que dice.","Añade «premio» o «mimos» cuando domine el primero. Deja cada botón en su sitio."]},
+ {id:"muffin",g:"game",n:"Muffin tin puzzle",es:"Puzle del molde de magdalenas",steps:["Put a little kibble in each cup of a muffin tin and leave it open.","Cover half the cups with light balls or crumpled paper.","Cover every cup.","Put food under only some cups so your cat sniffs them out."],esSteps:["Pon un poco de pienso en cada hueco del molde y déjalo destapado.","Tapa la mitad con pelotas ligeras o papel arrugado.","Tapa todos los huecos.","Pon comida solo en algunos para que los busque con el olfato."]}
+);
+
+const SENSE=[
+ ["Cat-safe garden","Jardín para gatos","Grow small pots of cat grass, catnip or silvervine for safe chewing and new smells. A little catnip goes a long way.","Cultiva macetas pequeñas de hierba gatera, menta gatuna o matatabi para mordisquear y oler. Con un poco de menta gatuna basta."],
+ ["Outdoor scent tray","Bandeja de olores","Offer pinecones, fallen leaves or large smooth stones in a tray. Choose clean, pesticide-free items too big to swallow.","Ofrece piñas, hojas caídas o piedras lisas grandes en una bandeja. Que estén limpias, sin pesticidas y no se puedan tragar."],
+ ["Ice cube hockey","Hockey con hielo","Slide an ice cube across a hard floor. You can freeze unsalted chicken broth or tuna water, made with no onion or garlic.","Desliza un cubito por un suelo duro. Puedes congelar caldo de pollo sin sal o agua de atún, sin cebolla ni ajo."],
+ ["Bubble chasing","Cazar burbujas","Blow pet-safe catnip bubbles and let your cat chase and pop them.","Haz pompas de menta gatuna aptas para mascotas y deja que las persiga."],
+ ["Music and sounds","Música y sonidos","Try cat music or gentle nature sounds during storms or when your cat is home alone. Keep the volume low.","Prueba música para gatos o sonidos suaves de la naturaleza durante las tormentas o cuando esté solo. Con el volumen bajo."]
+];
+const sensory=()=>`<h2>${L("Sensory enrichment","Estímulo sensorial")}</h2>${SENSE.map(x=>`<div class="card"><h3>${L(x[0],x[1])}</h3><p>${L(x[2],x[3])}</p></div>`).join("")}<p class="small mute">${L("The soundboard below has chirps, leaves, squeaks and purring. Cat music is linked in Resources.","Más abajo, en Sonidos, tienes trinos, hojas, chillidos y ronroneo. La música para gatos está en Recursos.")}</p>`;
+
+const BODY=[
+ ["p","Tail straight up","Cola en alto","Friendly and confident.","Amistoso y seguro."],
+ ["p","Slow blink","Parpadeo lento","Relaxed and trusting. Blink slowly back.","Relajado y confiado. Devuélvele el parpadeo."],
+ ["p","Ears forward","Orejas hacia delante","Curious and interested.","Curioso e interesado."],
+ ["p","Low crouch with a wiggle","Agachado y meneando el trasero","Ready to pounce.","Listo para saltar."],
+ ["s","Tail thrashing or thumping","Cola que golpea","Had enough for now.","Ya tiene bastante por ahora."],
+ ["s","Ears sideways or flat","Orejas de lado o aplastadas","Worried or annoyed.","Preocupado o molesto."],
+ ["s","Puffed tail, arched back","Cola erizada y lomo arqueado","Frightened.","Asustado."],
+ ["s","Tail tucked, hiding","Cola metida, escondido","Unsure. A vet check helps if it lasts.","Inseguro. Si dura, conviene ir al veterinario."],
+ ["s","Hiss or growl","Bufido o gruñido","Needs distance.","Necesita distancia."],
+ ["s","Belly up","Panza arriba","Often relaxed, though rarely asking for a belly rub.","Suele estar relajado, aunque rara vez pide que le toquen la barriga."]
+];
+
+/* ok = generally safe, care = small amounts or mild irritant, no = keep away */
+const SAFE=[
+ ["no","Lily (true lilies, daylily)|Lirio, azucena","Emergency, pollen and vase water included. Call a vet now.","Urgencia, también el polen y el agua del jarrón. Llama ya al veterinario."],
+ ["no","Tulip, hyacinth, daffodil|Tulipán, jacinto, narciso","Toxic, especially the bulbs.","Tóxicos, sobre todo los bulbos."],
+ ["no","Poinsettia|Flor de Pascua","Keep out of reach.","Fuera de su alcance."],
+ ["no","Mistletoe, holly|Muérdago, acebo","Toxic.","Tóxicos."],
+ ["no","Aloe vera|Aloe vera","Toxic if chewed.","Tóxico si lo muerde."],
+ ["no","Pothos, philodendron, monstera, dumb cane|Potos, filodendro, monstera, diefenbaquia","Irritates the mouth and stomach.","Irritan la boca y el estómago."],
+ ["no","Peace lily, calla|Espatifilo, cala","Irritates the mouth and stomach.","Irritan la boca y el estómago."],
+ ["no","Snake plant, jade plant|Lengua de suegra, árbol de jade","Toxic.","Tóxicas."],
+ ["no","Oleander, foxglove, sago palm|Adelfa, dedalera, cica","Very dangerous.","Muy peligrosas."],
+ ["no","Amaryllis, azalea, ivy|Amarilis, azalea, hiedra","Toxic.","Tóxicas."],
+ ["ok","Spider plant|Cinta, malamadre","Non-toxic. Lots of chewing can still upset the stomach.","No tóxica. Si muerde mucho, puede sentarle mal."],
+ ["ok","Boston fern|Helecho de Boston","Non-toxic.","No tóxico."],
+ ["ok","Areca palm, parlor palm|Palmera areca, palmera de salón","Non-toxic.","No tóxicas."],
+ ["ok","Cat grass (wheatgrass)|Hierba gatera (hierba de trigo)","A safe chewing option.","Una opción segura para mordisquear."],
+ ["care","Catnip|Menta gatuna","Fine in small amounts. A lot may upset the stomach.","Bien en poca cantidad. Mucha puede sentar mal."],
+ ["no","Chocolate, coffee, tea, energy drinks|Chocolate, café, té, bebidas energéticas","Toxic.","Tóxicos."],
+ ["no","Onion, garlic, leek, chives|Cebolla, ajo, puerro, cebollino","Toxic raw, cooked or powdered.","Tóxicos crudos, cocinados o en polvo."],
+ ["no","Grapes, raisins|Uvas, pasas","Keep away.","Fuera de su alcance."],
+ ["no","Alcohol, raw dough|Alcohol, masa cruda","Toxic.","Tóxicos."],
+ ["no","Xylitol (sweetener)|Xilitol (edulcorante)","Keep sugar-free products away.","Guarda los productos sin azúcar."],
+ ["no","Avocado|Aguacate","Best kept away.","Mejor evitarlo."],
+ ["care","Milk, cheese|Leche, queso","Many cats get an upset stomach.","A muchos gatos les sienta mal."],
+ ["care","Plain cooked chicken or fish|Pollo o pescado cocido sin condimentos","Small treats only, boneless and unseasoned.","Solo como premio pequeño, sin huesos ni condimentos."],
+ ["care","Plain cooked pumpkin or egg|Calabaza o huevo cocidos","Small amounts, unseasoned.","En poca cantidad y sin condimentos."],
+ ["no","Essential oils: tea tree, eucalyptus, peppermint, citrus, cinnamon, clove, pine, ylang ylang|Aceites esenciales: árbol de té, eucalipto, menta, cítricos, canela, clavo, pino, ylang ylang","Dangerous if licked or on the skin. Includes diffusers.","Peligrosos si los lame o tocan su piel. Incluye difusores."],
+ ["no","Paracetamol, ibuprofen, aspirin|Paracetamol, ibuprofeno, aspirina","Emergency. Give medicines only as your vet says.","Urgencia. Da medicamentos solo si lo indica el veterinario."],
+ ["no","Dog flea treatment, antifreeze|Antipulgas para perros, anticongelante","Emergency.","Urgencia."],
+ ["no","String, ribbon, tinsel, rubber bands|Hilos, cintas, espumillón, gomas","Swallowing them is an emergency.","Tragárselos es una urgencia."]
+];
+const VERDICT={ok:["Generally safe","Apto en general"],care:["Small amounts","Con moderación"],no:["Keep away","Evitar"]};
+let query="";
+const plain=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+function results(){const q=plain(query.trim());
+ if(!q)return `<p class="small mute">${L("Type a plant, food or product.","Escribe una planta, un alimento o un producto.")}</p>`;
+ const hit=SAFE.filter(x=>plain(x[1]).includes(q));
+ return hit.map(x=>{const [en,es]=x[1].split("|");return `<div class="task"><div><b>${L(en,es)}</b><span class="mute">${L(x[2],x[3])}</span></div><em class="tag ${x[0]}">${L(...VERDICT[x[0]])}</em></div>`}).join("")||`<p>${L("That one is missing from this list. Keep it away from your cat until your vet confirms it is safe.","No está en esta lista. Mantenlo lejos de tu gato hasta que tu veterinario confirme que es seguro.")}</p>`}
+
+let editCat=null,armCat=null,sheet="";
+function sheetText(){const c=cat(),keys=[...Array(30)].map((_,i)=>addDays(dkey(),-i)),days=keys.map(k=>[k,day(k,c.id)]);
+ const n=f=>days.filter(([,d])=>f(d)).length,kg=days.filter(([,d])=>d.kg).slice(0,5).map(([k,d])=>`${k}: ${d.kg} kg`);
+ return [L(`Vet visit notes: ${c.name}, ${c.age} yr`,`Notas para el veterinario: ${c.name}, ${c.age} ${c.age==1?"año":"años"}`),L("Last 30 days, from what was logged","Últimos 30 días, según lo anotado"),
+  L("Days with something logged: ","Días con anotaciones: ")+n(d=>Object.keys(d).length),
+  L("Appetite picky / not eating (days): ","Apetito escaso / sin comer (días): ")+n(d=>d.appetite==="low")+" / "+n(d=>d.appetite==="none"),
+  L("Drinking less / more (days): ","Bebe menos / más (días): ")+n(d=>d.water==="less")+" / "+n(d=>d.water==="more"),
+  L("Unusual litter box (days): ","Arenero raro (días): ")+n(d=>d.litter==="off"),
+  L("Hairballs (days): ","Bolas de pelo (días): ")+n(d=>d.tags&&d.tags.hair),
+  L("Weight: ","Peso: ")+(kg.join(", ")||L("not logged","sin anotar")),
+  L("Food portion: ","Ración: ")+(c.portion||L("not logged","sin anotar")),
+  L("Medication: ","Medicación: ")+(c.med?c.med+" · "+L("days given: ","días dada: ")+n(d=>d.med):L("none logged","sin anotar"))].join("\n")}
+function extras(){const c=cat(),d=day(),e=S.cats.find(x=>x.id===editCat)||{name:"",age:2,energy:"medium",style:"stalk"};
+ const opt=(o,v)=>Object.entries(o).map(([k,t])=>`<option value="${k}" ${k===v?"selected":""}>${t}</option>`).join("");
+ return `<h2>${L("Food, medicine and weight","Comida, medicación y peso")}</h2>
+ <form class="card" data-f="plan"><p><b>${esc(c.name)}</b></p><div class="grid one"><label>${L("Food portion","Ración de comida")}<input id="pPortion" maxlength="60" value="${esc(c.portion||"")}" placeholder="${L("40 g, twice a day","40 g, dos veces al día")}"></label><label>${L("Medication and time, as your vet prescribed","Medicación y hora, según tu veterinario")}<input id="pMed" maxlength="60" value="${esc(c.med||"")}"></label><label>${L("Today's weight in kg","Peso de hoy en kg")}<input id="pKg" type="number" step="0.05" min="0.1" max="20" value="${d.kg||""}"></label></div>
+ <div class="row" style="margin-top:8px"><button class="pri">${L("Save","Guardar")}</button>${c.med?`<button type="button" data-a="med" class="${d.med?"on":""}" aria-pressed="${!!d.med}">${L("Medicine given today","Medicación dada hoy")}</button>`:""}</div></form>
+ <h2>${L("Body language decoder","Cómo habla su cuerpo")}</h2><div class="card">${BODY.map(x=>`<div class="task"><div><b>${L(x[1],x[2])}</b><span class="mute">${L(x[3],x[4])}</span></div><em class="tag ${x[0]==="p"?"ok":"care"}">${x[0]==="p"?L("Play","A jugar"):L("Give space","Dale espacio")}</em></div>`).join("")}<p class="small mute">${L("Read the whole cat and the moment, as one signal can mean several things.","Fíjate en todo el cuerpo y en el momento: una señal puede significar varias cosas.")}</p></div>
+ <h2>${L("Is it safe for cats?","¿Es seguro para gatos?")}</h2><div class="card"><input id="safeQ" type="search" value="${esc(query)}" placeholder="${L("Lily, chocolate, tea tree…","Lirio, chocolate, árbol de té…")}" aria-label="${L("Search plants, foods and oils","Buscar plantas, alimentos y aceites")}"><div id="safeR" aria-live="polite">${results()}</div><p class="small mute">${L("A short guide, so check anything new with your vet. If your cat may have eaten something harmful, call a vet straight away.","Es una guía breve: consulta lo nuevo con tu veterinario. Si tu gato puede haber comido algo dañino, llama ya a un veterinario.")}</p></div>
+ <h2>${L("Vet visit prep sheet","Ficha para el veterinario")}</h2><div class="card"><textarea id="sheet" rows="11" readonly aria-label="${L("Summary for your vet","Resumen para tu veterinario")}">${esc(sheetText())}</textarea><div class="row" style="margin-top:8px"><button class="pri" data-a="copysheet">${L("Copy","Copiar")}</button><a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(sheetText())}">${L("Send on WhatsApp","Enviar por WhatsApp")}</a></div></div>
+ <h2>${L("Your cats","Tus gatos")}</h2>${S.cats.map(x=>`<div class="card"><div class="row between"><div><h3>${esc(x.name)}</h3><span class="small mute">${x.age} ${L("yr",x.age==1?"año":"años")} · ${styleName(x.style)}</span></div><div class="row"><button data-a="edit" data-v="${x.id}">${L("Edit","Editar")}</button>${S.cats.length>1?`<button data-a="rm" data-v="${x.id}">${armCat===x.id?L("Tap again","Toca otra vez"):L("Remove","Quitar")}</button>`:""}</div></div></div>`).join("")}
+ <form class="card" data-f="cat"><h3>${editCat?L("Edit","Editar")+" "+esc(e.name):L("Add a cat","Añadir un gato")}</h3><div class="grid" style="margin:8px 0"><label>${L("Name","Nombre")}<input id="cName" required maxlength="20" value="${esc(e.name)}"></label><label>${L("Age in years","Edad en años")}<input id="cAge" type="number" min="0" max="30" step="0.5" required value="${e.age}"></label><label>${L("Energy","Energía")}<select id="cEnergy">${opt(Object.fromEntries(Object.entries(ENERGY).map(([k,v])=>[k,L(...v)])),e.energy)}</select></label><label>${L("Play style","Estilo de juego")}<select id="cStyle">${opt(styles(),e.style)}</select></label></div><div class="row"><button class="pri">${editCat?L("Save changes","Guardar cambios"):L("Add cat","Añadir gato")}</button>${editCat?`<button type="button" data-a="cancel">${L("Cancel","Cancelar")}</button>`:""}</div></form>`}
+
+function extraAction(a,v){
+ if(a==="med"){const k=dkey(),id=cat().id;S.care[k]=S.care[k]||{};const d=S.care[k][id]=S.care[k][id]||{};d.med=d.med?0:1}
+ else if(a==="copysheet"){const t=$("#sheet"),sel=()=>{t.select();toast(L("Selected. Copy it now.","Seleccionado. Cópialo ahora."))};return navigator.clipboard?navigator.clipboard.writeText(t.value).then(()=>toast(L("Copied","Copiado")),sel):sel()}
+ else if(a==="edit"){editCat=v;render();return $('[data-f="cat"]').scrollIntoView({block:"center"})}
+ else if(a==="cancel")editCat=null;
+ else if(a==="rm"){if(armCat!==v){armCat=v;return render()}armCat=null;S.cats=S.cats.filter(x=>x.id!==v);S.sel=S.cats[0].id;editCat=null}
+ save();render();
+}
+document.addEventListener("input",e=>{if(e.target.id==="safeQ"){query=e.target.value;$("#safeR").innerHTML=results()}});
+document.addEventListener("submit",e=>{const f=e.target.dataset.f;
+ if(f==="cat"){const d={name:$("#cName").value.trim(),age:+$("#cAge").value,energy:$("#cEnergy").value,style:$("#cStyle").value};if(!d.name)return;
+  if(editCat){Object.assign(S.cats.find(x=>x.id===editCat),d);editCat=null}else{const id=uid();S.cats.push({id,...d});S.sel=id}toast(L("Cat saved","Gato guardado"))}
+ else if(f==="plan"){const c=cat(),k=dkey(),kg=+$("#pKg").value;c.portion=$("#pPortion").value.trim();c.med=$("#pMed").value.trim();if(kg){S.care[k]=S.care[k]||{};(S.care[k][c.id]=S.care[k][c.id]||{}).kg=kg}else if(S.care[k]&&S.care[k][c.id])delete S.care[k][c.id].kg;toast(L("Saved","Guardado"))}
+ else return;
+ save();render();
+});
+
 /* ---------- resources: [url, title, english note, spanish note, language] ---------- */
 const RES=[
  ["Websites","Webs",[
@@ -244,6 +357,7 @@ const RES=[
   ["https://www.youtube.com/playlist?list=PLzf8tGKj10zzjVOJPlS2VKWvF5sw22mT3","Scratching the right place","Choosing and placing a scratching post.","Cómo elegir y colocar un rascador.","EN"],
   ["https://www.youtube.com/@JacksonGalaxy","Jackson Galaxy","Cat behaviour and enrichment channel.","Canal sobre conducta y enriquecimiento felino.","EN"]]],
  ["Apps","Apps",[
+  ["https://musicforcats.com/","Music for Cats","David Teie's music composed for feline ears.","Música de David Teie compuesta para el oído felino.","EN"],
   ["https://apps.apple.com/us/app/cat-fishing-2/id494384429","Cat Fishing 2 (iPhone, iPad)","A screen game for paws, from Friskies.","Un juego de pantalla para sus patas, de Friskies.","EN"],
   ["https://apps.apple.com/us/app/11pets-pet-care/id1232470530","11pets (iPhone, iPad)","Health records, weight and reminders.","Historial de salud, peso y recordatorios.","EN"],
   ["https://play.google.com/store/apps/details?id=com.m11pets.elevenpets","11pets (Android)","The same pet care app for Android.","La misma app de cuidados para Android.","EN"]]]
@@ -316,7 +430,7 @@ function render(){
  $("#today").textContent=new Date().toLocaleDateString(loc(),{weekday:"long",day:"numeric",month:"long"});
  document.documentElement.lang=S.lang;
  document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===S.lang));
- $("#view").innerHTML=tab==="play"?V.play()+V.train():V[tab]();
+ $("#view").innerHTML=tab==="play"?V.play()+sensory()+V.train():tab==="care"?V.care()+extras():V[tab]();
  const d=day(),go=k=>`data-a="tab" data-v="${k}"`;
  $("#nav").innerHTML=[
   [go("play"),L("Play & Train","Jugar y entrenar"),"play",playMin(dkey(),cat().id)||d.train],
@@ -329,6 +443,8 @@ function render(){
 document.addEventListener("click",ev=>{
  const lb=ev.target.closest("[data-lang]");if(lb){S.lang=lb.dataset.lang;$("#toast").hidden=true;save();return render()}
  const b=ev.target.closest("[data-a]");if(!b)return;const a=b.dataset.a,v=b.dataset.v;
+ if(["med","copysheet","edit","cancel","rm"].includes(a))return extraAction(a,v);
+ armCat=null;
  if(["done","paw","mile","tag","tstart","treset"].includes(a)){return hubAction(a,v)}
  if(a==="tab"){tab=v;render();return scrollTo(0,0)}
  if(a==="sel"){S.sel=v;skip=0}
