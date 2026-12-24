@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Paw cat coach</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Crect%20width%3D%2248%22%20height%3D%2248%22%20rx%3D%2213%22%20fill%3D%22%237b61c9%22/%3E%3Cpath%20d%3D%22M13%209l6%206h10l6-6v17H13z%22%20fill%3D%22%2324184a%22/%3E%3Ccircle%20cx%3D%2219.5%22%20cy%3D%2220%22%20r%3D%222.5%22%20fill%3D%22%23c8f169%22/%3E%3Ccircle%20cx%3D%2228.5%22%20cy%3D%2220%22%20r%3D%222.5%22%20fill%3D%22%23c8f169%22/%3E%3Cpath%20d%3D%22M8%2025h32v16H8z%22%20fill%3D%22%23f2a81d%22/%3E%3Cpath%20d%3D%22M8%2025l-4%206h13zM40%2025l4%206H31z%22%20fill%3D%22%23d98e0b%22/%3E%3C/svg%3E">
-<meta name="claude:search" content="A cat play coach and care app. Get a daily guided play session with sound cues, log meals, water and litter in one tap, train tricks with a clicker, and keep a photo journal. English and Spanish toggle with flags. Violet, marigold and lime mobile app layout.">
+<meta name="claude:search" content="A cat play coach and care app. Get a daily play idea explained step by step, log meals, water and litter in one tap, and train tricks with a clicker. English and Spanish toggle with flags. Violet, marigold and lime mobile app layout.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
 <style>
-/* Layout: one phone-width column, five tabs, full-screen session player */
+/* Layout: one phone-width column, one top bar */
 :root{--bg:#f4f1fc;--card:#fff;--fg:#24184a;--mute:#655a8a;--line:#ddd5f2;--violet:#7b61c9;--on-violet:#fff;--gold:#f2a81d;--gold-deep:#d98e0b;--on-gold:#24184a;--lime:#c8f169;--soft:#ece7fa;--on:#24184a;--on-text:#c8f169;--warn:#b23a48}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#150f2b;--card:#211842;--fg:#f1edff;--mute:#afa4d6;--line:#3a2d69;--violet:#a892ee;--on-violet:#1a1036;--soft:#32265c;--on:#c8f169;--on-text:#24184a;--warn:#ff94a0;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#150f2b;--card:#211842;--fg:#f1edff;--mute:#afa4d6;--line:#3a2d69;--violet:#a892ee;--on-violet:#1a1036;--soft:#32265c;--on:#c8f169;--on-text:#24184a;--warn:#ff94a0;color-scheme:dark}
@@ -29,7 +29,6 @@ header>div{min-width:0}
 .lang button{display:flex;align-items:center;gap:5px;border:0;background:transparent;padding:5px 6px;font-size:12px;color:var(--mute)}
 .lang button[aria-pressed="true"]{background:var(--soft);color:var(--fg)}
 .lang svg{width:20px;height:14px;border-radius:3px;display:block}
-header>button{flex:none;padding:8px 12px;font-size:13px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:10px;min-width:0;overflow-wrap:anywhere}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .between{justify-content:space-between}
@@ -46,27 +45,24 @@ label{display:block;font-size:13px;color:var(--mute);min-width:0}
 .grid.one{grid-template-columns:minmax(0,1fr)}
 .tile{border-radius:16px;text-align:left;padding:12px 14px;min-height:72px}
 .tile b{display:block}.tile span{font-weight:400;font-size:13px;opacity:.8}
-.rhythm{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
-.rhythm li{display:flex;min-width:0}
-.rhythm button{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;min-height:64px;border-width:2px;border-radius:14px;padding:6px 1px;text-align:center}
-.rhythm b{display:block;font-size:12px;line-height:1.25}
-.rhythm button.on{background:var(--soft);color:var(--fg);border-color:var(--soft)}
-@media (max-width:359px){.rhythm{margin-inline:-8px;gap:3px}.rhythm b{font-size:10px}}
+.task{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.task b,.task div span{display:block}.task div{min-width:0}.task div span{font-size:13px}.task button{flex:none}
+.warn{color:var(--warn)}
+.tile.slim{min-height:0;font-weight:500}
+#tmr{font:800 48px/1.2 "Bricolage Grotesque",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.link{display:block;color:var(--fg);text-decoration:none}.link p{margin:4px 0}
 .week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;align-items:end;height:96px;margin-top:10px}
 .week div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:11px;color:var(--mute)}
 .week i{display:block;width:100%;background:var(--violet);border-radius:6px 6px 2px 2px;min-height:3px}
-ol.steps{padding-left:20px;margin:8px 0}ol.steps li{margin-bottom:4px}
+ol.steps{padding-left:20px;margin:8px 0}ol.steps li,ul.steps li{margin-bottom:4px}ul.steps{padding-left:20px;margin:8px 0}
 .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:12px 10px;margin-bottom:4px;border-bottom:1px solid var(--line)}
 nav{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px;display:flex;justify-content:center;gap:2px}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
-nav button{flex:1 1 auto;min-width:0;max-width:110px;border:0;padding:8px 1px;font-size:13px;background:transparent;color:var(--mute)}
+nav button{flex:1 1 auto;min-width:0;border:0;padding:9px 1px;font-size:12px;background:transparent;color:var(--mute)}
+nav button.done{background:var(--soft);color:var(--fg)}
 nav button.on{background:var(--on);color:var(--on-text)}
-#player{text-align:center;scroll-margin-top:calc(160px + env(safe-area-inset-top,0px))}
-#stage{width:100%;max-height:170px;background:var(--soft);border-radius:22px;margin:12px 0;display:block}
-#cue{font:800 28px/1.15 "Bricolage Grotesque",system-ui,sans-serif}
-#left{font:700 20px "DM Sans",sans-serif;font-variant-numeric:tabular-nums}
+@media (max-width:359px){nav{flex-wrap:wrap;border-radius:18px}nav button{flex-basis:23%}}
 .bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:10px 0 18px}.bar i{display:block;height:100%;background:var(--gold);width:0}
-.media{width:100%;max-height:340px;object-fit:cover;border-radius:12px;margin-top:8px;background:var(--soft)}
 #clicker{width:150px;height:150px;border-radius:50%;font-size:22px;box-shadow:0 8px 0 var(--line)}
 #clicker:active{transform:translateY(6px);box-shadow:0 2px 0 var(--line)}
 .alert{border-color:var(--warn)}.alert b{color:var(--warn)}
@@ -78,7 +74,7 @@ nav button.on{background:var(--on);color:var(--on-text)}
 <div class="top">
 <header><div><div class="title"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#7b61c9"/><path d="M13 9l6 6h10l6-6v17H13z" fill="#24184a"/><circle cx="19.5" cy="20" r="2.5" fill="#c8f169"/><circle cx="28.5" cy="20" r="2.5" fill="#c8f169"/><path d="M8 25h32v16H8z" fill="#f2a81d"/><path d="M8 25l-4 6h13zM40 25l4 6H31z" fill="#d98e0b"/></svg><h1>Paw</h1><div class="lang" role="group" aria-label="Language / Idioma">
 <button data-lang="en" lang="en" title="English"><svg viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="40" fill="#012169"/><path d="M0 0L60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0L60 40M60 0L0 40" stroke="#C8102E" stroke-width="3"/><path d="M30 0V40M0 20H60" stroke="#fff" stroke-width="13"/><path d="M30 0V40M0 20H60" stroke="#C8102E" stroke-width="8"/></svg>EN</button>
-<button data-lang="es" lang="es" title="Español"><svg viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="40" fill="#AA151B"/><rect y="10" width="60" height="20" fill="#F1BF00"/></svg>ES</button></div></div><div class="mute small" id="today"></div></div><button id="voiceBtn"></button></header>
+<button data-lang="es" lang="es" title="Español"><svg viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="40" fill="#AA151B"/><rect y="10" width="60" height="20" fill="#F1BF00"/></svg>ES</button></div></div><div class="mute small" id="today"></div></div></header>
 <nav id="nav"></nav>
 </div>
 <div id="view"></div>
@@ -119,7 +115,6 @@ const SOUNDS={
  purr:()=>{for(let i=0;i<100;i++)noise(.035,180,i*.042,(i%24<13?.9:.6))}
 };
 const SOUND_NAMES={birds:["Bird chirps","Trinos de pájaro"],leaves:["Rustling leaves","Hojas que crujen"],mouse:["Mouse squeaks","Chillidos de ratón"],purr:["Soft purr","Ronroneo suave"]};
-const CUES={hide:()=>tone(330,220,.35),creep:()=>{tone(440,440,.12);tone(440,440,.12,.35)},flutter:()=>{for(let i=0;i<5;i++)tone(900+i*90,1200+i*90,.06,i*.08,.15,"triangle")},freeze:()=>tone(260,260,.6,0,.15),pounce:()=>{tone(400,1200,.3,0,.25,"triangle")},catch:()=>[523,659,784].forEach((f,i)=>tone(f,f,.25,i*.14))};
 function click(){tone(2400,1800,.025,0,.45,"square");tone(1500,1100,.025,.07,.4,"square")}
 
 /* ---------- play routines ---------- */
@@ -152,60 +147,6 @@ function todays(c){
  const seed=day+[...c.id].reduce((a,ch)=>a+ch.charCodeAt(0),0);
  return list[(seed+skip)%list.length];
 }
-function timeline(r,c){
- const total=minutes(c)*60,d={hide:14,creep:22,flutter:c.age>=11?10:16,freeze:8,pounce:14,catch:12},out=[];let t=0,i=0;
- while(t<total-60){const k=r.p[i%r.p.length];out.push([k,d[k]]);t+=d[k];i++;if(k==="pounce"){out.push(["catch",d.catch]);t+=d.catch}}
- const rest=total-t;out.push(["creep",Math.max(20,rest-25)],["catch",25]);return out;
-}
-let P=null,wake=null;
-const PL=Object.assign(document.createElement("div"),{id:"player",className:"card"});
-function startPlay(){
- if(P){tab="play";render();return PL.scrollIntoView({behavior:"smooth"})}
- const c=cat(),r=todays(c),steps=timeline(r,c);ac();
- P={c,r,steps,i:-1,end:0,paused:false,rem:0,elapsed:0,last:Date.now()};
- PL.innerHTML=`<h3>${esc(rName(r))} ${L("with","con")} ${esc(c.name)}</h3><p class="mute small">${esc(rSet(r))}</p>
- <svg id="stage" viewBox="0 0 320 170" aria-hidden="true"><path id="trail" fill="none" stroke="var(--mute)" stroke-dasharray="3 6" d="M40 125 Q110 30 170 100 T285 70"/><g id="toy"><path d="M0 0C-8-16-4-30 4-36C12-24 12-10 0 0Z" fill="var(--gold)"/><path d="M0 0C12-12 24-14 32-8C24 2 12 6 0 0Z" fill="var(--violet)"/><circle r="6" fill="var(--fg)"/></g><g><path d="M225 100h75v55h-75z" fill="var(--gold)"/><path d="M225 100l-10 14h32zM300 100l10 14h-32z" fill="var(--gold-deep)"/><path d="M14 158v-28l9 9q8-4 16 0l9-9v28z" fill="#24184a" stroke="var(--violet)" stroke-width="1.5"/><circle cx="24" cy="146" r="3" fill="var(--lime)"/><circle cx="38" cy="146" r="3" fill="var(--lime)"/></g></svg>
- <div id="cue" aria-live="assertive"></div><p id="how" class="mute"></p><div id="left"></div><div class="bar"><i id="prog"></i></div>
- <div class="row" style="justify-content:center"><button class="pri" data-a="pause" id="pauseBtn">${L("Pause","Pausa")}</button><button data-a="finish">${L("Finish now","Terminar")}</button><button data-a="quit">${L("Discard","Descartar")}</button></div>`;
- tab="play";render();PL.scrollIntoView({behavior:"smooth"});
- navigator.wakeLock?.request("screen").then(w=>wake=w).catch(()=>{});
- nextStep();P.timer=setInterval(tick,250);requestAnimationFrame(anim);
-}
-function relabel(){const q=x=>PL.querySelector(x);
- q("h3").textContent=`${rName(P.r)} ${L("with","con")} ${P.c.name}`;q("h3+p").textContent=rSet(P.r);
- q('[data-a="pause"]').textContent=P.paused?L("Resume","Seguir"):L("Pause","Pausa");q('[data-a="finish"]').textContent=L("Finish now","Terminar");q('[data-a="quit"]').textContent=L("Discard","Descartar");
- if(P.i>=0){const k=P.steps[P.i][0];q("#cue").textContent=cue(k)[0];q("#how").textContent=cue(k)[1]}}
-function say(t){if(!S.voice||!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=loc();speechSynthesis.speak(u)}
-function nextStep(){
- P.i++;if(P.i>=P.steps.length)return finish();
- const [k,d]=P.steps[P.i];P.end=Date.now()+d*1000;CUES[k]();
- PL.querySelector("#cue").textContent=cue(k)[0];PL.querySelector("#how").textContent=cue(k)[1];setTimeout(()=>P&&!P.paused&&say(cue(k)[0]),700);
-}
-function tick(){
- if(!P||P.paused||P.done)return;const now=Date.now();P.elapsed+=Math.min(now-P.last,2000);P.last=now;
- const total=P.steps.reduce((a,s)=>a+s[1],0),left=Math.max(0,total-P.steps.slice(0,P.i).reduce((a,s)=>a+s[1],0)-(P.steps[P.i][1]-(P.end-now)/1000));
- PL.querySelector("#left").textContent=Math.floor(left/60)+":"+String(Math.floor(left%60)).padStart(2,"0")+L(" left"," restantes");
- PL.querySelector("#prog").style.width=(100*(1-left/total))+"%";
- if(now>=P.end)nextStep();
-}
-let phase=0,lt=0;
-function anim(t){
- if(!P||P.done)return;const k=P.steps[P.i][0],dt=Math.min(t-lt,50)||16;lt=t;
- if(!P.paused)phase+=dt*({flutter:.0016,creep:.0002,pounce:.0001}[k]||0);
- const path=PL.querySelector("#trail"),pt=path.getPointAtLength((Math.sin(phase*3)*.5+.5)*path.getTotalLength());
- let x=pt.x,y=pt.y,o=1;
- if(k==="hide"){x=238;y=108}if(k==="catch"){x=50;y=140}if(k==="pounce"){x=80;y=135}
- if(k==="flutter"&&!P.paused&&!matchMedia("(prefers-reduced-motion: reduce)").matches){x+=Math.sin(t/35)*6;y+=Math.cos(t/47)*7}
- PL.querySelector("#toy").setAttribute("transform",`translate(${x} ${y})`);PL.querySelector("#toy").style.opacity=o;
- requestAnimationFrame(anim);
-}
-function stopTimers(){clearInterval(P.timer);P.done=true;window.speechSynthesis?.cancel();wake?.release().catch(()=>{});wake=null}
-function closePlayer(){if(P)stopTimers();P=null;PL.innerHTML="";render()}
-function finish(){
- stopTimers();const m=Math.max(1,Math.round(P.elapsed/60000));
- S.sessions.push({date:dkey(),cat:P.c.id,name:P.r.n,min:m});skip=0;save();toast(L("Session saved","Sesión guardada"));closePlayer();
-}
-
 /* ---------- care and insights ---------- */
 const day=(k=dkey(),id=cat()?.id)=>(S.care[k]&&S.care[k][id])||{};
 function setCare(f,v){const k=dkey(),id=cat().id;S.care[k]=S.care[k]||{};const d=S.care[k][id]=S.care[k][id]||{};d[f]=v;save();render()}
@@ -236,41 +177,96 @@ function swapDue(){const d=new Date(),sun=addDays(dkey(),-d.getDay());return !S.
 
 /* ---------- tricks, enrichment ---------- */
 const TRICKS=[{"id": "sit", "g": "trick", "n": "Sit", "es": "Sentado", "steps": ["Hold a treat just above your cat's nose.", "Move it slowly backward over the head. As the eyes follow it up, the bottom drops.", "Click the moment it touches the floor, then treat.", "Add the word “sit” once it happens reliably."], "esSteps": ["Sujeta un premio justo encima de su nariz.", "Muévelo despacio hacia atrás, sobre la cabeza. Al seguirlo con los ojos, bajará el trasero.", "Haz clic justo cuando toque el suelo y premia.", "Añade la palabra «sienta» cuando ya lo haga con seguridad."]}, {"id": "five", "g": "trick", "n": "High-five / fist bump", "es": "Choca esos cinco / puño", "steps": ["Start from a sit.", "Hold a treat inside a closed fist at chest height.", "When a paw touches your hand to investigate, click and reward.", "Open your palm for a high-five, or keep the fist for a bump."], "esSteps": ["Empieza con el gato sentado.", "Guarda un premio en el puño cerrado a la altura del pecho.", "Cuando toque tu mano con la pata para investigar, clic y premio.", "Abre la palma para chocar los cinco, o deja el puño para chocar puños."]}, {"id": "spin", "g": "trick", "n": "Spin", "es": "Gira", "steps": ["Hold a treat near the nose and lure a quarter circle. Click.", "Stretch to half a circle.", "Complete a tight circle before clicking.", "Gradually swap the food lure for a simple hand gesture."], "esSteps": ["Con un premio cerca de la nariz, guíalo un cuarto de vuelta. Clic.", "Alarga hasta media vuelta.", "Completa un círculo cerrado antes del clic.", "Cambia poco a poco el premio por un gesto sencillo de la mano."]}, {"id": "target", "g": "trick", "n": "Target stick / finger touch", "es": "Tocar el palo o el dedo", "steps": ["Offer the end of a wooden spoon or your finger near the nose.", "Click the moment the nose touches it, then treat.", "Move it a few centimetres so your cat steps to it.", "Use it to guide onto scales, into the carrier or over obstacles."], "esSteps": ["Acerca a su nariz la punta de una cuchara de madera o tu dedo.", "Haz clic justo cuando lo toque con la nariz y premia.", "Muévelo unos centímetros para que dé un paso.", "Úsalo para guiarlo a la báscula, al transportín o sobre obstáculos."]}, {"id": "hoop", "g": "trick", "n": "Jump through a hoop", "es": "Salto por el aro", "steps": ["Hold a hula hoop or your arms low, touching the floor.", "Lure your cat through with a treat. Click and reward.", "Practise from both sides.", "Raise it slowly over time. Keep it low for kittens, seniors and heavy cats."], "esSteps": ["Sujeta un aro o tus brazos abajo, tocando el suelo.", "Guíalo para que pase con un premio. Clic y recompensa.", "Practica desde los dos lados.", "Súbelo poco a poco. Mantenlo bajo con gatitos, mayores y gatos con sobrepeso."]}, {"id": "recall", "g": "trick", "n": "Come when called", "es": "Venir cuando lo llamas", "steps": ["Pick one sound or the name. Say it and give a treat straight away.", "Call from a step or two away and reward on arrival.", "Call from another room.", "Practise at random moments. It helps in emergencies, so always reward it."], "esSteps": ["Elige un sonido o su nombre. Dilo y dale un premio al momento.", "Llámalo desde uno o dos pasos y premia al llegar.", "Llámalo desde otra habitación.", "Practica en momentos al azar. Ayuda en emergencias, así que prémialo siempre."]}, {"id": "harness", "g": "trick", "n": "Harness and leash", "es": "Arnés y correa", "steps": ["Leave the harness out to sniff and give treats beside it.", "Put it on indoors for a short moment, with plenty of treats.", "Wear it a little longer, then add the leash indoors.", "Only go outside once your cat is relaxed in it indoors. Never force it."], "esSteps": ["Deja el arnés a la vista para que lo huela y premia junto a él.", "Pónselo en casa un momento, con muchos premios.", "Que lo lleve algo más y añade la correa dentro de casa.", "Sal fuera solo cuando esté tranquilo con él en casa. Nunca lo fuerces."]}, {"id": "carrier", "g": "habit", "n": "Carrier comfort", "es": "Cómodo con el transportín", "steps": ["Leave the carrier out in the living area.", "Add a cosy blanket.", "Drop treats inside now and then so it feels like a safe bed.", "Close the door for a few seconds, reward, and open again."], "esSteps": ["Deja el transportín a la vista en el salón.", "Pon dentro una manta acogedora.", "Deja premios dentro de vez en cuando para que sea una cama segura.", "Cierra la puerta unos segundos, premia y vuelve a abrir."]}, {"id": "care", "g": "habit", "n": "Cooperative care", "es": "Cuidados sin estrés", "steps": ["Gently touch a paw, then give a treat.", "Do the same with ears.", "Do the same with the mouth.", "Build up towards nail trims, tooth brushing and vet-style checks."], "esSteps": ["Toca suavemente una pata y da un premio.", "Haz lo mismo con las orejas.", "Haz lo mismo con la boca.", "Avanza hacia cortar uñas, cepillar dientes y revisiones como las del veterinario."]}, {"id": "mat", "g": "habit", "n": "Stay on a mat", "es": "Quieto en su alfombrilla", "steps": ["Put down a mat or towel and reward any paw on it.", "Reward sitting on it.", "Wait a few calm seconds before rewarding.", "Use it while you cook, or to separate cats at mealtimes."], "esSteps": ["Pon una alfombrilla o toalla y premia cualquier pata encima.", "Premia que se siente en ella.", "Espera unos segundos de calma antes de premiar.", "Úsala mientras cocinas o para separar a los gatos al comer."]}, {"id": "scratch", "g": "habit", "n": "Scratch the right place", "es": "Arañar donde toca", "steps": ["Place a scratching post next to the spot your cat claws.", "Praise and reward the moment the post gets used.", "If claws go for the couch, gently lead your cat to the post.", "Keep rewarding the post. No shouting or punishment."], "esSteps": ["Pon un rascador junto al sitio donde araña.", "Elogia y premia en cuanto use el rascador.", "Si va a por el sofá, llévalo con suavidad al rascador.", "Sigue premiando el rascador. Sin gritos ni castigos."]}];
+TRICKS.push(...[{"id": "cups", "g": "game", "n": "The cup game", "es": "El juego de los vasos", "steps": ["Put a treat under one upturned cup while your cat watches. Reward a sniff or a tap.", "Add two more cups and keep them still. Click when a paw taps the right one.", "Swap two cups slowly, then let your cat choose.", "Shuffle all three slowly. Reward every correct tap."], "esSteps": ["Pon un premio bajo un vaso boca abajo mientras tu gato mira. Premia que lo huela o lo toque.", "Añade dos vasos más sin moverlos. Haz clic cuando toque el correcto con la pata.", "Cambia dos vasos de sitio despacio y deja que elija.", "Mezcla los tres despacio. Premia cada acierto."]}, {"id": "agility", "g": "game", "n": "Agility course", "es": "Circuito de agilidad", "steps": ["Lay a broomstick flat across two low books. Lure your cat over with a target stick or wand.", "Add a tunnel or a chair to pass under.", "Link two obstacles and reward at the end.", "Run the whole course. Keep jumps low and the floor non-slip."], "esSteps": ["Coloca un palo de escoba sobre dos libros bajos. Guíalo para que lo salte con el palo o la caña.", "Añade un túnel o una silla para pasar por debajo.", "Une dos obstáculos y premia al final.", "Recorred el circuito completo. Saltos bajos y suelo que agarre bien."]}, {"id": "fetch", "g": "game", "n": "Fetch", "es": "Traer la pelota", "steps": ["Toss a light crinkle ball or pom-pom a short way. Click when your cat touches it.", "Click and treat when your cat picks it up.", "Reward only when it comes a step closer to you.", "Wait for it to reach your hand, then reward generously."], "esSteps": ["Lanza cerca una pelota crujiente o un pompón. Haz clic cuando tu gato lo toque.", "Clic y premio cuando lo coja.", "Premia solo cuando lo acerque un paso hacia ti.", "Espera a que llegue a tu mano y premia a lo grande."]}, {"id": "speak", "g": "game", "n": "Speak (meow on cue)", "es": "«Habla» (maullar al pedirlo)", "steps": ["Notice when your cat meows naturally, such as before dinner.", "Say “Speak”, click and reward straight away.", "Repeat at the same moment for a few days.", "Say “Speak” first and reward the meow that follows. Reward only meows you asked for."], "esSteps": ["Fíjate en cuándo maúlla de forma natural, por ejemplo antes de cenar.", "Di «habla», haz clic y premia al momento.", "Repite en ese mismo momento varios días.", "Di «habla» primero y premia el maullido que venga después. Premia solo los que pidas."]}, {"id": "forage", "g": "game", "n": "Treat scavenger hunt", "es": "Búsqueda del tesoro", "steps": ["Put small piles of kibble in plain sight while your cat watches.", "Hide a few just round corners.", "Move some higher: a chair or a cat tree.", "Hide them all before your cat comes in. Count them as part of the day's food."], "esSteps": ["Pon montoncitos de pienso a la vista mientras tu gato mira.", "Esconde algunos justo tras las esquinas.", "Sube algunos: a una silla o a su árbol.", "Escóndelos todos antes de que entre. Cuéntalos como parte de la comida del día."]}, {"id": "bell", "g": "game", "n": "Ring the bell", "es": "Tocar el timbre", "steps": ["Set a small desk bell on the floor and reward any sniff.", "Click when a paw touches it.", "Reward only touches that make it ring.", "Follow each ring with a treat or playtime, at the times you choose."], "esSteps": ["Pon un timbre de mesa en el suelo y premia que lo huela.", "Haz clic cuando lo toque con la pata.", "Premia solo cuando suene.", "Responde a cada timbrazo con un premio o un rato de juego, en los momentos que tú elijas."]}]);
 const DIY=["Cut two paw-sized holes in a shoebox and drop a ball inside.","Open a paper bag, cut off the handles, and scratch the side.","Hide five dry treats around one room, three in easy spots.","Stuff a toilet roll with a few treats and fold the ends.","Put a cardboard box by a window with a folded towel inside.","Crumple a sheet of packing paper and flick it across the floor."];
 const trickName=t=>L(t.n,t.es), trickSteps=t=>L(t.steps,t.esSteps);
 const DIY_ES=["Recorta dos agujeros del tamaño de una pata en una caja de zapatos y mete una pelota.","Abre una bolsa de papel, corta las asas y rasca por un lado.","Esconde cinco premios secos por una habitación, tres en sitios fáciles.","Mete unos premios en un rollo de papel higiénico y dobla los extremos.","Pon una caja de cartón junto a una ventana con una toalla doblada dentro.","Arruga una hoja de papel de embalar y lánzala por el suelo."];
 let diyI=new Date().getDate()%DIY.length;
 
-/* ---------- media store ---------- */
-let dbp;const idb=()=>dbp=dbp||new Promise((res,rej)=>{const r=indexedDB.open("pounce",1);r.onupgradeneeded=()=>r.result.createObjectStore("m");r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
-const media=async(mode,fn)=>{const d=await idb();return new Promise((res,rej)=>{const t=d.transaction("m",mode),r=fn(t.objectStore("m"));t.oncomplete=()=>res(r.result);t.onerror=t.onabort=()=>rej(t.error)})};
-function shrink(file){return new Promise(res=>{const i=new Image();i.onload=()=>{const k=Math.min(1,1200/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=i.width*k;c.height=i.height*k;c.getContext("2d").drawImage(i,0,0,c.width,c.height);c.toBlob(b=>res(b||file),"image/jpeg",.82)};i.onerror=()=>res(file);i.src=URL.createObjectURL(file)})}
-const waURL=t=>(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)?"https://wa.me/?text=":"https://web.whatsapp.com/send?text=")+encodeURIComponent(t);
+/* ---------- chores, timer, vet prep and mood ---------- */
+const PAWS=[["fl","Front left","Delantera izda."],["fr","Front right","Delantera dcha."],["bl","Back left","Trasera izda."],["br","Back right","Trasera dcha."]];
+const MILES=[["paw","Touched a paw, stayed relaxed","Le tocas una pata y sigue tranquilo"],["toe","Let you gently press a toe","Deja que le presiones un dedo"],["clip","Sniffed the nail clippers","Ha olido el cortaúñas"],["ear","Let you look in an ear","Deja que le mires una oreja"],["lip","Let you lift a lip","Deja que le levantes el labio"],["brush","Sniffed the toothbrush","Ha olido el cepillo de dientes"],["in","Walked into the carrier willingly","Entra en el transportín por su cuenta"],["door","Relaxed with the carrier door closed","Tranquilo con la puerta del transportín cerrada"]];
+const TAGS=[["zoom","Zoomies","Carreras locas"],["scratch","Scratched furniture","Arañó muebles"],["hair","Hairball","Bola de pelo"],["cuddle","Extra cuddly","Muy mimoso"]];
+const IDEAS=[["Cardboard box fort","Fuerte de cajas","Join two boxes, cut doorways and hide a toy inside.","Une dos cajas, recorta puertas y esconde un juguete dentro."],["Ice cube hockey","Hockey con hielo","Slide one ice cube across a hard floor and let your cat bat it about.","Desliza un cubito por un suelo duro y deja que lo empuje a zarpazos."],["Window bird-watching","Mirar pájaros","Clear a spot by a closed window and add a cushion.","Prepara un hueco junto a una ventana cerrada y pon un cojín."],["Paper bag tunnel","Túnel de papel","Cut off the handles, lay the bag down and rustle it.","Quita las asas, tumba la bolsa y haz ruido con ella."],["Treat muffin tin","Molde con premios","Put treats in a muffin tin and cover each with a ball.","Pon premios en un molde de magdalenas y tapa cada uno con una pelota."],["Towel burrito","Toalla enrollada","Roll a few treats inside a towel for your cat to nose open.","Enrolla unos premios en una toalla para que la abra con el hocico."],["Pom-pom chase","Caza del pompón","Flick a pom-pom along the hallway.","Lanza un pompón por el pasillo."],["New smell day","Día de olores","Offer a clean cardboard box that came from outside to explore.","Deja que explore una caja de cartón limpia que venga de fuera."]];
+let T=null;
+const shuffle=a=>{const o=a.slice();for(let i=o.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]]}return o};
+let mix=shuffle(IDEAS);
+const since=d=>d?diff(d,dkey()):null;
+const due=(d,every)=>{if(!d)return[true,L("Log it to start the countdown.","Anótalo para empezar la cuenta atrás.")];const n=every-since(d);return[n<=0,n<=0?L("Due today.","Toca hoy."):L(`Due in ${n} day${n>1?"s":""}.`,`Toca en ${n} ${n>1?"días":"día"}.`)]};
+const task=(title,when,every,key,btn)=>{const [w,t]=due(when,every);return `<div class="task"><div><b>${title}</b><span class="${w?"warn":"mute"}">${t}</span></div><button data-a="done" data-v="${key}">${btn}</button></div>`};
+const clock=ms=>{const n=Math.ceil(ms/1000);return Math.floor(n/60)+":"+String(n%60).padStart(2,"0")};
+const PANELS={
+ chores(){const p=S.prep;
+ return `  ${task(L("Litter deep clean, monthly","Limpieza a fondo del arenero, mensual"),p.deep,30,"deep",L("Cleaned","Limpiado"))}
+  ${task(L("Water fountain clean, weekly","Limpiar la fuente, cada semana"),p.fountain,7,"fountain",L("Cleaned","Limpiada"))}
+  ${task(L("Fountain filter, monthly","Filtro de la fuente, cada mes"),p.filter,30,"filter",L("Changed","Cambiado"))}
+  <p class="small mute">${L("Follow your fountain maker's timing for the filter.","Para el filtro, sigue los plazos del fabricante de la fuente.")}</p>
+  `},
+ paws(){const paws=S.nails[cat().id]||{};
+  return `<p style="margin-top:14px"><b>${L("Nail trim for","Uñas de")} ${esc(cat().name)}</b><br><span class="small mute">${L("Tap each paw as you trim it. One at a time is great.","Toca cada pata al cortarla. De una en una está genial.")}</span></p>
+  <div class="grid">${PAWS.map(([k,en,es])=>`<button class="tile ${paws[k]===dkey()?"on":""}" data-a="paw" data-v="${k}" aria-pressed="${paws[k]===dkey()}"><b>${L(en,es)}</b><span>${paws[k]?new Date(paws[k]+"T12:00").toLocaleDateString(loc(),{day:"numeric",month:"short"}):L("Ready to log","Sin anotar")}</span></button>`).join("")}</div>`},
+ timer(){return `<div style="text-align:center"><div id="tmr">${clock(T?T.left??T.end-Date.now():3e5)}</div><p class="small mute">${L(`Gentle chimes mark each minute. A full round counts as play for ${esc(T?T.name:cat().name)}.`,`Un aviso suave marca cada minuto. La ronda completa cuenta como juego de ${esc(T?T.name:cat().name)}.`)}</p><div class="row" style="justify-content:center"><button class="gold" data-a="tstart">${!T?L("Start 5 minutes","Empezar 5 minutos"):T.left!=null?L("Resume","Seguir"):L("Pause","Pausa")}</button><button data-a="treset">${L("Reset","Reiniciar")}</button></div></div>`},
+ coop(){const m=S.coop[cat().id]||{},n=MILES.filter(x=>m[x[0]]).length;
+  return `<p><b>${L(`${esc(cat().name)}: ${n} of ${MILES.length} milestones`,`${esc(cat().name)}: ${n} de ${MILES.length} logros`)}</b></p><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${MILES.length}" aria-valuenow="${n}"><i style="width:${100*n/MILES.length}%"></i></div>
+  <div class="grid one">${MILES.map(([k,en,es])=>`<button class="tile slim ${m[k]?"on":""}" data-a="mile" data-v="${k}" aria-pressed="${!!m[k]}">${L(en,es)}</button>`).join("")}</div><p class="small mute">${L("Go at your cat's pace, with a treat after each try.","Al ritmo de tu gato, con un premio tras cada intento.")}</p>`},
+ mood(){const t=day().tags||{},week=[...Array(7)].map((_,i)=>day(addDays(dkey(),-i)).tags||{});
+  return `<div class="chips">${TAGS.map(([k,en,es])=>`<button class="${t[k]?"on":""}" data-a="tag" data-v="${k}" aria-pressed="${!!t[k]}">${L(en,es)}</button>`).join("")}</div>
+  <p><b>${L("Last 7 days","Últimos 7 días")}</b></p>${TAGS.map(([k,en,es])=>{const n=week.filter(d=>d[k]).length;return `<div class="task"><div>${L(en,es)}</div><span class="mute">${L(`${n} day${n===1?"":"s"}`,`${n} ${n===1?"día":"días"}`)}</span></div>`}).join("")}
+  <p class="small mute">${L("Frequent hairballs or a sudden change in behaviour are worth mentioning to your vet.","Si hay bolas de pelo a menudo o un cambio brusco de conducta, coméntalo con tu veterinario.")}</p>`}
+};
+function chime(f){[f,f*1.5].forEach((x,i)=>tone(x,x,.5,i*.18,.15))}
+function tickTimer(){if(!T||T.left!=null)return;const ms=Math.max(0,T.end-Date.now()),el=$("#tmr");if(el)el.textContent=clock(ms);
+ const m=Math.ceil(ms/60000);if(m<T.min&&m>0){T.min=m;chime(660)}
+ if(!ms){chime(784);S.sessions.push({date:dkey(),cat:T.cat,name:"Quick play",min:5});T=null;clearInterval(tickTimer.id);save();toast(L("5 minutes of play saved","5 minutos de juego guardados"));render()}}
+function hubAction(a,v){const id=cat().id;
+ if(a==="done"){S.prep[v]=dkey()}
+ else if(a==="paw"){const n=S.nails[id]=S.nails[id]||{};if(n[v]===dkey())delete n[v];else n[v]=dkey();if(PAWS.every(([k])=>n[k]&&since(n[k])<=14))S.prep.claws=dkey()}
+ else if(a==="mile"){const m=S.coop[id]=S.coop[id]||{};if(m[v])delete m[v];else{m[v]=dkey();toast(L("Milestone logged","Logro anotado"))}}
+ else if(a==="tag"){const k=dkey();S.care[k]=S.care[k]||{};const d=S.care[k][id]=S.care[k][id]||{};d.tags=d.tags||{};d.tags[v]=d.tags[v]?0:1}
+ else if(a==="tstart"){ac();if(!T){T={end:Date.now()+3e5,min:5,cat:id,name:cat().name};chime(523)}else if(T.left!=null){T.end=Date.now()+T.left;T.left=null}else T.left=Math.max(0,T.end-Date.now());
+  clearInterval(tickTimer.id);tickTimer.id=setInterval(tickTimer,250)}
+ else if(a==="treset"){T=null;clearInterval(tickTimer.id)}
+ save();render();
+}
+
+/* ---------- resources: [url, title, english note, spanish note, language] ---------- */
+const RES=[
+ ["Websites","Webs",[
+  ["https://icatcare.org/","International Cat Care","Care advice for cat owners.","Consejos de cuidado para quienes viven con gatos.","EN"],
+  ["https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information","Cornell Feline Health Center","Articles and videos on feline health.","Artículos y vídeos sobre salud felina.","EN"],
+  ["https://www.cats.org.uk/","Cats Protection","Vet-approved guides from a UK cat charity.","Guías revisadas por veterinarios de una ONG británica.","EN"],
+  ["https://indoorpet.osu.edu/","Indoor Pet Initiative","Ohio State University ideas for indoor cats.","Ideas de la Universidad de Ohio para gatos de interior.","EN / ES"],
+  ["https://catvets.com/environmental_needs_-_spanish-pdf","GEMFE","Guide to a cat's environmental needs (PDF).","Guía de necesidades ambientales del gato (PDF).","ES"],
+  ["https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/common-cat-hazards-0","Common cat hazards","Plants, medicines and products to keep out of reach.","Plantas, medicamentos y productos que conviene guardar.","EN"]]],
+ ["Videos","Vídeos",[
+  ["https://www.youtube.com/playlist?list=PLzf8tGKj10zx8kYZAiY7xCPBX9PjN6RXC","Trimming your cat's claws","Step-by-step videos from Cornell.","Vídeos de Cornell paso a paso para cortar las uñas.","EN"],
+  ["https://www.youtube.com/playlist?list=PLzf8tGKj10zyxwR8NnmZU4r2C2Q2R6zJK","Brushing your cat's teeth","A gentle training plan from Cornell.","Un plan suave de Cornell para cepillar los dientes.","EN"],
+  ["https://www.youtube.com/playlist?list=PLzf8tGKj10zzjVOJPlS2VKWvF5sw22mT3","Scratching the right place","Choosing and placing a scratching post.","Cómo elegir y colocar un rascador.","EN"],
+  ["https://www.youtube.com/@JacksonGalaxy","Jackson Galaxy","Cat behaviour and enrichment channel.","Canal sobre conducta y enriquecimiento felino.","EN"]]],
+ ["Apps","Apps",[
+  ["https://apps.apple.com/us/app/cat-fishing-2/id494384429","Cat Fishing 2 (iPhone, iPad)","A screen game for paws, from Friskies.","Un juego de pantalla para sus patas, de Friskies.","EN"],
+  ["https://apps.apple.com/us/app/11pets-pet-care/id1232470530","11pets (iPhone, iPad)","Health records, weight and reminders.","Historial de salud, peso y recordatorios.","EN"],
+  ["https://play.google.com/store/apps/details?id=com.m11pets.elevenpets","11pets (Android)","The same pet care app for Android.","La misma app de cuidados para Android.","EN"]]]
+];
 
 /* ---------- views ---------- */
-function rhythm(){const c=cat(),d=day(),hunt=playMin(dkey(),c.id);
- const list=[
-  ["hunt",'data-a="play"',L("Hunt & Play","Cazar y jugar"),hunt?`${hunt} min`:L("Tap to start interactive wand or prey play","Toca para empezar a jugar con la caña o a cazar"),hunt],
-  ["train",'data-a="tab" data-v="train"',L("Train","Entrenar"),d.train?L("Done today","Hecho hoy"):L("5-minute trick or clicker session (uses food/treats)","5 minutos de trucos o clicker (con comida o premios)"),d.train],
-  ["eat",`data-a="care" data-f="meals" data-v="${(d.meals||0)+1}"`,L("Eat","Comer"),d.meals?L(`Meals today: ${d.meals}`,`Comidas hoy: ${d.meals}`):L("Tap after a meal","Toca tras comer"),d.meals],
-  ["groom",`data-a="care" data-f="brush" data-v="${d.brush?0:1}"`,L("Groom","Aseo"),L("Brush and check for lumps","Cepilla y busca bultos"),d.brush],
-  ["sleep",`data-a="care" data-f="sleep" data-v="${d.sleep?0:1}"`,L("Sleep","Dormir"),L("Calm, quiet wind-down","Calma antes de dormir"),d.sleep]];
-
- return `<div class="card"><h3>${L("Daily rhythm","Rutina diaria")}</h3><p class="small mute">${L("Hunt, train, eat, groom, sleep. Try to keep the same times each day.","Cazar, entrenar, comer, asearse, dormir. Intenta mantener los mismos horarios.")}</p>${tip("A steady routine and mental stimulation help prevent boredom scratching and midnight zoomies.","Una rutina estable y el estímulo mental ayudan a evitar arañazos por aburrimiento y carreras de madrugada.")}<ol class="rhythm">${list.map(([id,act,label,sub,on])=>`<li><button class="${on?"on":""}" ${act} title="${sub}" aria-pressed="${!!on}"><b>${label}</b></button></li>`).join("")}</ol></div>`}
 const tip=(en,es)=>`<p class="small mute">${L(en,es)}</p>`;
 const SCRATCH_TIP=()=>tip("Offer a vertical post tall enough for a full stretch, plus flat cardboard scratchers.","Ofrece un poste vertical alto para estirarse del todo y rascadores planos de cartón.");
 const trickCard=t=>{const k=cat().id+":"+t.id,n=S.tricks[k]||0,o=openTrick===t.id;return `<div class="card"><div class="row between"><h3>${trickName(t)}</h3><button data-a="trick" data-v="${t.id}" aria-expanded="${o}">${o?L("Close","Cerrar"):n>=4?L("Learned","Aprendido"):L(`Step ${n+1} of 4`,`Paso ${n+1} de 4`)}</button></div>${t.id==="scratch"?SCRATCH_TIP():""}${o?`<ol class="steps">${trickSteps(t).map((s,i)=>`<li class="${i<n?"mute":""}">${i===n?`<b>${s}</b>`:s}</li>`).join("")}</ol><div class="row"><button class="pri" data-a="step" data-v="${k}" data-d="1">${L(`${esc(cat().name)} got this step`,`${esc(cat().name)} lo ha logrado`)}</button><button data-a="step" data-v="${k}" data-d="-1">${L("Back a step","Volver un paso")}</button></div>`:""}</div>`};
 const clickCount=()=>L(`Clicks so far: ${S.clicks}`,`Clics hasta ahora: ${S.clicks}`);
-let tab="play",editing=null,arm=null,openTrick=null;
+let tab="play",openTrick=null;
 const catChips=()=>`<div class="chips">${S.cats.map(c=>`<button data-a="sel" data-v="${c.id}" class="${c.id===cat().id?"on":""}">${esc(c.name)}</button>`).join("")}</div>`;
 const V={
-play(){const c=cat(),r=todays(c),done=playMin(dkey(),c.id);
- const week=[...Array(7)].map((_,i)=>{const k=addDays(dkey(),i-6);return[k,playMin(k,c.id)]}),max=Math.max(10,...week.map(w=>w[1]));
+resources(){return RES.map(([en,es,list])=>`<h2>${L(en,es)}</h2>${list.map(([u,t,a,b,lang])=>`<a class="card link" href="${u}" target="_blank" rel="noopener noreferrer"><h3>${t} <span aria-hidden="true">↗</span></h3><p>${L(a,b)}</p><span class="small mute">${L("Language","Idioma")}: ${lang}</span></a>`).join("")}`).join("")},
+play(){const c=cat(),r=todays(c);
  const inp=S.toys.filter(t=>t.in),closet=S.toys.filter(t=>!t.in);
- return catChips()+rhythm()+`${P?`<div id="slot"></div>`:`<div class="card"><p class="mute small">${L("Today's hunt","La caza de hoy")} · ${minutes(c)} min · ${styleName(c.style)}</p><h2 style="margin:4px 0">${rName(r)}</h2><p>${rSet(r)}</p>${tip("Move the toy like a real bird or mouse, never in your cat's face. Let your cat catch it several times so they don't get frustrated.","Mueve el juguete como un pájaro o un ratón de verdad, nunca en la cara del gato. Deja que lo atrape varias veces para que no se frustre.")}
- <div class="row" style="margin-top:12px"><button class="gold" data-a="play">${L("Start play session","Empezar a jugar")}</button><button data-a="skip">${L("Another idea","Otra idea")}</button></div>
- <p class="small mute">${done?L(`${done} min played today.`,`${done} min de juego hoy.`):L("No play logged today yet.","Hoy aún no hay juego registrado.")}</p></div>`}
- <div class="card"><h3>${L("Last 7 days, minutes","Últimos 7 días, en minutos")}</h3><div class="week">${week.map(([k,m])=>`<div>${m||""}<i style="height:${m/max*60}px"></i>${new Date(k+"T12:00").toLocaleDateString(loc(),{weekday:"narrow"})}</div>`).join("")}</div></div>
+ return catChips()+`<div class="card" id="hunt"><p class="mute small">${L("Today's hunt","La caza de hoy")} · ${minutes(c)} min · ${styleName(c.style)}</p><h2 style="margin:4px 0">${rName(r)}</h2><p>${rSet(r)}</p>
+ <p><b>${L("How to play it","Cómo se juega")}</b></p><ol class="steps">${[...r.p,"catch"].map(k=>`<li><b>${cue(k)[0]}${cue(k)[0].endsWith("!")?"":"."}</b> ${cue(k)[1]}</li>`).join("")}</ol>
+ <p>${L(`Repeat these steps at an easy pace for about ${minutes(c)} minutes, and finish with a catch.`,`Repite estos pasos con calma durante unos ${minutes(c)} minutos y termina con una captura.`)}</p>${tip("Move the toy like a real bird or mouse, beside or away from your cat's face. Several catches along the way keep the game rewarding.","Mueve el juguete como un pájaro o un ratón de verdad, al lado o alejándose de la cara del gato. Varias capturas por el camino hacen el juego más gratificante.")}
+ <div class="row" style="margin-top:12px"><button data-a="skip">${L("Another idea","Otra idea")}</button></div>
+ <h3 style="margin-top:18px">${L("Time it","Cronométralo")}</h3>${PANELS.timer()}
+ <h3 style="margin-top:18px">${L("More ideas to mix in","Más ideas para variar")}</h3><ul class="steps">${mix.map(i=>`<li><b>${L(i[0],i[1])}.</b> ${L(i[2],i[3])}</li>`).join("")}</ul></div>
+ <div class="card"><h3>${L("Daily rhythm","Rutina diaria")}</h3><p>${L("Play, train, eat, care, sleep. Tap Eat or Sleep in the top bar to log them.","Jugar, entrenar, comer, cuidar, dormir. Toca Comer o Dormir en la barra superior para anotarlos.")}</p><p>${L("One short hunt a day is a great goal, ideally before a meal so your cat can hunt, catch and then eat. Playing at about the same time each day helps it become routine.","Una caza corta al día es una gran meta, mejor antes de comer para que tu gato cace, atrape y después coma. Jugar más o menos a la misma hora ayuda a convertirlo en rutina.")}</p></div>
  <h2>${L("Activities","Actividades")}</h2>
  <div class="card"><h3>${L("60-second DIY enrichment","Enriquecimiento casero en 60 segundos")}</h3><p>${L(DIY,DIY_ES)[diyI]}</p><button data-a="diy">${L("Another one","Otra idea")}</button>${tip("Cardboard boxes, paper bags with the handles cut off and stuffed toilet rolls all work. Supervise, and remove anything small enough to swallow.","Sirven cajas de cartón, bolsas de papel sin asas y rollos de papel higiénico rellenos. Vigila y retira lo que pueda tragarse.")}</div>
  <div class="card"><h3>${L("Climb and watch","Trepar y observar")}</h3><p>${L("Give your cats a high spot: a cat tree, a window hammock or a wall shelf.","Dales un sitio en alto: un árbol para gatos, una hamaca de ventana o un estante.")}</p>${tip("High places feel safe, and a window with birds outside is “cat TV”.","La altura les da seguridad, y una ventana con pájaros es su «tele».")}</div>
@@ -287,7 +283,7 @@ care(){const c=cat(),d=day();
  return catChips()+`<div class="grid">
  ${tile("meals",(d.meals||0)+1,L("Meal","Comida"),`${d.meals||0} ${L("today","hoy")}`,d.meals)}
  ${tile("fresh",d.fresh?0:1,L("Fresh water","Agua fresca"),d.fresh?L("Done","Hecho"):L("Tap when refilled","Toca al rellenar"),d.fresh)}
- ${tile("brush",d.brush?0:1,L("Brushing","Cepillado"),d.brush?L("Done","Hecho"):L("Tap when brushed","Toca al cepillar"),d.brush)}
+ ${tile("brush",d.brush?0:1,L("Brushing","Cepillado"),d.brush?L("Done","Hecho"):L("Brush and check for lumps","Cepilla y busca bultos"),d.brush)}
  ${tile("scoop",(d.scoop||0)+1,L("Litter scooped","Arenero limpio"),`${d.scoop||0} ${L("today","hoy")}`,d.scoop)}</div>
  <div class="card" style="margin-top:10px"><h3>${L("Make each one count","Sácales partido")}</h3>
  ${tip("<b>Meals:</b> try a snuffle mat, treat ball or puzzle board instead of a bowl, so your cat works for food.","<b>Comida:</b> prueba una alfombra olfativa, una pelota dispensadora o un tablero en vez del cuenco, para que se la gane.")}
@@ -299,93 +295,67 @@ care(){const c=cat(),d=day();
  ${pick("appetite",L("Appetite","Apetito"),[["usual",L("Usual","Normal")],["low",L("Picky","Poco")],["none",L("Not eating","No come")]])}
  ${pick("litter",L("Litter box","Arenero"),[["usual","Normal"],["off",L("Something's off","Algo raro")]])}
  ${pick("night",L("Last night","Anoche"),[["calm",L("Calm","Tranquila")],["restless",L("Restless","Inquieta")]])}
+ <p class="small mute" style="margin-top:12px">${L("Mood and behaviour","Ánimo y conducta")}</p>${PANELS.mood()}
  <button data-a="undo">${L("Clear today for","Borrar hoy de")} ${esc(c.name)}</button></div>
  <h2>${L("Insights","Observaciones")}</h2>${ins.map(([w,t,s])=>`<div class="card ${w?"alert":""}"><b>${esc(t)}</b><p class="small">${esc(s)}</p></div>`).join("")||`<div class="card mute">${L(`Patterns appear after about a week of logging and playing. Paw does not diagnose. If ${esc(c.name)} seems unwell, contact a vet.`,`Los patrones aparecen tras una semana de registro y juego. Paw no diagnostica. Si ${esc(c.name)} parece enfermo, consulta al veterinario.`)}</div>`}
  <h2>${L("Coming up","Próximamente")}</h2>${prepItems().map(([w,t,s])=>`<div class="card ${w?"alert":""}"><b>${t}</b><p class="small">${s}</p></div>`).join("")}
- <div class="card"><div class="row"><button data-a="litter">${L("New bag opened","Saco nuevo abierto")}</button><button data-a="claws">${L("Claws trimmed today","Uñas cortadas hoy")}</button></div>
- <div class="grid" style="margin-top:10px"><label>${L("Days a bag lasts","Días que dura un saco")}<input type="number" id="litterDays" min="1" max="180" value="${+S.prep.litterDays}"></label><label>${L("Next vet visit","Próxima visita al veterinario")}<input type="date" id="vet" value="${esc(S.prep.vet)}"></label></div>${tip("Book a wellness check with your vet every year.","Pide una revisión con tu veterinario cada año.")}</div>`},
+ <div class="card"><div class="row"><button data-a="litter">${L("New bag opened","Saco nuevo abierto")}</button></div>
+ <div class="grid" style="margin-top:10px"><label>${L("Days a bag lasts","Días que dura un saco")}<input type="number" id="litterDays" min="1" max="180" value="${+S.prep.litterDays}"></label><label>${L("Next vet visit","Próxima visita al veterinario")}<input type="date" id="vet" value="${esc(S.prep.vet)}"></label></div>${tip("Book a wellness check with your vet every year.","Pide una revisión con tu veterinario cada año.")}
+ ${PANELS.chores()}${PANELS.paws()}
+ <h3 style="margin-top:18px">${L("Getting ready for the vet","Preparar la visita al veterinario")}</h3>${PANELS.coop()}</div>`},
 train(){return `<div class="card" style="text-align:center"><h3>Clicker</h3><p class="small mute">${L("Click at the exact moment of the behaviour, then treat.","Haz clic en el momento exacto de la conducta y después premia.")}</p><button class="gold" id="clicker" data-a="click">Clic</button><p>${clickCount()}</p></div>
  <div class="card"><h3>${L("Clicker basics","Lo básico del clicker")}</h3><p>${L("Use a clicker, or one marker word such as “yes”. Follow it straight away with a tiny, tasty treat, so it marks the exact moment your cat does the right thing.","Usa un clicker o una palabra fija como «sí». Dale enseguida un premio pequeño y muy apetitoso, para marcar el momento exacto en que tu gato lo hace bien.")}</p></div>
  <h2>${L("Tricks, 3 minutes a day","Trucos, 3 minutos al día")}</h2>${TRICKS.filter(t=>t.g==="trick").map(trickCard).join("")}
+ <h2 id="games">${L("Games","Juegos")}</h2>${TRICKS.filter(t=>t.g==="game").map(trickCard).join("")}
  <h2>${L("Helpful everyday behaviours","Conductas útiles del día a día")}</h2>${TRICKS.filter(t=>t.g==="habit").map(trickCard).join("")}
  <h2>${L("Soundboard","Sonidos")}</h2><div class="card"><div class="row">${Object.keys(SOUNDS).map(n=>`<button data-a="sound" data-v="${n}">${L(...SOUND_NAMES[n])}</button>`).join("")}</div><p class="small mute">${L("Keep the volume low. Stop if your cat looks tense, flattens their ears or hides.","Con el volumen bajo. Para si tu gato se tensa, echa las orejas hacia atrás o se esconde.")}</p></div>
- ${S.cats.length>1?`<h2>${L("Multi-cat harmony","Armonía entre gatos")}</h2><div class="card"><ol class="steps">${L(["Play one wand per cat if two people are home. Otherwise take turns behind a closed door.","Let the shy cat hunt first, with the bold one busy on a puzzle feeder.","Keep food, water and beds in separate places.","Aim for one litter box per cat plus one, in different spots.","Give each cat a high perch and a way out, with no dead ends."],["Si hay dos personas en casa, una caña por gato. Si no, turnaos con la puerta cerrada.","Deja que el gato tímido cace primero, con el atrevido entretenido en un comedero interactivo.","Pon comida, agua y camas en sitios separados.","Lo ideal es un arenero por gato más uno, en lugares distintos.","Da a cada gato un sitio en alto y una vía de escape, sin callejones sin salida."]).map(x=>`<li>${x}</li>`).join("")}</ol></div>`:""}`},
-journal(){const list=S.journal.slice().sort((a,b)=>b.date.localeCompare(a.date));
- const w=S.journal.filter(j=>j.cat===cat().id&&j.kg).sort((a,b)=>a.date.localeCompare(b.date));
- return catChips()+`<form class="card" data-f="journal"><h3>${L("Add a moment with","Añade un momento con")} ${esc(cat().name)}</h3>
- <label>${L("What happened","Qué ha pasado")}<textarea id="jText" rows="2" maxlength="400" placeholder="${L("First high-five!","¡Primer choca esos cinco!")}"></textarea></label>
- <div class="grid" style="margin:8px 0"><label>${L("Photo or short clip","Foto o vídeo corto")}<input type="file" id="jFile" accept="image/*,video/*"></label><label>${L("Weight in kg, optional","Peso en kg, opcional")}<input type="number" id="jKg" step="0.05" min="0.1" max="20"></label></div>
- <button class="pri">${L("Save moment","Guardar momento")}</button></form>
- ${w.length?`<div class="card"><h3>${L(`${esc(cat().name)}'s weight`,`Peso de ${esc(cat().name)}`)}</h3><p>${w.slice(-6).map(j=>`${j.date.slice(5)}: <b>${j.kg} kg</b>`).join(" · ")}</p><p class="small mute">${L("Unplanned weight change is worth raising with your vet.","Si el peso cambia sin motivo, coméntaselo al veterinario.")}</p></div>`:""}
- ${list.map(j=>{const c=S.cats.find(x=>x.id===j.cat),n=c?c.name:j.name;return `<div class="card"><p class="small mute">${new Date(j.date+"T12:00").toLocaleDateString(loc(),{day:"numeric",month:"long",year:"numeric"})} · ${esc(n)}${j.kg?` · ${j.kg} kg`:""}</p><p>${esc(j.text)}</p>
- ${j.media?(j.video?`<video class="media" controls playsinline data-m="${j.id}"></video>`:`<img class="media" alt="${L("Photo of","Foto de")} ${esc(n)}" data-m="${j.id}">`):""}
- <div class="row" style="margin-top:8px"><a class="btn" target="_blank" rel="noopener" href="${esc(waURL(`${n}: ${j.text||L("a good moment","un buen momento")} 🐾`))}">${L("Send on WhatsApp","Enviar por WhatsApp")}</a><button data-a="del" data-v="${j.id}">${arm===j.id?L("Tap again to delete","Toca otra vez para borrar"):L("Delete","Borrar")}</button></div></div>`}).join("")||`<div class="card mute">${L("Your timeline is empty. Save a photo after the next good play session.","Tu diario está vacío. Guarda una foto tras la próxima buena sesión de juego.")}</div>`}`},
-cats(){const e=S.cats.find(c=>c.id===editing)||{name:"",age:2,energy:"medium",style:"stalk"};
- const opt=(o,v)=>Object.entries(o).map(([k,t])=>`<option value="${k}" ${k===v?"selected":""}>${t}</option>`).join("");
- return (S.example?`<div class="card"><p>${L("<b>Luna and Milo are example cats.</b> Add yours below, then remove the examples.","<b>Luna y Milo son gatos de ejemplo.</b> Añade los tuyos abajo y luego borra los ejemplos.")}</p></div>`:"")+S.cats.map(c=>`<div class="card"><div class="row between"><div><h3>${esc(c.name)}</h3><span class="small mute">${L(`${c.age} yr · ${c.energy} energy`,`${c.age} ${c.age==1?"año":"años"} · energía ${ENERGY[c.energy][1].toLowerCase()}`)} · ${styleName(c.style)}</span></div><div class="row"><button data-a="edit" data-v="${c.id}">${L("Edit","Editar")}</button>${S.cats.length>1?`<button data-a="rm" data-v="${c.id}">${arm===c.id?L("Tap again","Toca otra vez"):L("Remove","Quitar")}</button>`:""}</div></div></div>`).join("")+
- `<form class="card" data-f="cat"><h3>${editing?L("Edit","Editar")+" "+esc(e.name):L("Add a cat","Añadir un gato")}</h3><div class="grid" style="margin:8px 0"><label>${L("Name","Nombre")}<input id="cName" required maxlength="20" value="${esc(e.name)}"></label><label>${L("Age in years","Edad en años")}<input id="cAge" type="number" min="0" max="30" step="0.5" required value="${e.age}"></label><label>${L("Energy","Energía")}<select id="cEnergy">${opt(Object.fromEntries(Object.entries(ENERGY).map(([k,v])=>[k,L(...v)])),e.energy)}</select></label><label>${L("Play style","Estilo de juego")}<select id="cStyle">${opt(styles(),e.style)}</select></label></div><div class="row"><button class="pri">${editing?L("Save changes","Guardar cambios"):L("Add cat","Añadir gato")}</button>${editing?`<button type="button" data-a="cancel">${L("Cancel","Cancelar")}</button>`:""}</div></form>
- <div class="card"><h3>${L("Backup","Copia de seguridad")}</h3><p class="small mute">${L("Your data stays in this browser. The backup covers cats, logs and notes, not photos or clips.","Tus datos se quedan en este navegador. La copia incluye gatos, registros y notas, pero no fotos ni vídeos.")}</p><textarea id="backup" rows="3" aria-label="${L("Backup text","Texto de la copia")}" placeholder="${L("Paste a backup here to restore","Pega aquí una copia para restaurarla")}"></textarea><div class="row" style="margin-top:8px"><button data-a="export">${L("Copy backup","Copiar")}</button><button data-a="import">${L("Restore","Restaurar")}</button><button data-a="reset">${arm==="reset"?L("Tap again to erase","Toca otra vez para borrar"):L("Erase everything","Borrar todo")}</button></div></div>`}
+ ${S.cats.length>1?`<h2>${L("Multi-cat harmony","Armonía entre gatos")}</h2><div class="card"><ol class="steps">${L(["Play one wand per cat if two people are home. Otherwise take turns behind a closed door.","Let the shy cat hunt first, with the bold one busy on a puzzle feeder.","Keep food, water and beds in separate places.","Aim for one litter box per cat plus one, in different spots.","Give each cat a high perch and a way out, with no dead ends."],["Si hay dos personas en casa, una caña por gato. Si no, turnaos con la puerta cerrada.","Deja que el gato tímido cace primero, con el atrevido entretenido en un comedero interactivo.","Pon comida, agua y camas en sitios separados.","Lo ideal es un arenero por gato más uno, en lugares distintos.","Da a cada gato un sitio en alto y una vía de escape, sin callejones sin salida."]).map(x=>`<li>${x}</li>`).join("")}</ol></div>`:""}`}
 };
-let urls=[];
 function render(){
- urls.forEach(URL.revokeObjectURL);urls=[];
+ S.coop=S.coop||{};S.nails=S.nails||{};
  $("#today").textContent=new Date().toLocaleDateString(loc(),{weekday:"long",day:"numeric",month:"long"});
- $("#voiceBtn").textContent=S.voice?L("Voice on","Voz sí"):L("Voice off","Voz no");
  document.documentElement.lang=S.lang;
  document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===S.lang));
- $("#view").innerHTML=V[tab]();
- if($("#slot")){$("#slot").replaceWith(PL);relabel()}
- $("#nav").innerHTML=[["play",L("Play","Jugar")],["care",L("Care","Cuidados")],["train",L("Train","Trucos")],["journal",L("Journal","Diario")],["cats",L("Cats","Gatos")]].map(([k,t])=>`<button data-a="tab" data-v="${k}" class="${tab===k?"on":""}">${t}</button>`).join("");
- document.querySelectorAll("[data-m]").forEach(el=>media("readonly",s=>s.get(el.dataset.m)).then(b=>{if(b){const u=URL.createObjectURL(b);urls.push(u);el.src=u}}).catch(()=>{}));
+ $("#view").innerHTML=tab==="play"?V.play()+V.train():V[tab]();
+ const d=day(),go=k=>`data-a="tab" data-v="${k}"`;
+ $("#nav").innerHTML=[
+  [go("play"),L("Play & Train","Jugar y entrenar"),"play",playMin(dkey(),cat().id)||d.train],
+  [`data-a="care" data-f="meals" data-v="${(d.meals||0)+1}"`,L("Eat","Comer"),"",d.meals],
+  [go("care"),L("Care","Cuidados"),"care",d.brush],
+  [`data-a="care" data-f="sleep" data-v="${d.sleep?0:1}"`,L("Sleep","Dormir"),"",d.sleep],
+  [go("resources"),L("Resources","Recursos"),"resources"]
+ ].map(([act,t,k,done])=>`<button ${act} class="${tab===k?"on":done?"done":""}" ${tab===k?'aria-current="page"':""}>${t}</button>`).join("");
 }
 document.addEventListener("click",ev=>{
- if(ev.target.id==="voiceBtn"){S.voice=!S.voice;save();return render()}
  const lb=ev.target.closest("[data-lang]");if(lb){S.lang=lb.dataset.lang;$("#toast").hidden=true;save();return render()}
  const b=ev.target.closest("[data-a]");if(!b)return;const a=b.dataset.a,v=b.dataset.v;
- const armed=arm;if(a!=="del"&&a!=="rm"&&a!=="reset")arm=null;
- if(a==="tab"){tab=v;editing=null;render();return scrollTo(0,0)}
+ if(["done","paw","mile","tag","tstart","treset"].includes(a)){return hubAction(a,v)}
+ if(a==="tab"){tab=v;render();return scrollTo(0,0)}
  if(a==="sel"){S.sel=v;skip=0}
- else if(a==="skip")skip++;
- else if(a==="play")return startPlay();
- else if(a==="pause"){P.paused=!P.paused;if(P.paused){P.rem=P.end-Date.now();window.speechSynthesis?.cancel()}else{P.end=Date.now()+P.rem;P.last=Date.now()}b.textContent=P.paused?L("Resume","Seguir"):L("Pause","Pausa");return}
- else if(a==="finish")return finish();
- else if(a==="quit")return closePlayer();
+ else if(a==="skip"){skip++;mix=shuffle(IDEAS)}
+ else if(a==="howto"){const h=$("#hunt");h.style.scrollMarginTop="160px";return h.scrollIntoView({behavior:"smooth"})}
  else if(a==="toy")S.toys[v].in=!S.toys[v].in;
  else if(a==="swap"){const was=S.toys.map(t=>t.in);if(was.includes(false)&&was.includes(true))S.toys.forEach((t,i)=>t.in=!was[i]);S.swapped=dkey();toast(L("Toys rotated","Juguetes cambiados"))}
- else if(a==="care")return setCare(b.dataset.f,+v);
+ else if(a==="care"){const f=b.dataset.f,n=cat().name;setCare(f,+v);
+  if(f==="meals")toast(L(`${n}: meals today ${v}`,`${n}: comidas hoy ${v}`));if(f==="sleep")toast(+v?L(`${n}: sleep logged`,`${n}: descanso anotado`):L(`${n}: sleep cleared`,`${n}: descanso borrado`));return}
  else if(a==="pick")return setCare(b.dataset.f,day()[b.dataset.f]===v?null:v);
  else if(a==="undo"){if(S.care[dkey()])delete S.care[dkey()][cat().id]}
  else if(a==="litter"){S.prep.litterDate=dkey();toast(L("Litter tracking started","Control de arena iniciado"))}
- else if(a==="claws"){S.prep.claws=dkey();toast(L("Claw trim logged","Corte de uñas anotado"))}
+ else if(a==="claws"){S.prep.claws=dkey();S.nails[cat().id]=Object.fromEntries(PAWS.map(([k])=>[k,dkey()]));toast(L("Claw trim logged","Corte de uñas anotado"))}
  else if(a==="click"){click();S.clicks++;markTrained();save();b.nextElementSibling.textContent=clickCount();return}
  else if(a==="trick")openTrick=openTrick===v?null:v;
  else if(a==="step"){S.tricks[v]=Math.max(0,Math.min(4,(S.tricks[v]||0)+ +b.dataset.d));if(+b.dataset.d>0)markTrained()}
  else if(a==="sound")return SOUNDS[v]();
  else if(a==="diy")diyI=(diyI+1)%DIY.length;
- else if(a==="del"){if(armed!==v){arm=v;return render()}arm=null;S.journal=S.journal.filter(j=>j.id!==v);media("readwrite",s=>s.delete(v)).catch(()=>{})}
- else if(a==="edit")editing=v;
- else if(a==="cancel")editing=null;
- else if(a==="rm"){if(armed!==v){arm=v;return render()}arm=null;S.cats=S.cats.filter(c=>c.id!==v);S.sel=S.cats[0].id;editing=null;if(!S.cats.some(c=>c.id==="luna"||c.id==="milo"))S.example=false}
- else if(a==="export"){const t=$("#backup");t.value=JSON.stringify(S);const sel=()=>{t.select();toast(L("Selected. Copy it now.","Seleccionado. Cópialo ahora."))};return navigator.clipboard?navigator.clipboard.writeText(t.value).then(()=>toast(L("Backup copied","Copia hecha")),sel):sel()}
- else if(a==="import"){try{const n=JSON.parse($("#backup").value);if(!n.cats?.length||!n.toys||!n.prep||!n.journal||!n.sessions||!n.care||!n.tricks)throw 0;n.lang=S.lang;S=n;toast(L("Backup restored","Copia restaurada"))}catch(e){return toast(L("That backup text is not valid","El texto de la copia no es válido"))}}
- else if(a==="reset"){if(armed!=="reset"){arm="reset";return render()}arm=null;const lang=S.lang;S={...fresh(),lang};media("readwrite",s=>s.clear()).catch(()=>{})}
  save();render();
 });
 document.addEventListener("change",e=>{
  if(e.target.id==="litterDays"){S.prep.litterDays=Math.max(1,+e.target.value||30);save();render()}
  if(e.target.id==="vet"){S.prep.vet=e.target.value;save();render()}
 });
-document.addEventListener("submit",async e=>{
+document.addEventListener("submit",e=>{
  e.preventDefault();const f=e.target.dataset.f;
  if(f==="toy"){const n=$("#toyName").value.trim();if(!n)return;S.toys.push({n,in:true})}
- if(f==="cat"){const d={name:$("#cName").value.trim(),age:+$("#cAge").value,energy:$("#cEnergy").value,style:$("#cStyle").value};if(!d.name)return;
-  if(editing){Object.assign(S.cats.find(c=>c.id===editing),d);editing=null}else{const id=uid();S.cats.push({id,...d});S.sel=id}toast(L("Cat saved","Gato guardado"))}
- if(f==="journal"){const text=$("#jText").value.trim(),file=$("#jFile").files[0],kg=+$("#jKg").value||null;
-  if(!text&&!file&&!kg)return toast(L("Add a note, photo or weight","Añade una nota, foto o peso"));
-  if(file&&file.size>50e6)return toast(L("Choose a clip under 50 MB","Elige un vídeo de menos de 50 MB"));
-  const j={id:uid(),date:dkey(),cat:cat().id,name:cat().name,text,kg};
-  if(file){const video=file.type.startsWith("video");try{const blob=video?file:await shrink(file);await media("readwrite",s=>s.put(blob,j.id));j.media=true;j.video=video}catch(err){return toast(L("Could not store that file","No se ha podido guardar el archivo"))}}
-  S.journal.push(j);toast(L("Moment saved","Momento guardado"))}
  save();render();
 });
 render();
