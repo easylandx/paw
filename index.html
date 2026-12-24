@@ -250,7 +250,17 @@ const POSE={sit:c=>g(50,50,.38,sit(c)),crouch:c=>g(50,56,.4,crouch(c)),peek:c=>g
 const TRICK_BG=["#ffe9b8","#d6ecd9","#c9ecf5","#f9d3dc","#d9d0f5"];
 function trickFull(id,num){const t=TRICKS.find(x=>x.id===id),[pose,coat,back,front]=TRICK_ART[id],k=cat().id+":"+id,n=S.tricks[k]||0;
  return `<div class="card"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px"><h3 style="margin:0">${trickName(t)}</h3><span class="small mute" style="flex:none">${n>=4?L("Learned","Aprendido"):L(`Step ${n+1} of 4`,`Paso ${n+1} de 4`)}</span></div>${id==="scratch"?SCRATCH_TIP():""}<svg viewBox="0 0 120 90" aria-hidden="true" style="display:block;width:100%;max-width:360px;height:auto;margin:10px auto;border-radius:14px;background:${TRICK_BG[num%5]}">${back}${POSE[pose](COATS[coat])}${front}</svg><ol class="steps">${trickSteps(t).map((x,i)=>`<li class="${i<n?"mute":""}">${i===n?`<b>${x}</b>`:x}</li>`).join("")}</ol><div class="row"><button class="pri" data-a="step" data-v="${k}" data-d="1">${L(`${esc(cat().name)} got this step`,`${esc(cat().name)} lo ha logrado`)}</button><button data-a="step" data-v="${k}" data-d="-1">${L("Back a step","Volver un paso")}</button></div></div>`}
-function trickAll(){return TIERS.map(([en,es,ids])=>`<details data-tier="${en}" ${openTiers.has(en)?"open":""}><summary class="card" style="font-weight:700">${L(en,es)} · ${ids.filter(i=>(S.tricks[cat().id+":"+i]||0)>=4).length}/${ids.length}</summary>${ids.map(trickFull).join("")}</details>`).join("")+`<h2>${L("Helpful everyday behaviours","Conductas útiles del día a día")}</h2>${TRICKS.filter(t=>t.g==="habit").map((t,i)=>trickFull(t.id,i)).join("")}`}
+const BOND=[
+["peek",2,"","",line("M18 24q9-9 18 0M86 24q9-9 18 0",INK,3),"Look softly at your cat, close your eyes slowly, then open them. Wait and see if your cat blinks back.","Mira a tu gato con suavidad, cierra los ojos despacio y ábrelos. Espera a ver si te devuelve el parpadeo."],
+["sit",0,bx(96,62,.26),"",line("M88 38q-8-9 0-17M102 38q-8-9 0-17","#7b61c9"),"Set a clean box on the floor and let your cat sniff it in their own time.","Deja una caja limpia en el suelo y que tu gato la olfatee a su ritmo."],
+["sit",2,"",hand(68,46),"","Hold a treat in a closed hand at paw height. Reward any touch or lift of the paw.","Sujeta un premio en la mano cerrada a la altura de la pata. Premia cualquier toque o si levanta la pata."],
+["crouch",3,"",O(92,74,20,10,"#3fb8af")+O(74,74,5,10,"#8fd8d1")+treat(108,82),"","Roll a few treats inside a towel and let your cat nose it open.","Enrolla unos premios en una toalla y deja que la abra con el hocico."],
+["sit",1,"",O(70,40,8,10,"#4a4063"),line("M82 30q8 8 3 18M90 26q11 12 4 27"),"Hold a treat just out of reach and reward the first small lift of a paw.","Sujeta un premio un poco fuera de su alcance y premia el primer gesto de levantar la pata."],
+["peek",0,"",bx(34,66,.34)+bx(88,72,.24),"","Join two boxes, cut doorways and hide a toy inside.","Une dos cajas, recorta puertas y esconde un juguete dentro."],
+["sit",3,"",hand(62,74),treat(20,80),"Touch one paw for a second, then give a treat. Stop if your cat pulls away.","Toca una pata un segundo y dale un premio. Para si tu gato la retira."]];
+function bondCard(x,i){const[pose,coat,back,front,extra,en,es]=BOND[i],w=(S.week||{})[i];
+ return `<div class="card"><p class="small mute" style="margin:0">${L("Bonding","Vínculo")} ${i+1}/7</p><h3>${L(x[0],x[1])}</h3><svg viewBox="0 0 120 90" aria-hidden="true" style="display:block;width:100%;max-width:360px;height:auto;margin:10px auto;border-radius:14px;background:${TRICK_BG[i%5]}">${back}${POSE[pose](COATS[coat])}${front}${extra}</svg><p>${L(en,es)}</p><button data-a="wk" data-v="${i}" class="${w?"pri":""}" aria-pressed="${!!w}">${w?L("Done ✓","Hecho ✓"):L("Mark as done","Marcar como hecho")}</button></div>`}
+function trickAll(){return TIERS.map(([en,es,ids])=>`<details data-tier="${en}" ${openTiers.has(en)?"open":""}><summary class="card" style="font-weight:700">${L(en,es)} · ${ids.filter(i=>(S.tricks[cat().id+":"+i]||0)>=4).length}/${ids.length}</summary>${en==="Beginner"?WEEK.map(bondCard).join(""):""}${ids.map(trickFull).join("")}</details>`).join("")+`<h2>${L("Helpful everyday behaviours","Conductas útiles del día a día")}</h2>${TRICKS.filter(t=>t.g==="habit").map((t,i)=>trickFull(t.id,i)).join("")}`}
 /* new random order on every start or refresh; never opens on the same hunt twice in a row */
 const HUNTS=[...ROUTINES];
 for(let i=HUNTS.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[HUNTS[i],HUNTS[j]]=[HUNTS[j],HUNTS[i]]}
@@ -628,7 +638,7 @@ function render(){
  $("#today").textContent=new Date().toLocaleDateString(loc(),{weekday:"long",day:"numeric",month:"long"});
  document.documentElement.lang=S.lang;
  document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===S.lang));
- $("#view").innerHTML=tab==="play"?V.play()+playExtra()+ageCard():tab==="train"?V.train()+more():tab==="care"?careRead():tab==="resources"?guidePage()+V.resources():V[tab]();
+ $("#view").innerHTML=tab==="play"?V.play()+playExtra()+ageCard():tab==="train"?V.train():tab==="care"?careRead():tab==="resources"?guidePage()+V.resources():V[tab]();
  const d=day(),go=k=>`data-a="tab" data-v="${k}"`;
  $("#nav").innerHTML=[
   [go("play"),L("Play","Jugar"),"play",playMin(dkey(),cat().id)],
