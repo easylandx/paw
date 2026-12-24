@@ -581,11 +581,37 @@ function careLib(){const c=cat(),R=S.rem||{},K=S.kit||{};
  return `<h2>${L("Care reminders","Recordatorios")}</h2><div class="card"><button data-a="coat">${c.long?L("Coat: long hair","Pelo: largo"):L("Coat: short hair","Pelo: corto")} ⇄</button>${reminders(c).map(([k,en,es,n])=>{const last=R[c.id+":"+k],left=last?n-diff(last,dkey()):0;return `<div class="row between" style="margin-top:10px;flex-wrap:nowrap"><span>${L(en,es)}<br><span class="small mute">${left>0?L(`Next in ${left} day${left>1?"s":""}`,`Próximo en ${left} ${left>1?"días":"día"}`):L("Due now","Toca ahora")}</span></span><button data-a="rem" data-v="${k}" class="${left>0?"":"pri"}">${left>0?"✓":L("Done","Hecho")}</button></div>`}).join("")}</div>
  ${LIB.map(([en,es,items])=>`<h2>${L(en,es)}</h2>${items.map(i=>`<details class="card"><summary><b>${L(i[0],i[1])}</b></summary><p>${L(i[2],i[3])}</p></details>`).join("")}`).join("")}
  <h2>${L("First-aid kit","Botiquín")}</h2><div class="card">${KIT.map((x,i)=>`<div class="row" style="margin:6px 0;flex-wrap:nowrap"><button data-a="kit" data-v="${i}" class="${K[i]?"pri":""}" aria-pressed="${!!K[i]}">${K[i]?"✓":"+"}</button><span style="flex:1">${L(x[0],x[1])}</span></div>`).join("")}<p class="small mute">${L("First aid does not replace a vet. In an emergency, call one straight away.","Los primeros auxilios no sustituyen al veterinario. En una urgencia, llámalo de inmediato.")}</p></div>`}
+let careI=0;
+const star=(x,y)=>line(`M${x-5} ${y}h10M${x} ${y-5}v10`,"#7b61c9");
+const sitC=(c,f="",b="")=>b+POSE.sit(COATS[c])+f;
+const CARE_ART=[
+()=>sitC(2,P("M78 62h36l-4 22H82z","#8e95a8")+O(96,62,18,4,"#d8b27a")+line("M104 56l10-30",INK,3)),
+()=>sitC(1,line("M92 22q0-10 10-10t8 9q-1 5-8 8v7",INK,4)+O(102,47,3,3,INK)),
+()=>sitC(0,P("M74 16h36v34H74z","#fff")+line("M74 26h36M82 12v8M102 12v8M82 36l5 5 10-10","#7b61c9")),
+()=>POSE.peek(COATS[3])+line("M70 72l40-14","#3fb8af",6)+line("M70 67l-3-7M76 65l-3-7",INK,2),
+()=>sitC(2,O(96,54,14,13,"#f1c7b5")+[[78,36],[90,28],[104,30],[114,40]].map(([x,y])=>O(x,y,5,6,"#f1c7b5")).join("")),
+()=>POSE.peek(COATS[0])+line("M98 30l-18 4M98 30l8-6",INK,3)+O(108,22,8,8,"#fff"),
+()=>sitC(1,P("M96 12l18 7v14q-4 14-18 20q-14-6-18-20V19z","#3fb8af")+line("M88 32l6 6 11-12","#fff",4)),
+()=>sitC(3,"",P("M10 6h84v62H10z","#bfe4f2")+line("M10 6h84v62H10zM31 6v62M52 6v62M73 6v62M10 27h84M10 48h84",INK,2)),
+()=>sitC(0,line("M76 76q10-30 22-6t16-10","#d9534f")+O(104,30,12,8,"none")+line("M94 30q10-14 20 0q-10 14-20 0",INK)),
+()=>P("M14 30h92v56H14z","#d9a05b")+O(60,60,30,24,"#3b2d63")+POSE.peek(COATS[2])+star(18,16)+star(104,14),
+()=>sitC(1,O(98,22,12,12,"#ffc94d")+line("M98 4v4M80 22h-4M84 8l3 3M112 8l-3 3","#f2a81d"),O(52,84,48,7,"#9fd8ee")),
+()=>POSE.peek(COATS[0])+P("M70 66h44l-6 20H76z","#c96f4a")+[76,84,92,100,108].map(x=>line(`M${x} 66q-4-12 2-24`,"#4f9a4a")).join(""),
+()=>g(46,54,.27,sit(COATS[0]))+g(84,64,.2,sit(COATS[3]))+star(100,20),
+()=>sitC(2,O(100,76,9,9,"#ff6f7d")+star(20,20)+star(102,30)),
+()=>sitC(3,P("M70 90l44-22v22z","#a8744d")+line("M78 86l-4-6M90 80l-4-6M102 74l-4-6","#ffd27a"),O(50,82,44,9,"#7b61c9")),
+()=>POSE.stand(COATS[1])+line("M14 26q8 8 0 18M106 26q-8 8 0 18","#7b61c9")];
+function careDeck(){const d=L("Daily care","Cuidado diario");
+ const txt=t=>`<p>${t}</p>`,ul=a=>`<ul class="steps">${a.map(x=>`<li>${x}</li>`).join("")}</ul>`;
+ return [
+ [d,L("Litter","Arenero"),txt(L("Litter: scoop daily, with one box per cat plus one.","Arenero: límpialo a diario; uno por gato más uno."))],
+ [d,L("Watch for changes","Vigila los cambios"),txt(L("Watch for changes in drinking, appetite or litter habits and call your vet. Straining with no urine, or a day without eating, is urgent.","Si cambia cómo bebe, come o usa el arenero, llama al veterinario. Hacer fuerza sin orinar o un día sin comer es urgente."))],
+ [d,L("How often","Cada cuánto"),ul([L("Teeth: daily.","Dientes: a diario."),L("Brushing: daily for long hair, weekly for short.","Cepillado: a diario el pelo largo, semanal el corto."),L("Paws and claws: weekly.","Patas y uñas: cada semana."),L("Ears, eyes and parasite protection: monthly, or as your vet advises.","Orejas, ojos y antiparasitario: cada mes o según tu veterinario."),L("Microchip details and safety collar: once a year.","Microchip y collar de seguridad: una vez al año."),L("Vet check: yearly, twice a year from age 7.","Veterinario: una vez al año, dos desde los 7.")])],
+ ...LIB.flatMap(([en,es,items])=>items.filter(i=>!["Water and food","Bowls"].includes(i[0])).map(i=>[L(en,es),L(i[0],i[1]),txt(L(i[2],i[3]))])),
+ [L("Body language","Cómo habla su cuerpo"),L("Body language","Cómo habla su cuerpo"),BODY.map(x=>`<div class="task"><div><b>${L(x[1],x[2])}</b><span class="mute">${L(x[3],x[4])}</span></div></div>`).join("")]]}
 function careRead(){const list=a=>`<div class="card"><ul class="steps">${a.map(x=>`<li>${x}</li>`).join("")}</ul></div>`;
- return `<h2>${L("Daily care","Cuidado diario")}</h2>${list([L("Litter: scoop daily, with one box per cat plus one.","Arenero: límpialo a diario; uno por gato más uno."),L("Watch for changes in drinking, appetite or litter habits and call your vet. Straining with no urine, or a day without eating, is urgent.","Si cambia cómo bebe, come o usa el arenero, llama al veterinario. Hacer fuerza sin orinar o un día sin comer es urgente.")])}
- <h2>${L("How often","Cada cuánto")}</h2>${list([L("Teeth: daily.","Dientes: a diario."),L("Brushing: daily for long hair, weekly for short.","Cepillado: a diario el pelo largo, semanal el corto."),L("Paws and claws: weekly.","Patas y uñas: cada semana."),L("Ears, eyes and parasite protection: monthly, or as your vet advises.","Orejas, ojos y antiparasitario: cada mes o según tu veterinario."),L("Microchip details and safety collar: once a year.","Microchip y collar de seguridad: una vez al año."),L("Vet check: yearly, twice a year from age 7.","Veterinario: una vez al año, dos desde los 7.")])}
- ${LIB.map(([en,es,items])=>`<h2>${L(en,es)}</h2>${items.filter(i=>!["Water and food","Bowls"].includes(i[0])).map(i=>`<details class="card"><summary><b>${L(i[0],i[1])}</b></summary><p>${L(i[2],i[3])}</p></details>`).join("")}`).join("")}
- <h2>${L("Body language","Cómo habla su cuerpo")}</h2><details class="card"><summary><b>${L("Show the guide","Ver la guía")}</b></summary>${BODY.map(x=>`<div class="task"><div><b>${L(x[1],x[2])}</b><span class="mute">${L(x[3],x[4])}</span></div></div>`).join("")}</details>
+ const deck=careDeck(),n=careI%deck.length,[group,title,body]=deck[n];
+ return `<div class="card"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px"><p class="mute small" style="margin:0">${group}</p><button style="flex:none" data-a="nextcare">${L("Another tip","Otro consejo")}</button></div><h3>${title}</h3><svg viewBox="0 0 120 90" aria-hidden="true" style="display:block;width:100%;max-width:360px;height:auto;margin:10px auto;border-radius:14px;background:${TRICK_BG[n%5]}">${CARE_ART[n]()}</svg>${body}</div>
  <h2>${L("Is it safe for cats?","¿Es seguro para gatos?")}</h2><details class="card"><summary><b>${L("Show the list","Ver la lista")}</b></summary>${SAFE.map(x=>{const [en,es]=x[1].split("|");return `<div class="task"><div><b>${L(en,es)}</b><span class="mute">${L(x[2],x[3])}</span></div><em class="tag ${x[0]}">${L(...VERDICT[x[0]])}</em></div>`}).join("")}</details>
  <h2>${L("First-aid kit","Botiquín")}</h2>${list(KIT.map(x=>L(x[0],x[1])))}${tip("First aid does not replace a vet. In an emergency, call one straight away.","Los primeros auxilios no sustituyen al veterinario. En una urgencia, llámalo de inmediato.")}`}
 function myCats(){const e=S.cats.find(x=>x.id===editCat)||{name:"",age:2,energy:"medium",style:"stalk"};
@@ -689,7 +715,8 @@ document.addEventListener("click",ev=>{
  else if(a==="litter"){S.prep.litterDate=dkey();toast(L("Litter tracking started","Control de arena iniciado"))}
  else if(a==="claws"){S.prep.claws=dkey();S.nails[cat().id]=Object.fromEntries(PAWS.map(([k])=>[k,dkey()]));toast(L("Claw trim logged","Corte de uñas anotado"))}
  else if(a==="click"){click();S.clicks++;markTrained();save();b.nextElementSibling.textContent=clickCount();return}
- else if(a==="nexteat")eatI++;
+ else if(a==="nextcare")careI++;
+  else if(a==="nexteat")eatI++;
   else if(a==="nexttrick")trickI++;
   else if(a==="trick")openTrick=openTrick===v?null:v;
  else if(a==="step"){S.tricks[v]=Math.max(0,Math.min(4,(S.tricks[v]||0)+ +b.dataset.d));if(+b.dataset.d>0)markTrained()}
