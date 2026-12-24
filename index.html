@@ -309,7 +309,7 @@ const EAT_ART=[
 [()=>O(32,46,17,21,"#e9c9e0")+line("M32 26v-10","#4f9a4a",4)+P("M62 30h42v34H62z","#6b3f2a")+line("M76 30v34M90 30v34M62 47h42","#4a2a1b",2)+line("M12 12l96 66M108 12L12 78","#d9534f",6),"These can make a cat seriously ill. If one is eaten, call a vet straight away.","Pueden enfermar gravemente a un gato. Si come alguno, llama al veterinario enseguida."],
 [()=>POSE.sit(COATS[1])+P("M84 14h24v24H84z","#fff")+line("M96 19v14M89 26h14","#d9534f",5),"Changes in appetite are worth taking seriously.","Los cambios de apetito hay que tomarlos en serio."]];
 let eatI=0;
-const eatPage=()=>{const n=eatI%INFO.eat.length,i=INFO.eat[n],[art,en,es]=EAT_ART[n];return `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">${counter(n+1,INFO.eat.length)}<button data-a="nexteat">${L("Another tip","Otro consejo")}</button></div><h3>${L(i[0],i[1])}</h3><svg viewBox="0 0 120 90" aria-hidden="true" style="display:block;width:100%;max-width:360px;height:auto;margin:10px auto;border-radius:14px;background:${TRICK_BG[n]}">${art()}</svg><p>${L(en,es)}</p><ul class="steps">${L(i[2],i[3]).split("|").map(x=>`<li>${x}</li>`).join("")}</ul></div>`};
+const eatPage=()=>{const n=eatI%INFO.eat.length,i=INFO.eat[n],[art,en,es]=EAT_ART[n];return `<div class="card">${flipNav("nexteat",eatI)}<div class="chead">${counter(n+1,INFO.eat.length)}</div><h3>${L(i[0],i[1])}</h3><svg viewBox="0 0 120 90" aria-hidden="true" style="display:block;width:100%;max-width:360px;height:auto;margin:10px auto;border-radius:14px;background:${TRICK_BG[n]}">${art()}</svg><p>${L(en,es)}</p><ul class="steps">${L(i[2],i[3]).split("|").map(x=>`<li>${x}</li>`).join("")}</ul></div>`};
 /* new random order on every start or refresh; never opens on the same hunt twice in a row */
 const HUNTS=[...ROUTINES];
 for(let i=HUNTS.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[HUNTS[i],HUNTS[j]]=[HUNTS[j],HUNTS[i]]}
@@ -321,7 +321,7 @@ const huntList=c=>c.age>=11?HUNTS.filter(r=>r.s!=="air"):HUNTS;
 /* hunt, idea, game, taking turns until each one has been shown once */
 function playDeck(){const sizes=[huntList(cat()).length,EXTRA().length,TRICKS.filter(t=>t.g==="game").length],d=[];for(let k=0;k<Math.max(...sizes);k++)sizes.forEach((n,type)=>{if(k<n)d.push([type,k])});return d}
 function playPos(){const d=playDeck(),i=skip%d.length;return{type:d[i][0],k:d[i][1],i:i+1,n:d.length}}
-const counter=(i,n)=>`<span class="count">${i} / ${n}</span>`,playCount=()=>{const p=playPos();return counter(p.i,p.n)};
+const flipNav=(a,pos)=>`<div class="tnav"><button data-a="${a}" data-v="-1" aria-label="${L("Previous","Anterior")}" ${pos?"":"disabled"}>‹</button><button class="gold" data-a="${a}" data-v="1">${L("Next","Siguiente")} ›</button></div>`,counter=(i,n)=>`<span class="count">${i} / ${n}</span>`,playCount=()=>{const p=playPos();return counter(p.i,p.n)};
 function todays(c){const p=playPos();return huntList(c)[p.type===0?p.k:0]}
 /* ---------- care and insights ---------- */
 const day=(k=dkey(),id=cat()?.id)=>(S.care[k]&&S.care[k][id])||{};
@@ -647,7 +647,7 @@ function careDeck(){const d=L("Daily care","Cuidado diario");
  [L("Body language","Cómo habla su cuerpo"),L("Body language","Cómo habla su cuerpo"),BODY.map(x=>`<div class="task"><div><b>${L(x[1],x[2])}</b><span class="mute">${L(x[3],x[4])}</span></div></div>`).join("")]]}
 function careRead(){const list=a=>`<div class="card"><ul class="steps">${a.map(x=>`<li>${x}</li>`).join("")}</ul></div>`;
  const deck=careDeck(),n=careI%deck.length,[group,title,body]=deck[n];
- return `<div class="card"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px"><div class="chead" style="flex:1"><span>${group}</span>${counter(n+1,deck.length)}</div><button style="flex:none" data-a="nextcare">${L("Another tip","Otro consejo")}</button></div><h3>${title}</h3><svg viewBox="0 0 120 90" aria-hidden="true" style="display:block;width:100%;max-width:360px;height:auto;margin:10px auto;border-radius:14px;background:${TRICK_BG[n%5]}">${CARE_ART[n]()}</svg>${body}</div>
+ return `<div class="card">${flipNav("nextcare",careI)}<div class="chead"><span>${group}</span>${counter(n+1,deck.length)}</div><h3>${title}</h3><svg viewBox="0 0 120 90" aria-hidden="true" style="display:block;width:100%;max-width:360px;height:auto;margin:10px auto;border-radius:14px;background:${TRICK_BG[n%5]}">${CARE_ART[n]()}</svg>${body}</div>
  <h2>${L("Is it safe for cats?","¿Es seguro para gatos?")}</h2><details class="card"><summary><b>${L("Show the list","Ver la lista")}</b></summary>${SAFE.map(x=>{const [en,es]=x[1].split("|");return `<div class="task"><div><b>${L(en,es)}</b><span class="mute">${L(x[2],x[3])}</span></div><em class="tag ${x[0]}">${L(...VERDICT[x[0]])}</em></div>`}).join("")}</details>
  <h2>${L("First-aid kit","Botiquín")}</h2>${list(KIT.map(x=>L(x[0],x[1])))}${tip("First aid does not replace a vet. In an emergency, call one straight away.","Los primeros auxilios no sustituyen al veterinario. En una urgencia, llámalo de inmediato.")}`}
 function myCats(){const e=S.cats.find(x=>x.id===editCat)||{name:"",age:2,energy:"medium",style:"stalk"};
@@ -751,8 +751,8 @@ document.addEventListener("click",ev=>{
  else if(a==="litter"){S.prep.litterDate=dkey();toast(L("Litter tracking started","Control de arena iniciado"))}
  else if(a==="claws"){S.prep.claws=dkey();S.nails[cat().id]=Object.fromEntries(PAWS.map(([k])=>[k,dkey()]));toast(L("Claw trim logged","Corte de uñas anotado"))}
  else if(a==="click"){click();S.clicks++;markTrained();save();b.nextElementSibling.textContent=clickCount();return}
- else if(a==="nextcare")careI++;
-  else if(a==="nexteat")eatI++;
+ else if(a==="nextcare")careI=Math.max(0,careI+ +v);
+  else if(a==="nexteat")eatI=Math.max(0,eatI+ +v);
   else if(a==="trickgo"){trickI=Math.max(0,trickI+ +v);render();const c=document.getElementById("tricks");c.querySelector(`[data-a="trickgo"]:not(:disabled)[data-v="${v}"],[data-a="trickgo"][data-v="1"]`).focus({preventScroll:true});c.scrollIntoView({block:"start"});return}
  else if(a==="step"){S.tricks[v]=Math.max(0,Math.min(4,(S.tricks[v]||0)+ +b.dataset.d));if(+b.dataset.d>0)markTrained()}
  else if(a==="sound")return SOUNDS[v]();
