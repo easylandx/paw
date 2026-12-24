@@ -643,9 +643,9 @@ care(){const c=cat(),d=day();
  <div class="grid" style="margin-top:10px"><label>${L("Days a bag lasts","Días que dura un saco")}<input type="number" id="litterDays" min="1" max="180" value="${+S.prep.litterDays}"></label><label>${L("Next vet visit","Próxima visita al veterinario")}<input type="date" id="vet" value="${esc(S.prep.vet)}"></label></div>${tip("Book a wellness check with your vet every year.","Pide una revisión con tu veterinario cada año.")}
  ${PANELS.chores()}${PANELS.paws()}
  <h3 style="margin-top:18px">${L("Getting ready for the vet","Preparar la visita al veterinario")}</h3>${PANELS.coop()}</div>`},
-train(){return `<div class="card" style="text-align:center"><h3>Clicker</h3><p class="small mute">${L("Click at the exact moment of the behaviour, then treat.","Haz clic en el momento exacto de la conducta y después premia.")}</p><button class="gold" id="clicker" data-a="click">Clic</button><p>${clickCount()}</p></div>
+train(){return `<h2>${L("Tricks","Trucos")}</h2>${trickOne()}
+  <div class="card" style="text-align:center"><h3>Clicker</h3><p class="small mute">${L("Click at the exact moment of the behaviour, then treat.","Haz clic en el momento exacto de la conducta y después premia.")}</p><button class="gold" id="clicker" data-a="click">Clic</button><p>${clickCount()}</p></div>
  <div class="card"><h3>${L("Clicker basics","Lo básico del clicker")}</h3><p>${L("Use a clicker, or one marker word such as “yes”. Follow it straight away with a tiny, tasty treat, so it marks the exact moment your cat does the right thing.","Usa un clicker o una palabra fija como «sí». Dale enseguida un premio pequeño y muy apetitoso, para marcar el momento exacto en que tu gato lo hace bien.")}</p></div>
- <h2>${L("Tricks, 3 minutes a day","Trucos, 3 minutos al día")}</h2>${trickOne()}
   `}
 };
 function render(){
