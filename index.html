@@ -248,9 +248,9 @@ mat:["sit",1,O(52,84,46,8,"#d9534f")+O(52,84,34,5,"#ffd27a"),treat(94,82)],
 scratch:["stand",0,P("M70 10h16v72H70z","#c99560")+line("M70 22l16 6M70 34l16 6M70 46l16 6M70 58l16 6","#8d5a34",2)+P("M56 82h44v7H56z","#7b61c9"),""]});
 const POSE={sit:c=>g(50,50,.38,sit(c)),crouch:c=>g(50,56,.4,crouch(c)),peek:c=>g(52,48,.55,peek(c)),stand:c=>g(52,28,.32,line("M22 140v36M-22 140v36",c[0],20)+g(0,20,1,sit(c))),roll:c=>g(56,56,.4,O(10,20,70,38,c[0])+O(10,14,46,22,c[2])+line("M-20 0l-8-34M8-6l-2-34M36-4l8-32M56 4l20-26",c[0],14)+g(-66,30,1,head(c),-40))};
 const TRICK_BG=["#ffe9b8","#d6ecd9","#c9ecf5","#f9d3dc","#d9d0f5"];
-let trickI=0;
-function trickDeck(){const ids=[...TIERS.flatMap(x=>x[2]),...TRICKS.filter(x=>x.g==="habit").map(x=>x.id)],id=ids[trickI%ids.length],t=TRICKS.find(x=>x.id===id),tier=TIERS.find(x=>x[2].includes(id))||["Everyday behaviour","Conducta del día a día"],[pose,coat,back,front]=TRICK_ART[id],k=cat().id+":"+id,n=S.tricks[k]||0;
- return `<div class="card"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px"><p class="mute small" style="margin:0">${L(tier[0],tier[1])} · ${n>=4?L("Learned","Aprendido"):L(`Step ${n+1} of 4`,`Paso ${n+1} de 4`)}</p><button style="flex:none" data-a="nexttrick">${L("Another trick","Otro truco")}</button></div><h3>${trickName(t)}</h3>${id==="scratch"?SCRATCH_TIP():""}<svg viewBox="0 0 120 90" aria-hidden="true" style="display:block;width:100%;height:auto;margin:10px 0;border-radius:14px;background:${TRICK_BG[trickI%5]}">${back}${POSE[pose](COATS[coat])}${front}</svg><ol class="steps">${trickSteps(t).map((x,i)=>`<li class="${i<n?"mute":""}">${i===n?`<b>${x}</b>`:x}</li>`).join("")}</ol><div class="row"><button class="pri" data-a="step" data-v="${k}" data-d="1">${L(`${esc(cat().name)} got this step`,`${esc(cat().name)} lo ha logrado`)}</button><button data-a="step" data-v="${k}" data-d="-1">${L("Back a step","Volver un paso")}</button></div></div>`}
+function trickFull(id,num){const t=TRICKS.find(x=>x.id===id),[pose,coat,back,front]=TRICK_ART[id],k=cat().id+":"+id,n=S.tricks[k]||0;
+ return `<div class="card"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px"><h3 style="margin:0">${trickName(t)}</h3><span class="small mute" style="flex:none">${n>=4?L("Learned","Aprendido"):L(`Step ${n+1} of 4`,`Paso ${n+1} de 4`)}</span></div>${id==="scratch"?SCRATCH_TIP():""}<svg viewBox="0 0 120 90" aria-hidden="true" style="display:block;width:100%;max-width:360px;height:auto;margin:10px auto;border-radius:14px;background:${TRICK_BG[num%5]}">${back}${POSE[pose](COATS[coat])}${front}</svg><ol class="steps">${trickSteps(t).map((x,i)=>`<li class="${i<n?"mute":""}">${i===n?`<b>${x}</b>`:x}</li>`).join("")}</ol><div class="row"><button class="pri" data-a="step" data-v="${k}" data-d="1">${L(`${esc(cat().name)} got this step`,`${esc(cat().name)} lo ha logrado`)}</button><button data-a="step" data-v="${k}" data-d="-1">${L("Back a step","Volver un paso")}</button></div></div>`}
+function trickAll(){return TIERS.map(([en,es,ids])=>`<details data-tier="${en}" ${openTiers.has(en)?"open":""}><summary class="card" style="font-weight:700">${L(en,es)} · ${ids.filter(i=>(S.tricks[cat().id+":"+i]||0)>=4).length}/${ids.length}</summary>${ids.map(trickFull).join("")}</details>`).join("")+`<h2>${L("Helpful everyday behaviours","Conductas útiles del día a día")}</h2>${TRICKS.filter(t=>t.g==="habit").map((t,i)=>trickFull(t.id,i)).join("")}`}
 /* new random order on every start or refresh; never opens on the same hunt twice in a row */
 const HUNTS=[...ROUTINES];
 for(let i=HUNTS.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[HUNTS[i],HUNTS[j]]=[HUNTS[j],HUNTS[i]]}
@@ -478,7 +478,7 @@ const SCRATCH_TIP=()=>tip("Offer a vertical post tall enough for a full stretch,
 const trickCard=t=>{const k=cat().id+":"+t.id,n=S.tricks[k]||0,o=openTrick===t.id;return `<div class="card"><div class="row between"><h3>${trickName(t)}</h3><button data-a="trick" data-v="${t.id}" aria-expanded="${o}">${o?L("Close","Cerrar"):n>=4?L("Learned","Aprendido"):L(`Step ${n+1} of 4`,`Paso ${n+1} de 4`)}</button></div>${t.id==="scratch"?SCRATCH_TIP():""}${o?`<ol class="steps">${trickSteps(t).map((s,i)=>`<li class="${i<n?"mute":""}">${i===n?`<b>${s}</b>`:s}</li>`).join("")}</ol><div class="row"><button class="pri" data-a="step" data-v="${k}" data-d="1">${L(`${esc(cat().name)} got this step`,`${esc(cat().name)} lo ha logrado`)}</button><button data-a="step" data-v="${k}" data-d="-1">${L("Back a step","Volver un paso")}</button></div>`:""}</div>`};
 const clickCount=()=>L(`Clicks so far: ${S.clicks}`,`Clics hasta ahora: ${S.clicks}`);
 let tab="play",openTrick=null;
-const openTiers=new Set();
+const openTiers=new Set(["Beginner","Intermediate","Show-Off"]);
 document.addEventListener("toggle",e=>{const k=e.target.dataset&&e.target.dataset.tier;if(k)e.target.open?openTiers.add(k):openTiers.delete(k)},true);
 const catChips=()=>S.cats.length<2?"":`<div class="chips">${S.cats.map(c=>`<button data-a="sel" data-v="${c.id}" class="${c.id===cat().id?"on":""}">${esc(c.name)}</button>`).join("")}</div>`;
 /* ---------- extra tricks, challenges and guides ---------- */
@@ -620,7 +620,7 @@ care(){const c=cat(),d=day();
  <h3 style="margin-top:18px">${L("Getting ready for the vet","Preparar la visita al veterinario")}</h3>${PANELS.coop()}</div>`},
 train(){return `<div class="card" style="text-align:center"><h3>Clicker</h3><p class="small mute">${L("Click at the exact moment of the behaviour, then treat.","Haz clic en el momento exacto de la conducta y después premia.")}</p><button class="gold" id="clicker" data-a="click">Clic</button><p>${clickCount()}</p></div>
  <div class="card"><h3>${L("Clicker basics","Lo básico del clicker")}</h3><p>${L("Use a clicker, or one marker word such as “yes”. Follow it straight away with a tiny, tasty treat, so it marks the exact moment your cat does the right thing.","Usa un clicker o una palabra fija como «sí». Dale enseguida un premio pequeño y muy apetitoso, para marcar el momento exacto en que tu gato lo hace bien.")}</p></div>
- <h2>${L("Tricks, 3 minutes a day","Trucos, 3 minutos al día")}</h2>${trickDeck()}
+ <h2>${L("Tricks, 3 minutes a day","Trucos, 3 minutos al día")}</h2>${trickAll()}
   `}
 };
 function render(){
@@ -663,8 +663,7 @@ document.addEventListener("click",ev=>{
  else if(a==="litter"){S.prep.litterDate=dkey();toast(L("Litter tracking started","Control de arena iniciado"))}
  else if(a==="claws"){S.prep.claws=dkey();S.nails[cat().id]=Object.fromEntries(PAWS.map(([k])=>[k,dkey()]));toast(L("Claw trim logged","Corte de uñas anotado"))}
  else if(a==="click"){click();S.clicks++;markTrained();save();b.nextElementSibling.textContent=clickCount();return}
- else if(a==="nexttrick")trickI++;
-  else if(a==="trick")openTrick=openTrick===v?null:v;
+ else if(a==="trick")openTrick=openTrick===v?null:v;
  else if(a==="step"){S.tricks[v]=Math.max(0,Math.min(4,(S.tricks[v]||0)+ +b.dataset.d));if(+b.dataset.d>0)markTrained()}
  else if(a==="sound")return SOUNDS[v]();
  else if(a==="diy")diyI=(diyI+1)%DIY.length;
