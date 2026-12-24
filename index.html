@@ -761,6 +761,14 @@ document.addEventListener("submit",e=>{
  if(f==="toy"){const n=$("#toyName").value.trim();if(!n)return;S.toys.push({n,in:true})}
  save();render();
 });
+/* two extra games, listed first so they show up early */
+TRICKS.splice(TRICKS.findIndex(t=>t.g==="game"),0,
+ {id:"fishing",g:"game",n:"Treasure box fishing",es:"Pesca del tesoro",steps:["Take an empty tissue box, pull off any plastic film and drop a few treats inside while your cat watches.","Reward any sniff or paw at the opening.","Add crumpled paper so your cat has to dig for the treats.","Swap some treats for a light toy too big to swallow, and reward each catch."],esSteps:["Coge una caja de pañuelos vacía, quita el plástico y echa unos premios mientras tu gato mira.","Premia que huela o meta la pata por la abertura.","Añade papel arrugado para que tenga que rebuscar.","Cambia algún premio por un juguete ligero que no pueda tragarse y premia cada captura."]},
+ {id:"seek",g:"game",n:"Hide-and-seek with you",es:"Al escondite contigo",steps:["Step just out of sight while your cat watches, call its name and reward when it finds you.","Hide behind a door or sofa and call once.","Move to another room and wait quietly after calling.","Take turns: after it finds you, toss a toy for it to chase, then hide again."],esSteps:["Escóndete a la vista de tu gato, llámalo por su nombre y premia cuando te encuentre.","Ponte detrás de una puerta o del sofá y llámalo una vez.","Vete a otra habitación y espera en silencio tras llamarlo.","Alternad: cuando te encuentre, lánzale un juguete y vuelve a esconderte."]});
+Object.assign(TRICK_ABOUT,{fishing:["Paws into a box to hook out hidden treats, great for rainy days.","Meter la pata en una caja para pescar premios, ideal para días de lluvia."],seek:["Your cat tracks you down around the home. It practises coming when called.","Tu gato te busca por casa. De paso practica acudir cuando lo llamas."]});
+Object.assign(TRICK_ART,{
+fishing:["peek",0,"",P("M20 58h80v30H20z","#3fb8af")+O(60,62,26,7,"#24184a")+O(72,60,9,8,COATS[0][2])+treat(48,62)+line("M28 80h64","#fff",3),line("M98 30v10M93 35h10M18 34v8M14 38h8","#ffc94d")],
+seek:["crouch",1,"",P("M84 8h36v82H84z","#c99560")+O(90,50,3,3,INK)+O(84,26,9,11,"#f2b98f")+P("M76 26q0-18 18-14l-8 6z","#8d5a34")+O(80,25,1.5,2,INK),`<text x="20" y="28" font-size="22" font-weight="800" fill="#7b61c9">?</text>`]});
 render();
 </script>
 <button id="install" type="button" hidden style="display:none;margin:12px auto;background:#f2a81d;color:#24184a;border:0;font-weight:700"></button>
