@@ -286,13 +286,16 @@ function bondArt(i,cls){const[pose,coat,back,front,extra]=BOND[i];return artBox(
 let trickI=0;
 function trickHub(){const id=cat().id,habits=TRICKS.filter(t=>t.g==="habit").map(t=>t.id);
  const groups=[...TIERS,["Helpful everyday behaviours","Conductas útiles del día a día",habits]];
- const all=groups.flatMap(([en,es,ids])=>ids.map(t=>({t,en,es,ids}))),total=all.length+WEEK.length,i=((trickI%total)+total)%total;
+ const all=groups.flatMap(([en,es,ids])=>ids.map(t=>({t,en,es,ids}))),total=1+all.length+WEEK.length,i=((trickI%total)+total)%total,j=i-1;
  let group,count,name,about,status,body;
- if(i<all.length){const{t:key,en,es,ids}=all[i],t=TRICKS.find(x=>x.id===key),k=id+":"+key,n=S.tricks[k]||0;
+ if(!i){group=L("Start here","Empieza aquí");count="Clicker";name=L("Clicker basics","Lo básico del clicker");
+  status=L("Click, then treat","Clic y premio");
+  body=`<p>${L("Use a clicker, or one marker word such as “yes”. Follow it straight away with a tiny, tasty treat, so it marks the exact moment your cat does the right thing.","Usa un clicker o una palabra fija como «sí». Dale enseguida un premio pequeño y muy apetitoso, para marcar el momento exacto en que tu gato lo hace bien.")}</p><div style="text-align:center"><button class="gold" id="clicker" data-a="click">Clic</button><p>${clickCount()}</p></div>`}
+ else if(j<all.length){const{t:key,en,es,ids}=all[j],t=TRICKS.find(x=>x.id===key),k=id+":"+key,n=S.tricks[k]||0;
   group=L(en,es);count=`${ids.filter(x=>(S.tricks[id+":"+x]||0)>=4).length}/${ids.length}`;name=trickName(t);about=L(...TRICK_ABOUT[key]);
   status=n>=4?L("Learned ✓","Aprendido ✓"):L(`Step ${n+1} of 4`,`Paso ${n+1} de 4`);
-  body=`${trickArt(key,i,"tbig")}<p>${about}</p>${key==="scratch"?SCRATCH_TIP():""}<ol class="steps">${trickSteps(t).map((x,j)=>`<li class="${j<n?"mute":""}">${j===n?`<b>${x}</b>`:x}</li>`).join("")}</ol><div class="row"><button class="pri" data-a="step" data-v="${k}" data-d="1">${L(`${esc(cat().name)} got this step`,`${esc(cat().name)} lo ha logrado`)}</button><button data-a="step" data-v="${k}" data-d="-1">${L("Back a step","Volver un paso")}</button></div>`}
- else{const d=i-all.length,x=WEEK[d],w=(S.week||{})[d];
+  body=`${trickArt(key,j,"tbig")}<p>${about}</p>${key==="scratch"?SCRATCH_TIP():""}<ol class="steps">${trickSteps(t).map((x,j)=>`<li class="${j<n?"mute":""}">${j===n?`<b>${x}</b>`:x}</li>`).join("")}</ol><div class="row"><button class="pri" data-a="step" data-v="${k}" data-d="1">${L(`${esc(cat().name)} got this step`,`${esc(cat().name)} lo ha logrado`)}</button><button data-a="step" data-v="${k}" data-d="-1">${L("Back a step","Volver un paso")}</button></div>`}
+ else{const d=j-all.length,x=WEEK[d],w=(S.week||{})[d];
   group=L("7-day bonding challenge","Reto de vínculo de 7 días");count=`${WEEK.filter((y,j)=>(S.week||{})[j]).length}/${WEEK.length}`;name=L(x[0],x[1]);
   status=L(`Day ${d+1} of 7`,`Día ${d+1} de 7`);
   body=`${bondArt(d,"tbig")}<p>${L(BOND[d][5],BOND[d][6])}</p><button data-a="wk" data-v="${d}" class="${w?"pri":""}" aria-pressed="${!!w}">${w?L("Done ✓","Hecho ✓"):L("Mark as done","Marcar como hecho")}</button>`}
@@ -598,8 +601,6 @@ function more(){const c=cat(),w=S.week||{},has=k=>(S.tricks[c.id+":"+k]||0)>=4;
  return `
  <h2>${L("7-day bonding challenge","Reto de vínculo de 7 días")}</h2><div class="card">${WEEK.map((x,i)=>`<div class="row" style="margin:6px 0"><button data-a="wk" data-v="${i}" class="${w[i]?"pri":""}" aria-pressed="${!!w[i]}">${w[i]?"✓":i+1}</button><span style="flex:1">${L(x[0],x[1])}</span></div>`).join("")}</div>
  <h2>${L("Badges","Insignias")}</h2><div class="card"><div class="chips">${badges.map(b=>`<span style="padding:6px 10px;border:1px solid var(--line);border-radius:99px;opacity:${b[2]?1:.45}">${b[2]?"🏅":"🔒"} ${L(b[0],b[1])}</span>`).join("")}</div></div>`}
-function playExtra(){return `
- <h2>${L("Soundboard","Sonidos")}</h2><div class="card"><div class="row">${Object.keys(SOUNDS).map(n=>`<button data-a="sound" data-v="${n}">${L(...SOUND_NAMES[n])}</button>`).join("")}</div><p class="small mute">${L("Keep the volume low. Stop if your cat looks tense, flattens their ears or hides.","Con el volumen bajo. Para si tu gato se tensa, echa las orejas hacia atrás o se esconde.")}</p></div>`}
 /* ---------- care library and reminders ---------- */
 const KIT=[["Styptic powder, for claws only","Polvo hemostático, solo para uñas"],["Digital pet thermometer (ask your vet how to use it)","Termómetro digital para mascotas (pregunta a tu veterinario cómo usarlo)"],["Gauze","Gasas"],["Sterile saline","Suero fisiológico"],["Vet and emergency clinic numbers","Teléfonos del veterinario y de urgencias"]];
 const LIB=[
@@ -752,8 +753,6 @@ care(){const c=cat(),d=day();
  ${PANELS.chores()}${PANELS.paws()}
  <h3 style="margin-top:18px">${L("Getting ready for the vet","Preparar la visita al veterinario")}</h3>${PANELS.coop()}</div>`},
 train(){return `${trickHub()}
-  <div class="card" style="text-align:center"><h3>Clicker</h3><p class="small mute">${L("Click at the exact moment of the behaviour, then treat.","Haz clic en el momento exacto de la conducta y después premia.")}</p><button class="gold" id="clicker" data-a="click">Clic</button><p>${clickCount()}</p></div>
- <div class="card"><h3>${L("Clicker basics","Lo básico del clicker")}</h3><p>${L("Use a clicker, or one marker word such as “yes”. Follow it straight away with a tiny, tasty treat, so it marks the exact moment your cat does the right thing.","Usa un clicker o una palabra fija como «sí». Dale enseguida un premio pequeño y muy apetitoso, para marcar el momento exacto en que tu gato lo hace bien.")}</p></div>
   `}
 };
 function render(){
@@ -761,7 +760,7 @@ function render(){
  $("#today").textContent=new Date().toLocaleDateString(loc(),{weekday:"long",day:"numeric",month:"long"});
  document.documentElement.lang=S.lang;
  document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===S.lang));
- $("#view").innerHTML=tab==="play"?V.play()+playExtra():tab==="train"?V.train()+badgeList():tab==="care"?careRead():tab==="resources"?V.resources():V[tab]();
+ $("#view").innerHTML=tab==="play"?V.play():tab==="train"?V.train()+badgeList():tab==="care"?careRead():tab==="resources"?V.resources():V[tab]();
  const d=day(),go=k=>`data-a="tab" data-v="${k}"`;
  $("#nav").innerHTML=[
   [go("play"),L("Play","Jugar"),"play",playMin(dkey(),cat().id)],
