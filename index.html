@@ -68,20 +68,12 @@ nav button.on{background:var(--on);color:var(--on-text)}
 #clicker:active{transform:translateY(6px);box-shadow:0 2px 0 var(--line)}
 .alert{border-color:var(--warn)}.alert b{color:var(--warn)}
 #toast{border:1px solid var(--violet);position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--fg);color:var(--bg);padding:9px 16px;border-radius:999px;z-index:30;font-weight:600;white-space:nowrap}
-#tricks{padding-block:4px}
-.tgroup+.tgroup{border-top:1px solid var(--line)}
-.tgroup summary{display:flex;align-items:center;gap:8px;padding:14px 0;cursor:pointer;list-style:none}
-.tgroup summary::-webkit-details-marker{display:none}
-.tgroup summary h3{flex:1}.tgroup summary span{font-weight:700;color:var(--mute);font-size:13px}
-.tgroup summary::after{content:"▾";color:var(--violet);transition:transform .15s}.tgroup:not([open]) summary::after{transform:rotate(-90deg)}
-.titem{border-top:1px solid var(--line);scroll-margin-top:170px;scroll-margin-bottom:12px}
-button.thead{display:flex;gap:12px;align-items:center;width:100%;border:0;background:transparent;border-radius:12px;padding:10px 0;text-align:left}
-.tthumb{flex:none;width:96px;height:72px;border-radius:12px}
-.tinfo{min-width:0;display:block}.tinfo b{display:block;font-size:15px}
-.tabout{display:block;font-weight:400;font-size:13px;color:var(--mute);margin:2px 0}
-.tstat{display:block;font-style:normal;font-size:12px;color:var(--violet)}
-.tbig{display:block;width:100%;max-width:360px;height:auto;margin:4px auto 10px;border-radius:14px}
-.tbody{padding-bottom:14px}
+#tricks{scroll-margin-top:150px}
+.tname{font-size:22px;margin-top:8px}
+.tstat{display:block;font-size:13px;font-weight:700;color:var(--violet)}
+.tbig{display:block;width:100%;max-width:360px;height:auto;margin:10px auto;border-radius:14px}
+.tnav{display:flex;gap:8px;margin-bottom:12px}
+.tnav button:last-child{flex:1}
 </style>
 <meta name="description" content="Daily cat hunts, tricks, training and care tips. In English and Spanish.">
 <meta name="theme-color" content="#f4f1fc">
@@ -277,20 +269,20 @@ const BOND=[
 ["peek",0,"",bx(34,66,.34)+bx(88,72,.24),"","Join two boxes, cut doorways and hide a toy inside.","Une dos cajas, recorta puertas y esconde un juguete dentro."],
 ["sit",3,"",hand(62,74),treat(20,80),"Touch one paw for a second, then give a treat. Stop if your cat pulls away.","Toca una pata un segundo y dale un premio. Para si tu gato la retira."]];
 function bondArt(i,cls){const[pose,coat,back,front,extra]=BOND[i];return artBox(TRICK_BG[i%5],back+POSE[pose](COATS[coat])+front+extra,cls)}
-let openItem=null;
-function trickItem(key,group,thumb,name,blurb,status,done,body){const open=openItem===key;
- return `<div class="titem${open?" open":""}" id="t-${key}"><button class="thead" data-a="titem" data-v="${key}" data-g="${group}" aria-expanded="${open}">${thumb}<span class="tinfo"><b>${name}</b><span class="tabout">${blurb}</span><em class="tstat${done?" done":""}">${status}</em></span></button>${open?`<div class="tbody">${body()}</div>`:""}</div>`}
-function trickRow(id,num,group){const t=TRICKS.find(x=>x.id===id),k=cat().id+":"+id,n=S.tricks[k]||0;
- return trickItem(id,group,trickArt(id,num,"tthumb"),trickName(t),L(...TRICK_ABOUT[id]),n>=4?L("Learned ✓","Aprendido ✓"):L(`Step ${n+1} of 4`,`Paso ${n+1} de 4`),n>=4,
- ()=>`${trickArt(id,num,"tbig")}${id==="scratch"?SCRATCH_TIP():""}<ol class="steps">${trickSteps(t).map((x,i)=>`<li class="${i<n?"mute":""}">${i===n?`<b>${x}</b>`:x}</li>`).join("")}</ol><div class="row"><button class="pri" data-a="step" data-v="${k}" data-d="1">${L(`${esc(cat().name)} got this step`,`${esc(cat().name)} lo ha logrado`)}</button><button data-a="step" data-v="${k}" data-d="-1">${L("Back a step","Volver un paso")}</button></div>`)}
-function bondRow(i,group){const x=WEEK[i],b=BOND[i],w=(S.week||{})[i];
- return trickItem("day"+i,group,bondArt(i,"tthumb"),`${i+1}. ${L(x[0],x[1])}`,L(b[5],b[6]),w?L("Done ✓","Hecho ✓"):L("Open","Abrir"),w,
- ()=>`${bondArt(i,"tbig")}<button data-a="wk" data-v="${i}" class="${w?"pri":""}" aria-pressed="${!!w}">${w?L("Done ✓","Hecho ✓"):L("Mark as done","Marcar como hecho")}</button>`)}
-function trickHub(){const id=cat().id,got=ids=>ids.filter(i=>(S.tricks[id+":"+i]||0)>=4).length;let n=0;
- const group=(key,title,count,rows)=>`<details class="tgroup" data-tier="${key}" ${openTiers.has(key)?"open":""}><summary><h3>${title}</h3><span>${count}</span></summary>${rows}</details>`;
- const habits=TRICKS.filter(t=>t.g==="habit").map(t=>t.id);
- const tiers=TIERS.map(([en,es,ids])=>group(en,L(en,es),`${got(ids)}/${ids.length}`,ids.map(i=>trickRow(i,n++,en)).join(""))).join("");
- return `<div class="card" id="tricks">${tiers}${group("habits",L("Helpful everyday behaviours","Conductas útiles del día a día"),`${got(habits)}/${habits.length}`,habits.map(i=>trickRow(i,n++,"habits")).join(""))}${group("week",L("7-day bonding challenge","Reto de vínculo de 7 días"),`${WEEK.filter((x,i)=>(S.week||{})[i]).length}/${WEEK.length}`,WEEK.map((x,i)=>bondRow(i,"week")).join(""))}</div>`}
+let trickI=0;
+function trickHub(){const id=cat().id,habits=TRICKS.filter(t=>t.g==="habit").map(t=>t.id);
+ const groups=[...TIERS,["Helpful everyday behaviours","Conductas útiles del día a día",habits]];
+ const all=groups.flatMap(([en,es,ids])=>ids.map(t=>({t,en,es,ids}))),total=all.length+WEEK.length,i=((trickI%total)+total)%total;
+ let group,count,name,about,status,body;
+ if(i<all.length){const{t:key,en,es,ids}=all[i],t=TRICKS.find(x=>x.id===key),k=id+":"+key,n=S.tricks[k]||0;
+  group=L(en,es);count=`${ids.filter(x=>(S.tricks[id+":"+x]||0)>=4).length}/${ids.length}`;name=trickName(t);about=L(...TRICK_ABOUT[key]);
+  status=n>=4?L("Learned ✓","Aprendido ✓"):L(`Step ${n+1} of 4`,`Paso ${n+1} de 4`);
+  body=`${trickArt(key,i,"tbig")}<p>${about}</p>${key==="scratch"?SCRATCH_TIP():""}<ol class="steps">${trickSteps(t).map((x,j)=>`<li class="${j<n?"mute":""}">${j===n?`<b>${x}</b>`:x}</li>`).join("")}</ol><div class="row"><button class="pri" data-a="step" data-v="${k}" data-d="1">${L(`${esc(cat().name)} got this step`,`${esc(cat().name)} lo ha logrado`)}</button><button data-a="step" data-v="${k}" data-d="-1">${L("Back a step","Volver un paso")}</button></div>`}
+ else{const d=i-all.length,x=WEEK[d],w=(S.week||{})[d];
+  group=L("7-day bonding challenge","Reto de vínculo de 7 días");count=`${WEEK.filter((y,j)=>(S.week||{})[j]).length}/${WEEK.length}`;name=L(x[0],x[1]);
+  status=L(`Day ${d+1} of 7`,`Día ${d+1} de 7`);
+  body=`${bondArt(d,"tbig")}<p>${L(BOND[d][5],BOND[d][6])}</p><button data-a="wk" data-v="${d}" class="${w?"pri":""}" aria-pressed="${!!w}">${w?L("Done ✓","Hecho ✓"):L("Mark as done","Marcar como hecho")}</button>`}
+ return `<div class="card" id="tricks"><div class="tnav"><button data-a="trickgo" data-v="-1" aria-label="${L("Previous trick","Truco anterior")}">‹</button><button class="gold" data-a="trickgo" data-v="1">${L("Next trick","Siguiente truco")} ›</button></div><div class="row between small mute"><span><b>${group}</b> · ${count}</span><span>${i+1} / ${total}</span></div><h3 class="tname">${name}</h3><span class="tstat">${status}</span>${body}</div>`}
 function badgeList(){const m=more();return m.slice(m.indexOf(`<h2>${L("Badges","Insignias")}`))}
 const bowl=(x,y,f)=>P(`M${x-18} ${y}h36l-6 14h-24z`,f)+O(x,y,18,5,"#8d5a34");
 const EAT_ART=[
@@ -528,7 +520,7 @@ const SCRATCH_TIP=()=>tip("Offer a vertical post tall enough for a full stretch,
 const trickCard=t=>{const k=cat().id+":"+t.id,n=S.tricks[k]||0,o=openTrick===t.id;return `<div class="card"><div class="row between"><h3>${trickName(t)}</h3><button data-a="trick" data-v="${t.id}" aria-expanded="${o}">${o?L("Close","Cerrar"):n>=4?L("Learned","Aprendido"):L(`Step ${n+1} of 4`,`Paso ${n+1} de 4`)}</button></div>${t.id==="scratch"?SCRATCH_TIP():""}${o?`<ol class="steps">${trickSteps(t).map((s,i)=>`<li class="${i<n?"mute":""}">${i===n?`<b>${s}</b>`:s}</li>`).join("")}</ol><div class="row"><button class="pri" data-a="step" data-v="${k}" data-d="1">${L(`${esc(cat().name)} got this step`,`${esc(cat().name)} lo ha logrado`)}</button><button data-a="step" data-v="${k}" data-d="-1">${L("Back a step","Volver un paso")}</button></div>`:""}</div>`};
 const clickCount=()=>L(`Clicks so far: ${S.clicks}`,`Clics hasta ahora: ${S.clicks}`);
 let tab="play",openTrick=null;
-const openTiers=new Set(["Beginner"]);
+const openTiers=new Set(["Beginner","Intermediate","Show-Off"]);
 document.addEventListener("toggle",e=>{const k=e.target.dataset&&e.target.dataset.tier;if(k)e.target.open?openTiers.add(k):openTiers.delete(k)},true);
 const catChips=()=>S.cats.length<2?"":`<div class="chips">${S.cats.map(c=>`<button data-a="sel" data-v="${c.id}" class="${c.id===cat().id?"on":""}">${esc(c.name)}</button>`).join("")}</div>`;
 /* ---------- extra tricks, challenges and guides ---------- */
@@ -741,7 +733,7 @@ document.addEventListener("click",ev=>{
  else if(a==="click"){click();S.clicks++;markTrained();save();b.nextElementSibling.textContent=clickCount();return}
  else if(a==="nextcare")careI++;
   else if(a==="nexteat")eatI++;
-  else if(a==="titem"){openItem=openItem===v?null:v;render();const el=document.getElementById("t-"+v);if(el){el.querySelector(".thead").focus({preventScroll:true});if(openItem)el.scrollIntoView({block:"nearest"})}return}
+  else if(a==="trickgo"){trickI+=+v;render();const c=document.getElementById("tricks");c.querySelector(`[data-a="trickgo"][data-v="${v}"]`).focus({preventScroll:true});c.scrollIntoView({block:"start"});return}
   else if(a==="trick")openTrick=openTrick===v?null:v;
  else if(a==="step"){S.tricks[v]=Math.max(0,Math.min(4,(S.tricks[v]||0)+ +b.dataset.d));if(+b.dataset.d>0)markTrained()}
  else if(a==="sound")return SOUNDS[v]();
