@@ -145,14 +145,11 @@ const ROUTINE_ES={"Sparrow Takeoff": ["El despegue del gorrión", "Caña con plu
 const rName=r=>L(r.n,ROUTINE_ES[r.n][0]), rSet=r=>L(r.set,ROUTINE_ES[r.n][1]);
 function minutes(c){if(c.age>=11||c.energy==="low")return 5;if(c.energy==="high"&&c.age<7)return 10;return 7}
 let skip=0;
-function todays(c){
- let list=ROUTINES.filter(r=>r.s===c.style);
- const extra=ROUTINES.filter(r=>r.s!==c.style);
- const day=diff("2026-01-01",dkey());
- list=list.concat([extra[day%extra.length]]);
- const seed=day+[...c.id].reduce((a,ch)=>a+ch.charCodeAt(0),0);
- return list[(seed+skip)%list.length];
-}
+/* new random order on every start or refresh; never opens on the same hunt twice in a row */
+const HUNTS=[...ROUTINES];
+for(let i=HUNTS.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[HUNTS[i],HUNTS[j]]=[HUNTS[j],HUNTS[i]]}
+try{if(HUNTS[0].n===localStorage.getItem("paw.hunt"))HUNTS.push(HUNTS.shift());localStorage.setItem("paw.hunt",HUNTS[0].n)}catch(e){}
+function todays(){return HUNTS[skip%HUNTS.length]}
 /* ---------- care and insights ---------- */
 const day=(k=dkey(),id=cat()?.id)=>(S.care[k]&&S.care[k][id])||{};
 function setCare(f,v){const k=dkey(),id=cat().id;S.care[k]=S.care[k]||{};const d=S.care[k][id]=S.care[k][id]||{};d[f]=v;save();render()}
@@ -377,7 +374,7 @@ const V={
 resources(){return RES.map(([en,es,list])=>`<h2>${L(en,es)}</h2>${list.map(([u,t,a,b,lang])=>`<a class="card link" href="${u}" target="_blank" rel="noopener noreferrer"><h3>${t} <span aria-hidden="true">↗</span></h3><p>${L(a,b)}</p><span class="small mute">${L("Language","Idioma")}: ${lang}</span></a>`).join("")}`).join("")},
 play(){const c=cat(),r=todays(c);
  const inp=S.toys.filter(t=>t.in),closet=S.toys.filter(t=>!t.in);
- return catChips()+`<div class="card" id="hunt"><p class="mute small">${L("Today's hunt","La caza de hoy")} · ${minutes(c)} min · ${styleName(c.style)}</p><h2 style="margin:4px 0">${rName(r)}</h2><p>${rSet(r)}</p>
+ return catChips()+`<div class="card" id="hunt"><p class="mute small">${L("Today's hunt","La caza de hoy")} · ${minutes(c)} min · ${styleName(r.s)}</p><h2 style="margin:4px 0">${rName(r)}</h2><p>${rSet(r)}</p>
  <p><b>${L("How to play it","Cómo se juega")}</b></p><ol class="steps">${[...r.p,"catch"].map(k=>`<li><b>${cue(k)[0]}${cue(k)[0].endsWith("!")?"":"."}</b> ${cue(k)[1]}</li>`).join("")}</ol>
  <p>${L(`Repeat these steps at an easy pace for about ${minutes(c)} minutes, and finish with a catch.`,`Repite estos pasos con calma durante unos ${minutes(c)} minutos y termina con una captura.`)}</p>${tip("Move the toy like a real bird or mouse, beside or away from your cat's face. Several catches along the way keep the game rewarding.","Mueve el juguete como un pájaro o un ratón de verdad, al lado o alejándose de la cara del gato. Varias capturas por el camino hacen el juego más gratificante.")}
  <div class="row" style="margin-top:12px"><button data-a="skip">${L("Another idea","Otra idea")}</button></div>
