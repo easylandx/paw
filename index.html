@@ -68,6 +68,20 @@ nav button.on{background:var(--on);color:var(--on-text)}
 #clicker:active{transform:translateY(6px);box-shadow:0 2px 0 var(--line)}
 .alert{border-color:var(--warn)}.alert b{color:var(--warn)}
 #toast{border:1px solid var(--violet);position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--fg);color:var(--bg);padding:9px 16px;border-radius:999px;z-index:30;font-weight:600;white-space:nowrap}
+#tricks{padding-block:4px}
+.tgroup+.tgroup{border-top:1px solid var(--line)}
+.tgroup summary{display:flex;align-items:center;gap:8px;padding:14px 0;cursor:pointer;list-style:none}
+.tgroup summary::-webkit-details-marker{display:none}
+.tgroup summary h3{flex:1}.tgroup summary span{font-weight:700;color:var(--mute);font-size:13px}
+.tgroup summary::after{content:"▾";color:var(--violet);transition:transform .15s}.tgroup:not([open]) summary::after{transform:rotate(-90deg)}
+.titem{border-top:1px solid var(--line);scroll-margin-top:170px;scroll-margin-bottom:12px}
+button.thead{display:flex;gap:12px;align-items:center;width:100%;border:0;background:transparent;border-radius:12px;padding:10px 0;text-align:left}
+.tthumb{flex:none;width:96px;height:72px;border-radius:12px}
+.tinfo{min-width:0;display:block}.tinfo b{display:block;font-size:15px}
+.tabout{display:block;font-weight:400;font-size:13px;color:var(--mute);margin:2px 0}
+.tstat{display:block;font-style:normal;font-size:12px;color:var(--violet)}
+.tbig{display:block;width:100%;max-width:360px;height:auto;margin:4px auto 10px;border-radius:14px}
+.tbody{padding-bottom:14px}
 </style>
 <meta name="description" content="Daily cat hunts, tricks, training and care tips. In English and Spanish.">
 <meta name="theme-color" content="#f4f1fc">
@@ -251,8 +265,9 @@ kiss:["peek",1,"",hand(66,66),line("M96 22q-5-8-10 0q0 7 10 13q10-6 10-13q-5-8-1
 lap:["sit",0,P("M14 70h76q14 2 14 20H14z","#7b61c9"),"",arrow("M96 52q14-28-12-38l3 10m-3-10l11-1")]});
 const POSE={sit:c=>g(50,50,.38,sit(c)),crouch:c=>g(50,56,.4,crouch(c)),peek:c=>g(52,48,.55,peek(c)),stand:c=>g(52,28,.32,line("M22 140v36M-22 140v36",c[0],20)+g(0,20,1,sit(c))),roll:c=>g(56,56,.4,O(10,20,70,38,c[0])+O(10,14,46,22,c[2])+line("M-20 0l-8-34M8-6l-2-34M36-4l8-32M56 4l20-26",c[0],14)+g(-66,30,1,head(c),-40))};
 const TRICK_BG=["#ffe9b8","#d6ecd9","#c9ecf5","#f9d3dc","#d9d0f5"];
-function trickFull(id,num){const t=TRICKS.find(x=>x.id===id),[pose,coat,back,front]=TRICK_ART[id]||["sit",0,"",""],k=cat().id+":"+id,n=S.tricks[k]||0;
- return `<div class="card"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px"><h3 style="margin:0">${trickName(t)}</h3><span class="small mute" style="flex:none">${n>=4?L("Learned","Aprendido"):L(`Step ${n+1} of 4`,`Paso ${n+1} de 4`)}</span></div>${id==="scratch"?SCRATCH_TIP():""}<svg viewBox="0 0 120 90" aria-hidden="true" style="display:block;width:100%;max-width:360px;height:auto;margin:10px auto;border-radius:14px;background:${TRICK_BG[num%5]}">${back}${POSE[pose](COATS[coat])}${front}${TRICK_ART[id]?.[4]||""}</svg><ol class="steps">${trickSteps(t).map((x,i)=>`<li class="${i<n?"mute":""}">${i===n?`<b>${x}</b>`:x}</li>`).join("")}</ol><div class="row"><button class="pri" data-a="step" data-v="${k}" data-d="1">${L(`${esc(cat().name)} got this step`,`${esc(cat().name)} lo ha logrado`)}</button><button data-a="step" data-v="${k}" data-d="-1">${L("Back a step","Volver un paso")}</button></div></div>`}
+const TRICK_ABOUT={"sit": ["The easiest place to start, and the base for high-five, shake and other tricks.", "El mejor primer truco y la base de «choca esos cinco», dar la pata y otros."], "five": ["One paw up to your open hand, or to your fist for a bump.", "Una pata arriba contra tu mano abierta, o contra tu puño."], "target": ["Your cat touches a tip with its nose, so you can guide it without pushing.", "Toca una punta con la nariz, así puedes guiarlo sin empujarlo."], "recall": ["Your cat comes to you on one sound or its name. Handy in an emergency.", "Viene al oír un sonido o su nombre. Muy útil en una emergencia."], "kiss": ["A gentle nose touch to your cheek, for cats that enjoy being close.", "Un toque suave de nariz en tu mejilla, para gatos cariñosos."], "chin": ["Your cat rests its chin in your palm. Useful for calm face checks.", "Apoya la barbilla en tu palma. Útil para revisarle la cara con calma."], "stand": ["Front paws up, balancing on the back legs like a meerkat.", "Patas delanteras arriba, en equilibrio como una suricata."], "shake": ["Your cat puts a paw in your hand and lets you hold it for a moment.", "Pone la pata en tu mano y deja que la sujetes un momento."], "look": ["Eye contact on cue, a good way to get attention before another trick.", "Te mira cuando se lo pides, ideal para captar su atención antes de otro truco."], "jump": ["Four paws up on a steady stool, a calm spot to practise from.", "Las cuatro patas en un taburete firme, un buen sitio para practicar."], "spin": ["A full turn on the spot, following your hand.", "Una vuelta completa sobre sí mismo siguiendo tu mano."], "lap": ["Up onto your lap first, then towards your shoulder if your cat is confident.", "Primero sube al regazo y después hacia el hombro, si tu gato se atreve."], "hoop": ["A small, safe hop through a hoop held low.", "Un salto pequeño y seguro por un aro sujeto muy abajo."], "harness": ["Getting used to a harness indoors, one calm step at a time.", "Acostumbrarse al arnés en casa, paso a paso y con calma."], "weave": ["Walking in and out between your legs in a figure eight.", "Pasar entre tus piernas dibujando un ocho."], "back": ["A few steps in reverse while facing you.", "Unos pasos hacia atrás sin dejar de mirarte."], "tunnel": ["A quick dash through a short, open tunnel.", "Una carrera rápida por un túnel corto y abierto."], "eight": ["Circling two pillows in the shape of an eight.", "Rodear dos cojines dibujando un ocho."], "crawl": ["Creeping along with the belly close to the floor.", "Avanzar con la barriga pegada al suelo."], "twist": ["Two words, two directions: spin one way, twist the other.", "Dos palabras, dos sentidos: «gira» hacia un lado y «vuelta» hacia el otro."], "step": ["Walking carefully over low poles to practise paw placement.", "Pasar con cuidado sobre barras bajas para practicar dónde pone las patas."], "roll": ["A slow roll from one side to the other. Never force it.", "Una vuelta lenta de un lado al otro. Nunca lo fuerces."], "buttons": ["Sound buttons that your cat can press to ask for things.", "Botones con sonido que tu gato puede pulsar para pedir cosas."], "wave": ["A high-five in the air: the paw waves without touching you.", "Un «choca esos cinco» al aire: mueve la pata sin tocarte."], "peek": ["Head into a box on its side on your cue.", "Mete la cabeza en una caja tumbada cuando se lo pides."], "soccer": ["Nudging a light ball with a paw or nose.", "Empujar una pelota ligera con la pata o la nariz."], "drawer": ["Pulling a strap to lift the lid of a light box.", "Tirar de una tira para abrir la tapa de una caja ligera."], "dead": ["Lying still on one side after a finger gesture.", "Quedarse tumbado de lado tras un gesto con el dedo."], "skate": ["Paws on a low board and a gentle push.", "Patas sobre un monopatín bajo y un empujón suave."], "tidy": ["Picking up a soft toy and dropping it into a low bin.", "Coger un juguete blando y dejarlo en una caja baja."], "carrier": ["Turns the carrier into a safe bed, so vet trips are less stressful.", "Convierte el transportín en una cama segura y hace más llevadera la visita al veterinario."], "care": ["Gets your cat used to being touched for nail trims and check-ups.", "Lo acostumbra a que lo toques para cortarle las uñas y revisarlo."], "mat": ["A calm spot your cat can settle on while you are busy.", "Un sitio tranquilo donde quedarse mientras estás ocupado."], "scratch": ["Scratching is normal: give it a good place and reward using it.", "Arañar es normal: dale un buen sitio y premia que lo use."]};
+const artBox=(bg,inner,cls)=>`<svg class="${cls}" viewBox="0 0 120 90" aria-hidden="true" style="background:${bg}">${inner}</svg>`;
+function trickArt(id,num,cls){const[pose,coat,back,front,extra]=TRICK_ART[id]||["sit",0,"",""];return artBox(TRICK_BG[num%5],back+POSE[pose](COATS[coat])+front+(extra||""),cls)}
 const BOND=[
 ["peek",2,"","",line("M18 24q9-9 18 0M86 24q9-9 18 0",INK,3),"Look softly at your cat, close your eyes slowly, then open them. Wait and see if your cat blinks back.","Mira a tu gato con suavidad, cierra los ojos despacio y ábrelos. Espera a ver si te devuelve el parpadeo."],
 ["sit",0,bx(96,62,.26),"",line("M88 38q-8-9 0-17M102 38q-8-9 0-17","#7b61c9"),"Set a clean box on the floor and let your cat sniff it in their own time.","Deja una caja limpia en el suelo y que tu gato la olfatee a su ritmo."],
@@ -261,21 +276,22 @@ const BOND=[
 ["sit",1,"",O(70,40,8,10,"#4a4063"),line("M82 30q8 8 3 18M90 26q11 12 4 27"),"Hold a treat just out of reach and reward the first small lift of a paw.","Sujeta un premio un poco fuera de su alcance y premia el primer gesto de levantar la pata."],
 ["peek",0,"",bx(34,66,.34)+bx(88,72,.24),"","Join two boxes, cut doorways and hide a toy inside.","Une dos cajas, recorta puertas y esconde un juguete dentro."],
 ["sit",3,"",hand(62,74),treat(20,80),"Touch one paw for a second, then give a treat. Stop if your cat pulls away.","Toca una pata un segundo y dale un premio. Para si tu gato la retira."]];
-function bondCard(x,i){const[pose,coat,back,front,extra,en,es]=BOND[i],w=(S.week||{})[i];
- return `<div class="card"><p class="small mute" style="margin:0">${L("Bonding","Vínculo")} ${i+1}/7</p><h3>${L(x[0],x[1])}</h3><svg viewBox="0 0 120 90" aria-hidden="true" style="display:block;width:100%;max-width:360px;height:auto;margin:10px auto;border-radius:14px;background:${TRICK_BG[i%5]}">${back}${POSE[pose](COATS[coat])}${front}${extra}</svg><p>${L(en,es)}</p><button data-a="wk" data-v="${i}" class="${w?"pri":""}" aria-pressed="${!!w}">${w?L("Done ✓","Hecho ✓"):L("Mark as done","Marcar como hecho")}</button></div>`}
-let trickI=0;
-function trickOne(){const ids=[...TIERS.flatMap(x=>x[2]),...TRICKS.filter(t=>t.g==="habit").map(t=>t.id)],total=WEEK.length+ids.length,i=trickI%total;
- const html=i<WEEK.length?bondCard(WEEK[i],i):trickFull(ids[i-WEEK.length],i);
- return html.replace('<div class="card">',`<div class="card"><div style="display:flex;justify-content:flex-end;margin-bottom:8px"><button data-a="nexttrick">${L("Another trick","Otro truco")}</button></div>`)}
-function trickIndex(){let n=WEEK.length;const id=cat().id,done=S.week||{};
- const row=(i,name,label,extra="")=>`<div class="card"><div class="row between" style="flex-wrap:nowrap"><h3>${name}</h3><button style="flex:none" data-a="gotrick" data-v="${i}">${label}</button></div>${extra}</div>`;
- const trick=k=>{const t=TRICKS.find(x=>x.id===k),v=S.tricks[id+":"+k]||0;return row(n++,trickName(t),v>=4?L("Learned","Aprendido"):L(`Step ${v+1} of 4`,`Paso ${v+1} de 4`),k==="scratch"?SCRATCH_TIP():"")};
- const tiers=TIERS.map(([en,es,ids])=>`<h2>${L(en,es)} · ${ids.filter(i=>(S.tricks[id+":"+i]||0)>=4).length}/${ids.length}</h2>${ids.map(trick).join("")}`).join("");
- const habits=`<h2>${L("Helpful everyday behaviours","Conductas útiles del día a día")}</h2>${TRICKS.filter(t=>t.g==="habit").map(t=>trick(t.id)).join("")}`;
- const week=`<h2>${L("7-day bonding challenge","Reto de vínculo de 7 días")}</h2>${WEEK.map((x,i)=>row(i,`${i+1}. ${L(x[0],x[1])}`,done[i]?"✓":L("Open","Abrir"))).join("")}`;
- const m=more(),badges=m.slice(m.indexOf(`<h2>${L("Badges","Insignias")}`));
- return tiers+habits+week+badges}
-function trickAll(){return TIERS.map(([en,es,ids])=>`<details data-tier="${en}" ${openTiers.has(en)?"open":""}><summary class="card" style="font-weight:700">${L(en,es)} · ${ids.filter(i=>(S.tricks[cat().id+":"+i]||0)>=4).length}/${ids.length}</summary>${en==="Beginner"?WEEK.map(bondCard).join(""):""}${ids.map(trickFull).join("")}</details>`).join("")+`<h2>${L("Helpful everyday behaviours","Conductas útiles del día a día")}</h2>${TRICKS.filter(t=>t.g==="habit").map((t,i)=>trickFull(t.id,i)).join("")}`}
+function bondArt(i,cls){const[pose,coat,back,front,extra]=BOND[i];return artBox(TRICK_BG[i%5],back+POSE[pose](COATS[coat])+front+extra,cls)}
+let openItem=null;
+function trickItem(key,group,thumb,name,blurb,status,done,body){const open=openItem===key;
+ return `<div class="titem${open?" open":""}" id="t-${key}"><button class="thead" data-a="titem" data-v="${key}" data-g="${group}" aria-expanded="${open}">${thumb}<span class="tinfo"><b>${name}</b><span class="tabout">${blurb}</span><em class="tstat${done?" done":""}">${status}</em></span></button>${open?`<div class="tbody">${body()}</div>`:""}</div>`}
+function trickRow(id,num,group){const t=TRICKS.find(x=>x.id===id),k=cat().id+":"+id,n=S.tricks[k]||0;
+ return trickItem(id,group,trickArt(id,num,"tthumb"),trickName(t),L(...TRICK_ABOUT[id]),n>=4?L("Learned ✓","Aprendido ✓"):L(`Step ${n+1} of 4`,`Paso ${n+1} de 4`),n>=4,
+ ()=>`${trickArt(id,num,"tbig")}${id==="scratch"?SCRATCH_TIP():""}<ol class="steps">${trickSteps(t).map((x,i)=>`<li class="${i<n?"mute":""}">${i===n?`<b>${x}</b>`:x}</li>`).join("")}</ol><div class="row"><button class="pri" data-a="step" data-v="${k}" data-d="1">${L(`${esc(cat().name)} got this step`,`${esc(cat().name)} lo ha logrado`)}</button><button data-a="step" data-v="${k}" data-d="-1">${L("Back a step","Volver un paso")}</button></div>`)}
+function bondRow(i,group){const x=WEEK[i],b=BOND[i],w=(S.week||{})[i];
+ return trickItem("day"+i,group,bondArt(i,"tthumb"),`${i+1}. ${L(x[0],x[1])}`,L(b[5],b[6]),w?L("Done ✓","Hecho ✓"):L("Open","Abrir"),w,
+ ()=>`${bondArt(i,"tbig")}<button data-a="wk" data-v="${i}" class="${w?"pri":""}" aria-pressed="${!!w}">${w?L("Done ✓","Hecho ✓"):L("Mark as done","Marcar como hecho")}</button>`)}
+function trickHub(){const id=cat().id,got=ids=>ids.filter(i=>(S.tricks[id+":"+i]||0)>=4).length;let n=0;
+ const group=(key,title,count,rows)=>`<details class="tgroup" data-tier="${key}" ${openTiers.has(key)?"open":""}><summary><h3>${title}</h3><span>${count}</span></summary>${rows}</details>`;
+ const habits=TRICKS.filter(t=>t.g==="habit").map(t=>t.id);
+ const tiers=TIERS.map(([en,es,ids])=>group(en,L(en,es),`${got(ids)}/${ids.length}`,ids.map(i=>trickRow(i,n++,en)).join(""))).join("");
+ return `<div class="card" id="tricks">${tiers}${group("habits",L("Helpful everyday behaviours","Conductas útiles del día a día"),`${got(habits)}/${habits.length}`,habits.map(i=>trickRow(i,n++,"habits")).join(""))}${group("week",L("7-day bonding challenge","Reto de vínculo de 7 días"),`${WEEK.filter((x,i)=>(S.week||{})[i]).length}/${WEEK.length}`,WEEK.map((x,i)=>bondRow(i,"week")).join(""))}</div>`}
+function badgeList(){const m=more();return m.slice(m.indexOf(`<h2>${L("Badges","Insignias")}`))}
 const bowl=(x,y,f)=>P(`M${x-18} ${y}h36l-6 14h-24z`,f)+O(x,y,18,5,"#8d5a34");
 const EAT_ART=[
 [()=>POSE.sit(COATS[0])+bowl(92,70,"#7b61c9")+bowl(20,70,"#3fb8af"),"Small, regular meals suit a natural hunter.","Las comidas pequeñas y regulares encajan con un cazador nato."],
@@ -512,7 +528,7 @@ const SCRATCH_TIP=()=>tip("Offer a vertical post tall enough for a full stretch,
 const trickCard=t=>{const k=cat().id+":"+t.id,n=S.tricks[k]||0,o=openTrick===t.id;return `<div class="card"><div class="row between"><h3>${trickName(t)}</h3><button data-a="trick" data-v="${t.id}" aria-expanded="${o}">${o?L("Close","Cerrar"):n>=4?L("Learned","Aprendido"):L(`Step ${n+1} of 4`,`Paso ${n+1} de 4`)}</button></div>${t.id==="scratch"?SCRATCH_TIP():""}${o?`<ol class="steps">${trickSteps(t).map((s,i)=>`<li class="${i<n?"mute":""}">${i===n?`<b>${s}</b>`:s}</li>`).join("")}</ol><div class="row"><button class="pri" data-a="step" data-v="${k}" data-d="1">${L(`${esc(cat().name)} got this step`,`${esc(cat().name)} lo ha logrado`)}</button><button data-a="step" data-v="${k}" data-d="-1">${L("Back a step","Volver un paso")}</button></div>`:""}</div>`};
 const clickCount=()=>L(`Clicks so far: ${S.clicks}`,`Clics hasta ahora: ${S.clicks}`);
 let tab="play",openTrick=null;
-const openTiers=new Set(["Beginner","Intermediate","Show-Off"]);
+const openTiers=new Set(["Beginner"]);
 document.addEventListener("toggle",e=>{const k=e.target.dataset&&e.target.dataset.tier;if(k)e.target.open?openTiers.add(k):openTiers.delete(k)},true);
 const catChips=()=>S.cats.length<2?"":`<div class="chips">${S.cats.map(c=>`<button data-a="sel" data-v="${c.id}" class="${c.id===cat().id?"on":""}">${esc(c.name)}</button>`).join("")}</div>`;
 /* ---------- extra tricks, challenges and guides ---------- */
@@ -678,7 +694,7 @@ care(){const c=cat(),d=day();
  <div class="grid" style="margin-top:10px"><label>${L("Days a bag lasts","Días que dura un saco")}<input type="number" id="litterDays" min="1" max="180" value="${+S.prep.litterDays}"></label><label>${L("Next vet visit","Próxima visita al veterinario")}<input type="date" id="vet" value="${esc(S.prep.vet)}"></label></div>${tip("Book a wellness check with your vet every year.","Pide una revisión con tu veterinario cada año.")}
  ${PANELS.chores()}${PANELS.paws()}
  <h3 style="margin-top:18px">${L("Getting ready for the vet","Preparar la visita al veterinario")}</h3>${PANELS.coop()}</div>`},
-train(){return `<h2>${L("Tricks","Trucos")}</h2>${trickOne()}
+train(){return `<h2>${L("Tricks","Trucos")}</h2>${trickHub()}
   <div class="card" style="text-align:center"><h3>Clicker</h3><p class="small mute">${L("Click at the exact moment of the behaviour, then treat.","Haz clic en el momento exacto de la conducta y después premia.")}</p><button class="gold" id="clicker" data-a="click">Clic</button><p>${clickCount()}</p></div>
  <div class="card"><h3>${L("Clicker basics","Lo básico del clicker")}</h3><p>${L("Use a clicker, or one marker word such as “yes”. Follow it straight away with a tiny, tasty treat, so it marks the exact moment your cat does the right thing.","Usa un clicker o una palabra fija como «sí». Dale enseguida un premio pequeño y muy apetitoso, para marcar el momento exacto en que tu gato lo hace bien.")}</p></div>
   `}
@@ -688,7 +704,7 @@ function render(){
  $("#today").textContent=new Date().toLocaleDateString(loc(),{weekday:"long",day:"numeric",month:"long"});
  document.documentElement.lang=S.lang;
  document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===S.lang));
- $("#view").innerHTML=tab==="play"?V.play()+playExtra()+ageCard():tab==="train"?V.train()+trickIndex():tab==="care"?careRead():tab==="resources"?guidePage()+V.resources():V[tab]();
+ $("#view").innerHTML=tab==="play"?V.play()+playExtra()+ageCard():tab==="train"?V.train()+badgeList():tab==="care"?careRead():tab==="resources"?guidePage()+V.resources():V[tab]();
  const d=day(),go=k=>`data-a="tab" data-v="${k}"`;
  $("#nav").innerHTML=[
   [go("play"),L("Play","Jugar"),"play",playMin(dkey(),cat().id)],
@@ -725,8 +741,7 @@ document.addEventListener("click",ev=>{
  else if(a==="click"){click();S.clicks++;markTrained();save();b.nextElementSibling.textContent=clickCount();return}
  else if(a==="nextcare")careI++;
   else if(a==="nexteat")eatI++;
-  else if(a==="nexttrick")trickI++;
-  else if(a==="gotrick"){trickI=+v;render();return scrollTo(0,0)}
+  else if(a==="titem"){openItem=openItem===v?null:v;render();const el=document.getElementById("t-"+v);if(el){el.querySelector(".thead").focus({preventScroll:true});if(openItem)el.scrollIntoView({block:"nearest"})}return}
   else if(a==="trick")openTrick=openTrick===v?null:v;
  else if(a==="step"){S.tricks[v]=Math.max(0,Math.min(4,(S.tricks[v]||0)+ +b.dataset.d));if(+b.dataset.d>0)markTrained()}
  else if(a==="sound")return SOUNDS[v]();
