@@ -267,6 +267,14 @@ let trickI=0;
 function trickOne(){const ids=[...TIERS.flatMap(x=>x[2]),...TRICKS.filter(t=>t.g==="habit").map(t=>t.id)],total=WEEK.length+ids.length,i=trickI%total;
  const html=i<WEEK.length?bondCard(WEEK[i],i):trickFull(ids[i-WEEK.length],i);
  return html.replace('<div class="card">',`<div class="card"><div style="display:flex;justify-content:flex-end;margin-bottom:8px"><button data-a="nexttrick">${L("Another trick","Otro truco")}</button></div>`)}
+function trickIndex(){let n=WEEK.length;const id=cat().id,done=S.week||{};
+ const row=(i,name,label,extra="")=>`<div class="card"><div class="row between" style="flex-wrap:nowrap"><h3>${name}</h3><button style="flex:none" data-a="gotrick" data-v="${i}">${label}</button></div>${extra}</div>`;
+ const trick=k=>{const t=TRICKS.find(x=>x.id===k),v=S.tricks[id+":"+k]||0;return row(n++,trickName(t),v>=4?L("Learned","Aprendido"):L(`Step ${v+1} of 4`,`Paso ${v+1} de 4`),k==="scratch"?SCRATCH_TIP():"")};
+ const tiers=TIERS.map(([en,es,ids])=>`<h2>${L(en,es)} · ${ids.filter(i=>(S.tricks[id+":"+i]||0)>=4).length}/${ids.length}</h2>${ids.map(trick).join("")}`).join("");
+ const habits=`<h2>${L("Helpful everyday behaviours","Conductas útiles del día a día")}</h2>${TRICKS.filter(t=>t.g==="habit").map(t=>trick(t.id)).join("")}`;
+ const week=`<h2>${L("7-day bonding challenge","Reto de vínculo de 7 días")}</h2>${WEEK.map((x,i)=>row(i,`${i+1}. ${L(x[0],x[1])}`,done[i]?"✓":L("Open","Abrir"))).join("")}`;
+ const m=more(),badges=m.slice(m.indexOf(`<h2>${L("Badges","Insignias")}`));
+ return tiers+habits+week+badges}
 function trickAll(){return TIERS.map(([en,es,ids])=>`<details data-tier="${en}" ${openTiers.has(en)?"open":""}><summary class="card" style="font-weight:700">${L(en,es)} · ${ids.filter(i=>(S.tricks[cat().id+":"+i]||0)>=4).length}/${ids.length}</summary>${en==="Beginner"?WEEK.map(bondCard).join(""):""}${ids.map(trickFull).join("")}</details>`).join("")+`<h2>${L("Helpful everyday behaviours","Conductas útiles del día a día")}</h2>${TRICKS.filter(t=>t.g==="habit").map((t,i)=>trickFull(t.id,i)).join("")}`}
 const bowl=(x,y,f)=>P(`M${x-18} ${y}h36l-6 14h-24z`,f)+O(x,y,18,5,"#8d5a34");
 const EAT_ART=[
@@ -680,7 +688,7 @@ function render(){
  $("#today").textContent=new Date().toLocaleDateString(loc(),{weekday:"long",day:"numeric",month:"long"});
  document.documentElement.lang=S.lang;
  document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===S.lang));
- $("#view").innerHTML=tab==="play"?V.play()+playExtra()+ageCard():tab==="train"?V.train():tab==="care"?careRead():tab==="resources"?guidePage()+V.resources():V[tab]();
+ $("#view").innerHTML=tab==="play"?V.play()+playExtra()+ageCard():tab==="train"?V.train()+trickIndex():tab==="care"?careRead():tab==="resources"?guidePage()+V.resources():V[tab]();
  const d=day(),go=k=>`data-a="tab" data-v="${k}"`;
  $("#nav").innerHTML=[
   [go("play"),L("Play","Jugar"),"play",playMin(dkey(),cat().id)],
@@ -718,6 +726,7 @@ document.addEventListener("click",ev=>{
  else if(a==="nextcare")careI++;
   else if(a==="nexteat")eatI++;
   else if(a==="nexttrick")trickI++;
+  else if(a==="gotrick"){trickI=+v;render();return scrollTo(0,0)}
   else if(a==="trick")openTrick=openTrick===v?null:v;
  else if(a==="step"){S.tricks[v]=Math.max(0,Math.min(4,(S.tricks[v]||0)+ +b.dataset.d));if(+b.dataset.d>0)markTrained()}
  else if(a==="sound")return SOUNDS[v]();
