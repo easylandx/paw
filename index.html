@@ -307,9 +307,14 @@ const EAT_ART=[
 [()=>POSE.crouch(COATS[2])+bowl(98,72,"#7b61c9")+O(98,72,14,3,"#9fd8ee")+P("M98 40q14 18 0 22q-14-4 0-22z","#6fb6d9"),"Cats often drink little, so make water easy and inviting.","Los gatos suelen beber poco: pónselo fácil y apetecible."],
 [()=>bowl(34,44,"#c9c6d3")+bowl(84,56,"#e2702f")+[[20,22],[96,26],[60,20]].map(([x,y])=>line(`M${x-5} ${y}h10M${x} ${y-5}v10`,"#7b61c9")).join(""),"A clean, comfortable dish makes eating more pleasant.","Un plato limpio y cómodo hace la comida más agradable."],
 [()=>O(32,46,17,21,"#e9c9e0")+line("M32 26v-10","#4f9a4a",4)+P("M62 30h42v34H62z","#6b3f2a")+line("M76 30v34M90 30v34M62 47h42","#4a2a1b",2)+line("M12 12l96 66M108 12L12 78","#d9534f",6),"These can make a cat seriously ill. If one is eaten, call a vet straight away.","Pueden enfermar gravemente a un gato. Si come alguno, llama al veterinario enseguida."],
+[()=>POSE.crouch(COATS[1])+O(96,74,18,6,"#c9c6d3")+O(92,68,9,6,"#6fb6d9")+P("M99 68l9-6v12z","#6fb6d9"),"Cats are built to eat meat.","Los gatos están hechos para comer carne."],
+[()=>POSE.sit(COATS[3])+P("M84 40h22v40H84z","#fff")+P("M84 40l11-12 11 12z","#6fb6d9")+line("M76 30l38 52M114 30L76 82","#d9534f",5),"The saucer of milk is a myth worth dropping.","El platito de leche es un mito que conviene olvidar."],
+[()=>POSE.sit(COATS[2])+hand(70,62)+treat(68,60)+treat(102,30)+treat(92,20),"Small treats go a long way.","Un premio pequeño cunde mucho."],
+[()=>bowl(32,58,"#c9c6d3")+bowl(88,58,"#7b61c9")+line("M44 30q16-16 32 0l-9-1m9 1l1-10","#7b61c9"),"Slow changes are kinder to the stomach.","Los cambios lentos cuidan el estómago."],
+[()=>POSE.peek(COATS[0])+O(60,80,46,8,"#3fb8af")+[30,44,76,90].map(x=>O(x,79,4,3,"#c98a4b")).join("")+line("M10 34h16M6 46h18","#7b61c9"),"Slower meals are more comfortable.","Comer despacio sienta mejor."],
 [()=>POSE.sit(COATS[1])+P("M84 14h24v24H84z","#fff")+line("M96 19v14M89 26h14","#d9534f",5),"Changes in appetite are worth taking seriously.","Los cambios de apetito hay que tomarlos en serio."]];
 let eatI=0;
-const eatPage=()=>{const n=eatI%INFO.eat.length,i=INFO.eat[n],[art,en,es]=EAT_ART[n];return `<div class="card">${flipNav("nexteat",eatI)}<div class="chead">${counter(n+1,INFO.eat.length)}</div><h3>${L(i[0],i[1])}</h3><svg viewBox="0 0 120 90" aria-hidden="true" style="display:block;width:100%;max-width:360px;height:auto;margin:10px auto;border-radius:14px;background:${TRICK_BG[n]}">${art()}</svg><p>${L(en,es)}</p><ul class="steps">${L(i[2],i[3]).split("|").map(x=>`<li>${x}</li>`).join("")}</ul></div>`};
+const eatPage=()=>{const n=eatI%INFO.eat.length,i=INFO.eat[n],[art,en,es]=EAT_ART[n];return `<div class="card">${flipNav("nexteat",eatI)}<div class="chead">${counter(n+1,INFO.eat.length)}</div><h3>${L(i[0],i[1])}</h3><svg viewBox="0 0 120 90" aria-hidden="true" style="display:block;width:100%;max-width:360px;height:auto;margin:10px auto;border-radius:14px;background:${TRICK_BG[n%5]}">${art()}</svg><p>${L(en,es)}</p><ul class="steps">${L(i[2],i[3]).split("|").map(x=>`<li>${x}</li>`).join("")}</ul></div>`};
 /* new random order on every start or refresh; never opens on the same hunt twice in a row */
 const HUNTS=[...ROUTINES];
 for(let i=HUNTS.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[HUNTS[i],HUNTS[j]]=[HUNTS[j],HUNTS[i]]}
@@ -586,7 +591,6 @@ const PROJECTS=[
 ["Towel burrito","Rollo de toalla","Sprinkle dry treats on a flat towel, roll it up and let your cat unroll it.","Esparce premios secos en una toalla, enróllala y deja que tu gato la desenrolle."],
 ["Bathtub ping-pong","Ping-pong en la bañera","Drop one or two ping-pong balls into a dry, empty bathtub.","Echa una o dos pelotas de ping-pong en la bañera seca y vacía."],
 ["Doorway toy","Juguete en la puerta","Hang a light feather toy on elastic from a door frame. Only while you watch, then put it away.","Cuelga un juguete ligero con elástico del marco. Solo con vigilancia; guárdalo después."]];
-function ageCard(){const m=STAGE[stage(cat())];return `<div class="card"><h3>${L(m[0],m[1])}</h3><p>${L(m[2],m[3])}</p></div>`}
 function more(){const c=cat(),w=S.week||{},has=k=>(S.tricks[c.id+":"+k]||0)>=4;
  const badges=[["Click-Starter","Primer clic",S.clicks>=10],["Trick Master","Maestro de trucos",TRICKS.some(t=>has(t.id))],["Agility Pro","As de la agilidad",has("agility")],["Zen Vet Traveller","Viajero zen",has("carrier")],["7-Day Bond","Vínculo de 7 días",WEEK.every((x,i)=>w[i])]];
  return `
@@ -680,6 +684,11 @@ eat:[
 ["Water","Agua","Keep fresh water away from food and litter.|Wet food, or a splash of water on dry food, helps them drink.|Any broth must be unsalted, with no onion or garlic.","Agua fresca, lejos de la comida y el arenero.|La comida húmeda o un poco de agua en el pienso ayudan.|El caldo, siempre sin sal, cebolla ni ajo."],
 ["Bowls","Comederos","Wide, shallow ceramic or steel dishes are easy to clean.|Wash them every day.","Los platos anchos y bajos de cerámica o acero se limpian bien.|Lávalos a diario."],
 ["Never feed","Nunca les des","Onion, garlic, chocolate, grapes, raisins, alcohol or cooked bones.|Lilies and many plants are toxic too, so keep them out of the home.","Cebolla, ajo, chocolate, uvas, pasas, alcohol ni huesos cocinados.|Los lirios y muchas plantas también son tóxicos: fuera de casa."],
+["Meat eaters","Carnívoros","Cats need nutrients found in meat, such as taurine.|Choose a food labelled complete for their life stage.|Dog food and home-made vegetarian diets are not suitable.","Los gatos necesitan nutrientes de la carne, como la taurina.|Elige un alimento etiquetado como completo para su etapa.|La comida de perro y las dietas vegetarianas caseras no sirven."],
+["Milk","La leche","Many adult cats cannot digest lactose well.|Milk or cream can upset their stomach.|Water is the only drink they need.","Muchos gatos adultos no digieren bien la lactosa.|La leche o la nata pueden sentarles mal.|El agua es la única bebida que necesitan."],
+["Treats","Premios","Keep treats to about 10% of daily food or less.|Break them into tiny pieces for training.|Take them out of the daily amount.","Que los premios no pasen de un 10% de la comida diaria.|Pártelos en trocitos para entrenar.|Réstalos de la ración del día."],
+["Changing food","Cambiar de comida","Mix a little new food into the old.|Increase it over 7 to 10 days.|Go slower if their tummy is upset, and never starve them into accepting it.","Mezcla un poco de la comida nueva con la anterior.|Auméntala a lo largo de 7 a 10 días.|Ve más despacio si le sienta mal y nunca le dejes sin comer para que la acepte."],
+["Fast eaters","Comilones","Gulping food can make a cat bring it back up.|Try a flat plate, a slow feeder or smaller meals.|If being sick keeps happening, see a vet.","Tragar deprisa puede hacer que devuelva la comida.|Prueba un plato llano, un comedero lento o raciones más pequeñas.|Si vomita a menudo, acude al veterinario."],
 ["Call the vet","Llama al veterinario","A cat that goes about 24 hours without eating needs a vet promptly.|Ask before any diet: fast weight loss can harm the liver.","Un gato que pasa unas 24 horas sin comer necesita veterinario pronto.|Consulta antes de una dieta: adelgazar deprisa puede dañar el hígado."]],
 sleep:[
 ["How much","Cuánto","Many adult cats sleep 12 to 16 hours a day.|Kittens and older cats often sleep more.","Muchos gatos adultos duermen de 12 a 16 horas al día.|Los gatitos y los mayores suelen dormir más."],
@@ -755,7 +764,7 @@ function render(){
  $("#today").textContent=new Date().toLocaleDateString(loc(),{weekday:"long",day:"numeric",month:"long"});
  document.documentElement.lang=S.lang;
  document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===S.lang));
- $("#view").innerHTML=tab==="play"?V.play()+playExtra()+ageCard():tab==="train"?V.train()+badgeList():tab==="care"?careRead():tab==="resources"?V.resources():V[tab]();
+ $("#view").innerHTML=tab==="play"?V.play()+playExtra():tab==="train"?V.train()+badgeList():tab==="care"?careRead():tab==="resources"?V.resources():V[tab]();
  const d=day(),go=k=>`data-a="tab" data-v="${k}"`;
  $("#nav").innerHTML=[
   [go("play"),L("Play","Jugar"),"play",playMin(dkey(),cat().id)],
